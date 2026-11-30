@@ -4110,6 +4110,15 @@ if (gameSearch) {
    OPEN COMMUNITY GAME
 ========================================= */
 
+/* Community games: shrink a game that is bigger than the screen so it always fits (never below 55%). */
+function dhFitGame(code) {
+    const fit = '<style id="dh-fit">html,body{margin:0}</style><script>(function(){var busy=0;function fit(){if(busy)return;busy=1;var d=document.documentElement,b=document.body;if(!b){busy=0;return;}b.style.transform="";b.style.width="";d.style.overflow="";var w=Math.max(d.scrollWidth,b.scrollWidth),h=Math.max(d.scrollHeight,b.scrollHeight),vw=innerWidth,vh=innerHeight;if(w>vw+2||h>vh+2){var s=Math.max(.55,Math.min(vw/w,vh/h));if(s<.999){b.style.transformOrigin="0 0";b.style.transform="scale("+s+")";b.style.width=(w)+"px";var left=Math.max(0,(vw-w*s)/2);b.style.marginLeft=left/s+"px";if(w*s<=vw+2&&h*s<=vh+2)d.style.overflow="hidden";}}busy=0;}addEventListener("load",function(){setTimeout(fit,250);setTimeout(fit,1500);});addEventListener("resize",function(){clearTimeout(fit.t);fit.t=setTimeout(fit,150);});})();<\/script>';
+    const src = String(code || "");
+    if (/<head[^>]*>/i.test(src)) return src.replace(/<head[^>]*>/i, m => m + fit);
+    if (/<html[^>]*>/i.test(src)) return src.replace(/<html[^>]*>/i, m => m + "<head>" + fit + "</head>");
+    return "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" + fit + "</head><body>" + src + "</body></html>";
+}
+
 async function openCommunityGame(
     gameId
 ) {
@@ -4143,8 +4152,8 @@ async function openCommunityGame(
             "gameFrame"
         )
         .srcdoc =
-            game.code ||
-            "<h1>No game code</h1>";
+            dhFitGame(game.code ||
+            "<h1>No game code</h1>");
 
     document
         .getElementById(
