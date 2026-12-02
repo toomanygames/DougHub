@@ -40,4 +40,4 @@ ready=true;buildKeyboard();status.textContent=words.length.toLocaleString()+" fi
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Enter"){e.preventDefault();submit();}else if(e.key==="Backspace")remove();else if(/^[a-z]$/i.test(e.key))add(e.key.toUpperCase());});
 share.addEventListener("click",copy);document.getElementById("reset").addEventListener("click",()=>say("Your daily word resets at 00:00 UTC. The word list contains "+words.length.toLocaleString()+" five-letter words."));buildKeyboard();loadDictionary();
 })();
-</script><script src="../game-art.js"></script></body></html>
+</script><script src="../game-art.js"></script><script src="../engage.js?v=1" defer></script></body></html>

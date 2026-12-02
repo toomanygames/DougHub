@@ -22,7 +22,7 @@
     }
     if (!document.querySelector('link[data-dh-app-look]')) {
       const look = document.createElement("link");
-      look.rel = "stylesheet"; look.href = new URL("dh-app-look.css?v=20261123-twentyseven", root).href;
+      look.rel = "stylesheet"; look.href = new URL("dh-app-look.css?v=20261123-twentyeight", root).href;
       look.dataset.dhAppLook = "true"; document.head.appendChild(look);
     }
     if (!document.querySelector('script[data-dh-seasonal-js]')) {
@@ -962,6 +962,7 @@
   }
 
   function start() {
+    try { if (!window.__dhEngage) { var eg = document.createElement("script"); eg.src = new URL("engage.js?v=1", NAV_SCRIPT_URL).href; eg.defer = true; document.head.appendChild(eg); } } catch (e) {}
     loadSideConversations();
     addNavStyle();
     document.getElementById("dh-global-help")?.remove();
