@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Throne Room</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#120c0a;color:#f6ead2;font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+#app{height:calc(100dvh - 22px);display:flex;flex-direction:column;max-width:1200px;margin:0 auto;padding:6px 8px 8px;gap:6px}
+#hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding-left:78px}
+.stat{background:#2a1c14;border:2px solid #6b4a2b;border-radius:10px;padding:4px 10px;font-weight:700;font-size:clamp(12px,1.9vh,16px);min-width:84px;text-align:center}
+.stat small{display:block;font-weight:400;opacity:.7;font-size:.72em}
+.bar{height:6px;border-radius:4px;background:#00000066;margin-top:2px;overflow:hidden}.bar i{display:block;height:100%;background:#e9b949}
+#stage{position:relative;flex:1;min-height:0;display:flex;justify-content:center}
+canvas{height:100%;max-width:100%;aspect-ratio:16/9;border:3px solid #6b4a2b;border-radius:10px;background:#000;image-rendering:auto;object-fit:contain}
+#panel{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(620px,94%);background:#2a1c14f2;border:3px solid #c79a4a;border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px #000a}
+#panel h3{margin:0 0 3px;font-size:clamp(14px,2.4vh,19px);color:#ffd77a}
+#panel p{margin:0 0 8px;font-size:clamp(12px,2vh,16px);line-height:1.35}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;cursor:pointer;border:2px solid #8a622f;background:#5a3a1c;color:#fff2d3;border-radius:10px;padding:7px 12px;font-size:clamp(12px,2vh,15px)}
+button:hover:not(:disabled){background:#7a5128}button:disabled{opacity:.45;cursor:not-allowed}
+button.yes{background:#2f5d2a;border-color:#5fa24f}button.yes:hover:not(:disabled){background:#3b7433}
+button.no{background:#6b2424;border-color:#b24b4b}button.no:hover:not(:disabled){background:#853030}
+button small{display:block;font-weight:400;opacity:.85;font-size:.78em}
+.row button{flex:1 1 140px}
+#toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#000c;border:2px solid #c79a4a;border-radius:10px;padding:6px 14px;font-size:clamp(12px,2vh,15px);opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:90%}
+#toast.on{opacity:1}
+#shop{position:absolute;inset:0;background:#120c0aee;display:none;overflow:auto;padding:14px;border-radius:10px}
+#shop.on{display:block}
+#shop h2{margin:0 0 8px;text-align:center;color:#ffd77a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.card{background:#2a1c14;border:2px solid #6b4a2b;border-radius:10px;padding:8px}
+.card b{display:block}.card span{font-size:13px;opacity:.85;display:block;margin:2px 0 6px}
+#tools{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+#tools button{padding:4px 10px}
+</style></head><body>
+<div id="app">
+  <div id="hud"></div>
+  <div id="stage">
+    <canvas id="c" width="960" height="540"></canvas>
+    <div id="toast"></div>
+    <div id="tools"><button id="bMute">Music: on</button><button id="bShop">Build</button><button id="bNew">New reign</button></div>
+    <div id="panel"></div>
+    <div id="shop"></div>
+  </div>
+</div>
+<p style="margin:0;text-align:center;font:11px system-ui,sans-serif;opacity:.55">Art: 496 RPG icons by Henrique Lazarini (CC0) · Music: The Old Tower Inn &amp; The Bard's Tale by RandomMind (CC0) · via OpenGameArt.org</p>
+<script>
+(()=>{
+"use strict";
+const SAVE="dh_throne_room_v1";
+const $=s=>document.querySelector(s);
+const cv=$("#c"),g=cv.getContext("2d"),W=960,H=540;
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const AS='throne-room-assets/';
+const IMG={};function ico(n,px){return `<img src="${AS}icons/${n}.png" width="${px||26}" height="${px||26}" style="image-rendering:pixelated;vertical-align:middle" alt="">`}
+const BUILD={
+ farm:{n:"Farm",e:"I_C_Bread",cost:60,d:"+4 food each day",max:8},
+ market:{n:"Market",e:"I_Chest01",cost:90,d:"+8 gold each day",max:8},
+ barracks:{n:"Barracks",e:"W_Gold_Sword",cost:110,d:"+8 defense",max:6},
+ wall:{n:"Stone Wall",e:"A_Armour01",cost:150,d:"+15 defense",max:4},
+ chapel:{n:"Chapel",e:"S_Holy01",cost:100,d:"+3 happiness each day",max:4},
+ house:{n:"Houses",e:"I_Key03",cost:70,d:"+10 population room",max:10}
+};
+const PET=[
+ {w:"Farmer Bram",f:"I_C_Bread",t:"My crops failed. Spare some grain or we starve!",y:["Give 20 food",{food:-20,joy:+8}],n:["Turn him away",{joy:-6}]},
+ {w:"Merchant Lila",f:"I_Chest01",t:"Let me set up a stall in the square. I'll pay you a fee.",y:["Allow stall",{gold:+25,joy:+1}],n:["Refuse",{joy:-1}]},
+ {w:"Captain Rowan",f:"W_Gold_Spear",t:"The guards need new spears, Majesty. 40 gold, please.",y:["Pay 40 gold",{gold:-40,def:+10}],n:["Not now",{def:-2}]},
+ {w:"Old Widow Mae",f:"I_Torch01",t:"My roof collapsed in the storm. Could the crown help?",y:["Pay 25 gold",{gold:-25,joy:+7}],n:["Decline",{joy:-5}]},
+ {w:"Noble Lord Ashby",f:"I_Ruby",t:"I demand a tax exemption for my estates. I'll make it worth your while.",y:["Grant it (+60 gold, people grumble)",{gold:+60,joy:-10}],n:["Refuse the lord",{joy:+4,gold:-5}]},
+ {w:"Bard Finn",f:"I_Book",t:"A song in your honor, Majesty? Let me play at the feast.",y:["Hold a feast (-30 gold)",{gold:-30,joy:+12}],n:["No music today",{}]},
+ {w:"Smuggler Vex",f:"I_Key03",t:"Look the other way and I'll leave you a purse. Nobody will know.",y:["Take the bribe",{gold:+50,joy:-4,def:-3}],n:["Have him thrown out",{joy:+3}]},
+ {w:"Priest Anselm",f:"S_Holy01",t:"The chapel needs candles and a new bell.",y:["Donate 35 gold",{gold:-35,joy:+8}],n:["Decline",{joy:-3}]},
+ {w:"Blacksmith Hild",f:"A_Armour01",t:"I can forge swords if you buy the iron. 45 gold.",y:["Buy iron",{gold:-45,def:+14}],n:["Too pricey",{}]},
+ {w:"Villagers",f:"I_Map",t:"The road to town is full of holes. Please repair it.",y:["Repair (-35 gold)",{gold:-35,joy:+6,food:+8}],n:["Later",{joy:-4}]},
+ {w:"Foreign Envoy",f:"I_Telescope",t:"My king offers a gift of gold if you send grain to our border.",y:["Trade 25 food for 70 gold",{food:-25,gold:+70}],n:["No deal",{}]},
+ {w:"Young Squire Tam",f:"W_Gold_Sword",t:"I wish to train as a knight! Will you sponsor me?",y:["Sponsor (-30 gold)",{gold:-30,def:+9,joy:+2}],n:["Too young",{joy:-1}]},
+ {w:"Fisherman Olo",f:"I_C_Fish",t:"The river is full of fish today. Shall we sell the catch?",y:["Sell some (+20 gold, +15 food)",{gold:+20,food:+15}],n:["Keep it for the feast",{joy:+3}]},
+ {w:"Tax Collector",f:"I_Scroll02",t:"Shall I squeeze the peasants a little harder this month?",y:["Raise taxes (+55 gold)",{gold:+55,joy:-12}],n:["Be gentle",{joy:+4}]},
+ {w:"Wizard Pell",f:"W_Staff01",t:"I can make the crops grow faster with a little magic. 50 gold.",y:["Hire him",{gold:-50,food:+35}],n:["I don't trust magic",{}]},
+ {w:"Children",f:"I_C_Pie",t:"Can we have a festival day? Please, Your Majesty?",y:["Festival! (-40 gold)",{gold:-40,joy:+16}],n:["Not today",{joy:-3}]},
+ {w:"Bandit Chief (captured)",f:"I_Cannon01",t:"I've been caught. Spare me and I'll serve your army.",y:["Pardon and recruit",{def:+8,joy:-5}],n:["Lock him in the dungeon",{joy:+5}]},
+ {w:"Mayor Greta",f:"I_C_Cheese",t:"We need a bigger granary before winter.",y:["Fund it (-30 gold)",{gold:-30,food:+30}],n:["Make do",{food:-5}]},
+ {w:"Dragon Hunter",f:"W_Bow01",t:"There's a dragon in the hills! I'll slay it for 80 gold.",y:["Hire (-80 gold)",{gold:-80,joy:+14,def:+6}],n:["Ignore the rumors",{joy:-7}]}
+];
+function loadIcons(){new Set([...Object.values(BUILD).map(b=>b.e),...PET.map(p=>p.f)]).forEach(n=>{const i=new Image();i.src=AS+"icons/"+n+".png";IMG[n]=i})}loadIcons();
+const RAID=["bandits","a wild boar herd","goblins","a rival baron's men","wolves"];
+let S;
+function fresh(){return{day:1,gold:120,food:60,def:12,joy:60,pop:20,b:{farm:1,market:0,barracks:0,wall:0,chapel:0,house:2},q:3,cur:null,over:false,log:"",best:0}}
+function load(){try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.b)return s}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
+S=load();
+const cap=()=>20+S.b.house*10;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function norm(){S.gold=Math.max(0,Math.round(S.gold));S.food=Math.max(0,Math.round(S.food));S.def=Math.max(0,Math.round(S.def));S.joy=clamp(Math.round(S.joy),0,100)}
+function hud(){
+  const it=[[ico("I_GoldCoin"),"Gold",S.gold],[ico("I_C_Bread"),"Food",S.food],[ico("A_Armour01"),"Defense",S.def],[ico("C_Hat01"),"Folk",S.pop+"/"+cap()],[ico("Ac_Medal01"),"Joy",S.joy+"%"],[ico("I_Clock"),"Day",S.day]];
+  $("#hud").innerHTML=it.map(([e,l,v])=>`<div class="stat">${e} ${v}<small>${l}</small>${l==="Joy"?`<div class="bar"><i style="width:${S.joy}%;background:${S.joy<30?"#d24":"#e9b949"}"></i></div>`:""}</div>`).join("");
+}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
+function apply(e,label){
+  const d=[];
+  for(const k of ["gold","food","def","joy"]){if(e[k]){S[k]+=e[k];d.push((e[k]>0?"+":"")+e[k]+" "+({gold:"gold",food:"food",def:"defense",joy:"joy"})[k])}}
+  norm();toast(label+(d.length?": "+d.join(", "):""));
+}
+function canPay(e){return (e.gold||0)+S.gold>=0&&(e.food||0)+S.food>=0}
+function next(){
+  hud();save();
+  if(S.over){showOver();return}
+  const p=$("#panel");
+  if(S.q<=0){endDay();return}
+  if(!S.cur)S.cur=Math.floor(Math.random()*PET.length);
+  const c=PET[S.cur],[yl,ye]=c.y,[nl,ne]=c.n;
+  S.walk=0;
+  p.innerHTML=`<h3>${ico(c.f,30)} ${c.w}</h3><p>${c.t}</p><div class="row"><button class="yes" id="yy" ${canPay(ye)?"":"disabled"}>${yl}</button><button class="no" id="nn">${nl}</button></div>`;
+  $("#yy").onclick=()=>{apply(ye,"Granted");S.cur=null;S.q--;sfx(660);next()};
+  $("#nn").onclick=()=>{apply(ne,"Denied");S.cur=null;S.q--;sfx(220);next()};
+}
+function endDay(){
+  const p=$("#panel");
+  // economy
+  const tax=Math.round(S.pop*0.7*(0.4+S.joy/100))+S.b.market*8;
+  const crop=S.b.farm*4+Math.round(S.pop*0.15);
+  const eat=Math.round(S.pop*0.35);
+  S.gold+=tax;S.food+=crop-eat;S.def+=S.b.barracks*0+0;S.joy+=S.b.chapel*3;
+  let lines=[`Taxes +${tax} gold. Farms +${crop} food, people eat ${eat}.`];
+  if(S.food<=0){S.food=0;S.joy-=14;const d=Math.ceil(S.pop*0.1);S.pop-=d;lines.push(`Famine! ${d} people left the kingdom.`)}
+  // growth
+  if(S.joy>=55&&S.food>25&&S.pop<cap()){const g2=Math.min(cap()-S.pop,1+Math.floor(S.joy/35));S.pop+=g2;lines.push(`${g2} newcomers joined the kingdom.`)}
+  // raid
+  const raidChance=S.day>3?0.38:0.1;
+  if(Math.random()<raidChance){
+    const threat=Math.round(8+S.day*2.2+rnd(0,10)),power=S.def+S.b.barracks*8+S.b.wall*15;
+    const who=pick(RAID);
+    if(power>=threat){lines.push(`${who} attacked (${threat}) but your defenses (${power}) held!`);S.joy+=3}
+    else{const loss=Math.min(S.gold,Math.round((threat-power)*3));S.gold-=loss;const d=Math.min(S.pop-1,Math.ceil((threat-power)/6));S.pop-=d;S.joy-=8;lines.push(`${who} raided you (${threat} vs ${power})! Lost ${loss} gold and ${d} people.`)}
+  }
+  S.joy-=1;norm();
+  S.best=Math.max(S.best,S.day);
+  if(S.joy<=0||S.pop<=2){S.over=true;S.log=S.joy<=0?"The people rose up and stormed the castle!":"The kingdom emptied out. Nobody is left to rule.";save();hud();showOver();return}
+  anim.night=1;track("night");
+  p.innerHTML=`<h3>Day ${S.day} is over</h3><p>${lines.join("<br>")}</p><div class="row"><button id="bn">Start day ${S.day+1}</button></div>`;
+  $("#bn").onclick=()=>{S.day++;S.q=3+Math.min(3,Math.floor(S.day/6));S.cur=null;anim.night=0;track('day');sfx(440);next()};
+  hud();save();
+}
+function showOver(){
+  $("#panel").innerHTML=`<h3>Your reign has ended</h3><p>${S.log}<br>You ruled for <b>${S.day}</b> days. Best reign: ${Math.max(S.best,S.day)} days.</p><div class="row"><button id="bn">Begin a new reign</button></div>`;
+  $("#bn").onclick=newReign;
+}
+function newReign(){const b=Math.max(S.best||0,S.day||0);S=fresh();S.best=b;anim.night=0;next();toast("A new reign begins!")}
+$("#bNew").onclick=()=>{if(confirm("Abandon this reign and start over?"))newReign()};
+function shop(){
+  const el=$("#shop");el.classList.add("on");
+  el.innerHTML=`<h2>Royal Builders — ${ico("I_GoldCoin")} ${S.gold}</h2><div class="grid">`+Object.entries(BUILD).map(([k,v])=>{
+    const n=S.b[k],cost=Math.round(v.cost*(1+n*0.25));
+    return `<div class="card"><b>${ico(v.e,28)} ${v.n} (${n}/${v.max})</b><span>${v.d}</span><button data-k="${k}" ${S.gold<cost||n>=v.max?"disabled":""}>${n>=v.max?"Maxed":"Build — "+cost+" gold"}</button></div>`}).join("")+`</div><p style="text-align:center"><button id="sx">Back to the throne</button></p>`;
+  el.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k,v=BUILD[k],cost=Math.round(v.cost*(1+S.b[k]*0.25));
+    if(S.gold<cost||S.b[k]>=v.max)return;S.gold-=cost;S.b[k]++;
+    if(k==="barracks")S.def+=8;if(k==="wall")S.def+=15;
+    norm();hud();save();sfx(520);shop();toast(v.n+" built!");
+  });
+  $("#sx").onclick=()=>el.classList.remove("on");
+}
+$("#bShop").onclick=shop;
+// ---------- music (CC0, OpenGameArt) ----------
+const mus={day:new Audio(AS+"The_Old_Tower_Inn.mp3"),night:new Audio(AS+"The_Bards_Tale.mp3")};
+Object.values(mus).forEach(a=>{a.loop=true;a.volume=.35;a.preload="none"});
+let muted=false,curTrack=null;try{muted=localStorage.getItem("dh_throne_mute")==="1"}catch(e){}
+function track(n){curTrack=n;Object.entries(mus).forEach(([k,a])=>{if(k===n&&!muted)a.play().catch(()=>{});else a.pause()})}
+function syncMute(){$("#bMute").textContent=muted?"Music: off":"Music: on"}
+$("#bMute").onclick=()=>{muted=!muted;try{localStorage.setItem("dh_throne_mute",muted?"1":"0")}catch(e){}syncMute();track(curTrack||"day")};
+syncMute();
+addEventListener("pointerdown",()=>{if(!curTrack)track("day")},{once:true});
+// ---------- sound ----------
+let ac;function sfx(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain();o.type="triangle";o.frequency.value=f;gn.gain.value=.06;o.connect(gn);gn.connect(ac.destination);o.start();gn.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25);o.stop(ac.currentTime+.26)}catch(e){}}
+// ---------- drawing ----------
+const anim={t:0,night:0,nl:0,folk:[],smoke:[]};
+for(let i=0;i<14;i++)anim.folk.push({x:rnd(0,1),y:rnd(0,1),dx:rnd(.0004,.001)*(Math.random()<.5?-1:1),c:pick(["#c33","#36a","#3a5","#a63","#939"])});
+function sky(x,y,w,h){
+  const night=anim.nl;
+  const gr=g.createLinearGradient(0,y,0,y+h);
+  gr.addColorStop(0,mix([110,180,240],[12,16,48],night));gr.addColorStop(1,mix([200,230,250],[40,40,80],night));
+  g.fillStyle=gr;g.fillRect(x,y,w,h);
+  // sun/moon
+  g.fillStyle=night>.5?"#f5f1d0":"#fff3b0";g.beginPath();g.arc(x+w*(night>.5?.78:.2),y+h*.22,16,0,7);g.fill();
+  g.fillStyle="#ffffffaa";for(let i=0;i<3;i++){const cx=x+((anim.t*8+i*130)%(w+80))-40;g.beginPath();g.ellipse(cx,y+25+i*22,26,9,0,0,7);g.fill()}
+}
+function mix(a,b,t){return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`}
+function kingdom(x,y,w,h){
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+  sky(x,y,w,h);
+  const gy=y+h*.55;
+  // hills
+  g.fillStyle=mix([88,150,80],[24,48,40],anim.nl);g.beginPath();g.moveTo(x,gy);g.quadraticCurveTo(x+w*.3,gy-40,x+w*.55,gy-8);g.quadraticCurveTo(x+w*.8,gy-44,x+w,gy-6);g.lineTo(x+w,y+h);g.lineTo(x,y+h);g.fill();
+  g.fillStyle=mix([70,130,64],[18,40,32],anim.nl);g.fillRect(x,gy+10,w,h);
+  // farms
+  for(let i=0;i<S.b.farm;i++){const fx=x+8+(i%4)*40,fy=gy+40+Math.floor(i/4)*20;g.fillStyle=mix([220,190,70],[80,70,30],anim.nl);g.fillRect(fx,fy,34,15);g.fillStyle=mix([160,140,40],[60,50,20],anim.nl);for(let k=0;k<4;k++)g.fillRect(fx,fy+k*4,34,1)}
+  // houses
+  const hn=Math.min(S.b.house*2+Math.floor(S.pop/10),24);
+  for(let i=0;i<hn;i++){const hx=x+w*.28+(i%8)*(w*.085)+((Math.floor(i/8)%2)*10),hy=gy+14+Math.floor(i/8)*18;
+    g.fillStyle=mix([210,180,140],[70,60,60],anim.nl);g.fillRect(hx,hy,16,12);g.fillStyle=mix([170,60,50],[60,24,24],anim.nl);g.beginPath();g.moveTo(hx-2,hy);g.lineTo(hx+8,hy-8);g.lineTo(hx+18,hy);g.fill();
+    if(anim.nl>.4){g.fillStyle="#ffd36a";g.fillRect(hx+6,hy+4,4,5)}}
+  // markets
+  for(let i=0;i<S.b.market;i++){const mx=x+w*.3+i*20,my=gy+2;g.fillStyle=i%2?"#d33":"#38c";g.fillRect(mx,my,14,6);g.fillStyle="#7a5128";g.fillRect(mx,my+6,14,5)}
+  // chapel
+  for(let i=0;i<S.b.chapel;i++){const cx=x+w*.88-i*26,cy=gy-6;g.fillStyle=mix([230,230,230],[80,80,100],anim.nl);g.fillRect(cx,cy,16,20);g.beginPath();g.moveTo(cx-2,cy);g.lineTo(cx+8,cy-14);g.lineTo(cx+18,cy);g.fillStyle="#6a4c93";g.fill();g.fillStyle="#fc3";g.fillRect(cx+7,cy-22,2,8);g.fillRect(cx+5,cy-20,6,2)}
+  // castle
+  const cx=x+w*.5-34,cy=gy-52;
+  g.fillStyle=mix([150,150,160],[50,50,70],anim.nl);g.fillRect(cx,cy,68,52);for(let i=0;i<5;i++)g.fillRect(cx+i*14,cy-6,8,6);
+  g.fillRect(cx-14,cy+10,16,42);g.fillRect(cx+66,cy+10,16,42);g.fillStyle=mix([180,60,60],[70,24,30],anim.nl);g.beginPath();g.moveTo(cx-16,cy+10);g.lineTo(cx-6,cy-8);g.lineTo(cx+4,cy+10);g.fill();g.beginPath();g.moveTo(cx+64,cy+10);g.lineTo(cx+74,cy-8);g.lineTo(cx+84,cy+10);g.fill();
+  g.fillStyle="#3a2a20";g.fillRect(cx+27,cy+30,14,22);g.fillStyle="#cc2";g.fillRect(cx+33,cy-20,2,14);g.fillStyle="#d33";g.fillRect(cx+35,cy-20,12,7);
+  // barracks / towers
+  for(let i=0;i<S.b.barracks;i++){const bx=x+10+i*24,by=gy-22;g.fillStyle=mix([120,120,130],[40,40,60],anim.nl);g.fillRect(bx,by,16,26);g.fillRect(bx-2,by-4,20,5);g.fillStyle="#ddd";g.fillRect(bx+7,by+8,2,8)}
+  // walls
+  if(S.b.wall>0){g.fillStyle=mix([130,130,140],[44,44,64],anim.nl);const wh=8+S.b.wall*5;g.fillRect(x,gy+4,w,wh);for(let i=0;i<w;i+=14)g.fillRect(x+i,gy+4-4,8,5)}
+  // folk
+  anim.folk.forEach((f,i)=>{if(i>S.pop/2)return;f.x+=f.dx;if(f.x<0||f.x>1)f.dx*=-1;g.fillStyle=f.c;g.fillRect(x+f.x*w,gy+20+f.y*(h*.35),3,6);g.fillStyle="#f1c9a0";g.fillRect(x+f.x*w,gy+17+f.y*(h*.35),3,3)});
+  // joy / unrest
+  if(S.joy<30){g.fillStyle="#c33";for(let i=0;i<3;i++){g.fillRect(x+w*.3+i*40+Math.sin(anim.t*3+i)*4,gy+34,2,16);g.fillRect(x+w*.3+i*40+2,gy+34,10,6)}}
+  if(S.food<10){g.fillStyle="#0006";g.fillRect(x,y,w,h)}
+  if(anim.nl>.05){g.fillStyle=`rgba(10,10,40,${anim.nl*.35})`;g.fillRect(x,y,w,h)}
+  g.restore();
+}
+function room(){
+  // back wall
+  g.fillStyle="#4a3a36";g.fillRect(0,0,W,H);
+  for(let r=0;r<10;r++)for(let c=0;c<17;c++){g.fillStyle=(r+c)%2?"#54423d":"#4a3a36";g.fillRect(c*60-(r%2)*30,r*36,60,36);g.strokeStyle="#33262288";g.strokeRect(c*60-(r%2)*30,r*36,60,36)}
+  // floor
+  g.fillStyle="#2c211d";g.fillRect(0,360,W,H-360);
+  for(let i=0;i<16;i++){g.strokeStyle="#00000044";g.beginPath();g.moveTo(i*64,360);g.lineTo(i*64,H);g.stroke()}
+  // carpet
+  g.fillStyle="#8b1d2c";g.beginPath();g.moveTo(560,360);g.lineTo(780,360);g.lineTo(880,H);g.lineTo(480,H);g.fill();
+  g.strokeStyle="#e9b949";g.lineWidth=4;g.beginPath();g.moveTo(560,360);g.lineTo(480,H);g.moveTo(780,360);g.lineTo(880,H);g.stroke();g.lineWidth=1;
+  // window (arched)
+  const wx=60,wy=44,ww=360,wh=300;
+  g.fillStyle="#2a1f1a";g.fillRect(wx-14,wy-14,ww+28,wh+28);
+  kingdom(wx,wy,ww,wh);
+  g.strokeStyle="#2a1f1a";g.lineWidth=8;g.beginPath();g.moveTo(wx+ww/2,wy);g.lineTo(wx+ww/2,wy+wh);g.moveTo(wx,wy+wh*.45);g.lineTo(wx+ww,wy+wh*.45);g.stroke();g.lineWidth=1;
+  g.fillStyle="#7a5a3a";g.fillRect(wx-22,wy+wh+8,ww+44,12);
+  // banners
+  g.fillStyle="#8b1d2c";g.fillRect(445,30,40,130);g.beginPath();g.moveTo(445,160);g.lineTo(465,140);g.lineTo(485,160);g.fill();
+  g.fillStyle="#e9b949";g.font="28px serif";g.textAlign="center";g.fillText("♛",465,90);
+  // torches
+  for(const tx of [500,900]){g.fillStyle="#6a4a2a";g.fillRect(tx-4,110,8,40);const fl=8+Math.sin(anim.t*14+tx)*3;g.fillStyle="#f90";g.beginPath();g.ellipse(tx,104,6,fl,0,0,7);g.fill();g.fillStyle="#ff6";g.beginPath();g.ellipse(tx,106,3,fl*.55,0,0,7);g.fill()}
+  // dais + throne
+  g.fillStyle="#6b5b55";g.fillRect(590,300,300,70);g.fillStyle="#7d6c66";g.fillRect(590,300,300,12);
+  g.fillStyle="#b8862b";g.fillRect(660,170,160,150);g.fillStyle="#d9a53a";g.fillRect(672,182,136,138);
+  g.fillStyle="#b8862b";g.beginPath();g.moveTo(660,170);g.lineTo(740,120);g.lineTo(820,170);g.fill();
+  g.fillStyle="#8b1d2c";g.fillRect(690,230,100,70);g.fillRect(682,262,116,38);
+  g.fillStyle="#b8862b";g.fillRect(650,250,22,60);g.fillRect(808,250,22,60);
+  // king
+  const bob=Math.sin(anim.t*2)*1.5;
+  g.fillStyle="#7a1d3a";g.fillRect(712,225+bob,56,66);g.fillStyle="#fff";g.fillRect(712,225+bob,56,6);
+  g.fillStyle="#f1c9a0";g.beginPath();g.arc(740,214+bob,17,0,7);g.fill();g.fillStyle="#6b4a2b";g.fillRect(724,222+bob,32,10);g.fillStyle="#3a2a20";g.fillRect(733,210+bob,4,4);g.fillRect(744,210+bob,4,4);
+  g.fillStyle="#ffd54a";g.beginPath();g.moveTo(722,200+bob);g.lineTo(726,182+bob);g.lineTo(733,194+bob);g.lineTo(740,178+bob);g.lineTo(747,194+bob);g.lineTo(754,182+bob);g.lineTo(758,200+bob);g.fill();
+  // petitioner
+  if(!S.over&&S.cur!=null&&S.q>0){
+    S.walk=Math.min(1,(S.walk||0)+.03);const p=S.walk,ex=1-Math.pow(1-p,3);
+    const px=1000-(1000-690)*ex,py=440+ (1-ex)*30;
+    g.fillStyle="#0004";g.beginPath();g.ellipse(px,py+54,28,8,0,0,7);g.fill();
+    const im=IMG[PET[S.cur].f],bob2=Math.sin(anim.t*10)*(p<1?4:0);
+    g.fillStyle="#0000003a";g.fillRect(px-46,py-82+bob2,92,92);g.strokeStyle="#c79a4a";g.lineWidth=3;g.strokeRect(px-46,py-82+bob2,92,92);g.lineWidth=1;
+    g.fillStyle="#3a2a20";g.fillRect(px-20,py+10+bob2,40,46);g.fillStyle="#f1c9a0";g.beginPath();g.arc(px,py-0+bob2+4,0,0,7);g.fill();
+    if(im&&im.complete){g.imageSmoothingEnabled=false;g.drawImage(im,px-34,py-74+bob2,68,68)}
+  }
+  // gold sparkle line
+  g.textAlign="left";g.fillStyle="#ffffff88";g.font="13px sans-serif";g.fillText(`Petitions left today: ${Math.max(0,S.q)}`,12,H-10);
+}
+let last=0;
+function loop(ts){
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;anim.t+=dt;
+  anim.nl+=((anim.night?1:0)-anim.nl)*Math.min(1,dt*2);
+  room();requestAnimationFrame(loop);
+}
+// back link + start
+if(S.over){S.over=true}
+hud();next();requestAnimationFrame(loop);
+})();
+</script>
+<a href="../douggames.html" id="dhBackToGames" style="position:fixed;top:10px;left:10px;z-index:2147483000;padding:8px 14px;border-radius:999px;background:rgba(10,12,28,.7);border:1px solid rgba(255,255,255,.25);color:#fff;font:800 13px system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(8px)">&larr; Games</a>
+<script src="../engage.js?v=1" defer></script>
+</body></html>

@@ -22,7 +22,7 @@
     }
     if (!document.querySelector('link[data-dh-app-look]')) {
       const look = document.createElement("link");
-      look.rel = "stylesheet"; look.href = new URL("dh-app-look.css?v=20261123-twentyeight", root).href;
+      look.rel = "stylesheet"; look.href = new URL("dh-app-look.css?v=20261213-remake2", root).href;
       look.dataset.dhAppLook = "true"; document.head.appendChild(look);
     }
     if (!document.querySelector('script[data-dh-seasonal-js]')) {
@@ -901,6 +901,7 @@
       ["Settings","/settings.html","Account preferences and site settings","Your space","⚙","settings preferences account"],
       ["Games","/douggames.html","Browse games and find Game Maker","Play & create","🎮","games play"],
       
+      ["Obamify (New Hot Tool)","/Tools/obamify.html","Turn any image into Obama","Tools","🔥","obamify obama image morph tool new hot"],
       ["DougCode / Game Maker","/Scripting/scripting.html","Build projects or make a game","Create","⌘","code coding editor project game maker"],
       ["Community Chat","/chat.html","Talk with the DougHub community","Community","◌","chat messages conversation"],
       ["DougForum","/dougforum.html","Browse discussions and ask questions","Community","☷","forum discussions posts"],

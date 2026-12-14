@@ -434,3 +434,39 @@ img,video,canvas,svg,iframe{max-width:100%}
   .dh-wrap,main{max-width:1500px}
   body:has(.dh-head) main{width:min(1500px,calc(100% - 64px))}
 }
+
+/* ===== DougHub Remake v2 (2026-12): one refreshed look for every page the nav reaches =====
+   Cosmetic only: no sizes or layout that pages rely on are changed. */
+:root{--dh-bg:#080b1a;--dh-panel:#10163199;--dh-panel2:#171e44;--dh-line:#2b3470;--dh-a:#7c83ff;--dh-b:#c06bff;--dh-c:#5eead4;--dh-r:22px;--dh-glow:0 18px 50px -18px #7c83ff88}
+body{background:radial-gradient(1100px 520px at 85% -8%,#3b2a7a88,transparent 60%),radial-gradient(900px 480px at -5% 12%,#12307a66,transparent 60%),radial-gradient(700px 400px at 50% 115%,#0f4a5a44,transparent 60%),var(--dh-bg)!important;letter-spacing:.005em}
+h1,h2,h3{letter-spacing:-.02em}
+h1{font-weight:850}
+::selection{background:#7c83ff66}
+a{transition:color .15s}
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#4a54a8 transparent}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#3a4496;border-radius:9px}::-webkit-scrollbar-thumb:hover{background:#5560c8}
+/* header: floating glass bar */
+header{background:#080b1ab8!important;border-bottom:1px solid #ffffff14!important;box-shadow:0 10px 40px -20px #000c}
+header .logo{letter-spacing:-.03em;font-weight:850!important}
+header .nav>a,header .nav .nav-link{background:transparent!important;border:1px solid transparent!important;color:var(--dh-mute);font-weight:700;padding:8px 15px;transition:background .18s,color .18s,border-color .18s}
+header .nav>a:hover,header .nav .nav-link:hover{background:#ffffff0f!important;color:#fff;border-color:#ffffff1c!important}
+header .nav>a.active,header .nav>a[aria-current=page]{background:linear-gradient(135deg,var(--dh-a),var(--dh-b))!important;color:#fff!important;box-shadow:0 8px 26px -8px #7c83ffcc}
+/* buttons */
+.button,a.button,button.button,.btn-line,.btn-text{transition:transform .15s,border-color .15s,box-shadow .15s,background .15s}
+.button-primary,a.button-primary,button.button-primary,.btn-dl{background:linear-gradient(135deg,var(--dh-a),var(--dh-b))!important;box-shadow:var(--dh-glow)!important}
+.button-primary:hover,.btn-dl:hover{transform:translateY(-2px);box-shadow:0 22px 54px -16px #a855f7cc!important}
+/* cards: glass tiles with a soft rim light */
+.panel,.card,.stat,.game-card,.project-card,.post-card,.forum-card,.tile,.sp,.dh-gc,.dh-box{background:linear-gradient(180deg,#ffffff0a,#ffffff03),var(--dh-panel)!important;border:1px solid #ffffff17!important;border-radius:var(--dh-r)!important;box-shadow:0 14px 40px -24px #000}
+.game-card:hover,.project-card:hover,.tile:hover,.sp:hover,.dh-gc:hover{transform:translateY(-4px);border-color:#7c83ffaa!important;box-shadow:var(--dh-glow)!important}
+/* form fields */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select{background:#0a0f26cc!important;border:1px solid #ffffff1f!important;border-radius:14px!important;color:var(--dh-text);transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--dh-a)!important;box-shadow:0 0 0 4px #7c83ff2b!important;outline:none!important}
+::placeholder{color:#8088b8}
+/* section labels */
+.dh-title{color:#8f98d8;letter-spacing:.14em}
+.dh-title::before{content:"";display:inline-block;width:18px;height:3px;margin-right:10px;vertical-align:middle;border-radius:3px;background:linear-gradient(90deg,var(--dh-a),var(--dh-b))}
+/* hero text */
+.gradient-text,.grad{background:linear-gradient(90deg,#a5b4fc,#e0aaff 55%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.game-card:hover,.project-card:hover,.tile:hover,.sp:hover,.dh-gc:hover{transform:none}}

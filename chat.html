@@ -1014,6 +1014,45 @@ main {
 @media(max-width:620px){.chat-sound-toggle{padding:7px 8px;font-size:10px}.chat-sound-toggle #chatSoundLabel{font-size:10px}}
 </style>
 
+<style id="chat-fill-screen-laptop">
+/* Community Chat: fill the whole screen under the header and fit laptop screens (13-15", 1280-1536px wide, 125-150% scaling). */
+html,body{height:100%;height:100dvh}
+body{min-height:0!important;height:100vh;height:100dvh;display:flex!important;flex-direction:column;overflow:hidden!important}
+header.dh-head{flex:0 0 auto}
+main{flex:1 1 0!important;min-height:0!important;height:auto!important;width:100%!important;padding:8px 10px 10px!important;display:flex!important;overflow:hidden!important}
+.chat-container{flex:1 1 auto!important;height:100%!important;min-height:0!important;border-radius:14px!important}
+.chat-workspace{grid-template-columns:clamp(190px,18vw,260px) minmax(0,1fr)!important}
+.chat-main-panel .messages{padding:clamp(10px,1.6vh,18px) clamp(12px,1.8vw,26px)!important}
+.message-bubble{max-width:min(78%,720px)}
+@media(min-width:761px) and (max-width:1500px){
+  header.dh-head{height:58px!important;padding:0 clamp(12px,2vw,28px)!important}
+  header.dh-head .logo{font-size:19px}
+  header.dh-head .logo-icon{width:32px;height:32px}
+  main{padding:6px 8px 8px!important}
+  .chat-top{min-height:50px!important;padding:6px 14px!important}
+  .chat-heading h1{font-size:19px!important}
+  .chat-heading span{font-size:11px}
+  .chat-main-panel .composer{padding:8px 12px!important}
+  .sidebar-heading{padding:11px 13px 7px!important}
+  .chat-sidebar .group-pill{padding:8px 10px!important}
+}
+@media(min-width:761px) and (max-height:800px){
+  header.dh-head{height:50px!important}
+  header.dh-head .nav a,header.dh-head .nav button{padding-top:6px!important;padding-bottom:6px!important;font-size:13px}
+  main{padding:4px 6px 6px!important}
+  .chat-top{min-height:44px!important;padding:4px 12px!important}
+  .chat-heading span{display:none}
+  .chat-main-panel .messages{gap:8px;padding-top:8px!important;padding-bottom:8px!important}
+  .chat-main-panel .composer{padding:6px 10px!important}
+  .chat-sidebar .group-description{display:none}
+}
+@media(max-width:760px){
+  main{padding:4px!important}
+  .chat-container{border-radius:10px!important}
+  .chat-sidebar{max-height:30vh}
+  .message-bubble{max-width:90%}
+}
+</style>
 </head>
 
 </head>
