@@ -58,7 +58,7 @@ body.drag #view{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa66}
 <input type="file" id="file" accept="image/*" hidden>
 <script>
 (function () {
-  var N = 160, OUT = 640, BLOCK = OUT / N, COUNT = N * N;
+  var N = 160, OUT = 640, BLOCK = OUT / N, COUNT = N * N, SPREAD = .4, DURATION = 5500;
   var $ = function (id) { return document.getElementById(id); };
   var view = $("view"), vx = view.getContext("2d");
   var frame = vx.createImageData(OUT, OUT), buf = new Uint32Array(frame.data.buffer);
@@ -189,37 +189,55 @@ body.drag #view{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa66}
       }
       status("Rearranging " + COUNT.toLocaleString() + " pixels… " + Math.round(round / ROUNDS * 100) + "%");
       if (round < ROUNDS) return setTimeout(step, 0);
-      var colour = new Uint32Array(COUNT), delay = new Float32Array(COUNT), bend = new Float32Array(COUNT);
+      var colour = new Uint32Array(COUNT), delay = new Float32Array(COUNT), at = new Int32Array(COUNT);
       for (var t = 0; t < COUNT; t++) {
-        var p = who[t] * 4;
+        var p = who[t] * 4, sx = who[t] % N / N, sy = (who[t] / N | 0) / N;
         colour[t] = (255 << 24 | S[p + 2] << 16 | S[p + 1] << 8 | S[p]) >>> 0;
-        delay[t] = Math.random() * .3;
-        bend[t] = (Math.random() - .5) * 60;
+        // Sweep from the top left corner, with a slight ripple.
+        delay[t] = SPREAD * Math.max(0, Math.min(1, (sx + sy) / 2 + .08 * Math.sin(sx * 14) * Math.sin(sy * 11) + Math.random() * .04));
+        at[who[t]] = t; // which finished pixel starts at this spot
       }
-      busy = false; done({ who: who, colour: colour, delay: delay, bend: bend });
+      busy = false; done({ who: who, colour: colour, delay: delay, at: at });
     })();
   }
 
+  /* Pixels leave in a soft wave and follow gentle curves. Neighbours move
+     together, and squares grow while flying so no holes open up. */
+  function ease(q) { return q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; }
   function draw(progress) {
-    buf.fill(0xff1a0705);
+    buf.fill(0xff200e0b);
+    if (progress > 0 && progress < 1) underlay(progress);
     for (var t = 0; t < COUNT; t++) {
-      var s = plan.who[t], q = (progress - plan.delay[t]) / .7;
-      q = q < 0 ? 0 : q > 1 ? 1 : q * q * (3 - 2 * q);
+      var s = plan.who[t], q = (progress - plan.delay[t]) / (1 - SPREAD);
+      q = q < 0 ? 0 : q > 1 ? 1 : ease(q);
       var sx = s % N, sy = s / N | 0, tx = t % N, ty = t / N | 0;
-      var arc = Math.sin(q * Math.PI) * plan.bend[t];
-      var X = Math.round((sx + (tx - sx) * q) * BLOCK + arc), Y = Math.round((sy + (ty - sy) * q) * BLOCK - arc);
-      if (X < 0) X = 0; else if (X > OUT - BLOCK) X = OUT - BLOCK;
-      if (Y < 0) Y = 0; else if (Y > OUT - BLOCK) Y = OUT - BLOCK;
-      for (var r = 0; r < BLOCK; r++) buf.fill(plan.colour[t], (Y + r) * OUT + X, (Y + r) * OUT + X + BLOCK);
+      var lift = Math.sin(q * Math.PI), dx = (tx - sx) * BLOCK, dy = (ty - sy) * BLOCK;
+      var size = BLOCK + Math.round(lift * 3);
+      var X = Math.round(sx * BLOCK + dx * q - dy * lift * .18), Y = Math.round(sy * BLOCK + dy * q + dx * lift * .18);
+      if (X < 0) X = 0; else if (X > OUT - size) X = OUT - size;
+      if (Y < 0) Y = 0; else if (Y > OUT - size) Y = OUT - size;
+      for (var r = 0; r < size; r++) buf.fill(plan.colour[t], (Y + r) * OUT + X, (Y + r) * OUT + X + size);
     }
     vx.putImageData(frame, 0, 0);
+  }
+  // A dimmed blend of the start and end pictures sits behind the moving pixels.
+  function underlay(k) {
+    for (var t = 0; t < COUNT; t++) {
+      var a = plan.colour[plan.at[t]], b = plan.colour[t];
+      var r = ((a & 255) * (1 - k) + (b & 255) * k) * .6;
+      var g = ((a >> 8 & 255) * (1 - k) + (b >> 8 & 255) * k) * .6;
+      var bl = ((a >> 16 & 255) * (1 - k) + (b >> 16 & 255) * k) * .6;
+      var c = (255 << 24 | bl << 16 | g << 8 | r) >>> 0, at = (t / N | 0) * BLOCK * OUT + (t % N) * BLOCK;
+      for (var y = 0; y < BLOCK; y++) buf.fill(c, at + y * OUT, at + y * OUT + BLOCK);
+    }
   }
   function animate(from, to, done) {
     cancelAnimationFrame(anim);
     var start = 0;
+    draw(from);
     anim = requestAnimationFrame(function tick(now) {
-      if (!start) start = now;
-      var k = Math.min(1, (now - start) / 4000);
+      if (!start) start = now + 350; // hold the first picture for a moment
+      var k = Math.max(0, Math.min(1, (now - start) / DURATION));
       draw(from + (to - from) * k);
       if (k < 1) anim = requestAnimationFrame(tick); else if (done) done();
     });
