@@ -1,11 +1,7 @@
-# DougHub Open Game Art Pack
+# DougHub game art
 
-The SVG files in this directory are original DougHub illustrations made for the official game collection.
+Cover art (`*.svg`) and in-game backdrops (`bg/*.svg`) made for DougHub.
 
-- **License:** CC0 1.0 Universal
-- **License text:** [LICENSE.txt](./LICENSE.txt)
-- **Full license:** https://creativecommons.org/publicdomain/zero/1.0/
-
-Artwork is free to copy, modify, redistribute, and use, including commercially. Attribution is appreciated but not required.
-
-The CC0 dedication covers only these original artwork files. It does not relicense game code or third-party assets used by individual games.
+- Many covers include emoji artwork from **OpenMoji** (https://openmoji.org), licensed **CC BY-SA 4.0**. Those covers are shared under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+- Some include **Kenney** artwork (https://kenney.nl), CC0.
+- Original DougHub shapes and characters in these files are CC0 1.0.
