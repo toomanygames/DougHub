@@ -200,7 +200,7 @@
     `;
     document.head.appendChild(style);
   }
-  const MAIN_NAV_PAGES = new Set(["index.html", "dashboard.html", "douggames.html", "dougtube.html", "douqhub-music.html", "dougforum.html", "chat.html", "scripting/scripting.html", "tos.html", "settings.html", "report.html", "my-games.html", "download.html", "privacy.html", "install-guide.html", "dmail.html", "chat-calls.html", "inbox.html", "profile.html", "games/shop.html", "games/character-editor.html", "games/daily-arcade.html", "music-maker.html", "video-editor.html"]);
+  const MAIN_NAV_PAGES = new Set(["tools/obamify.html", "index.html", "dashboard.html", "douggames.html", "dougtube.html", "douqhub-music.html", "dougforum.html", "chat.html", "scripting/scripting.html", "tos.html", "settings.html", "report.html", "my-games.html", "download.html", "privacy.html", "install-guide.html", "dmail.html", "chat-calls.html", "inbox.html", "profile.html", "games/shop.html", "games/character-editor.html", "games/daily-arcade.html", "music-maker.html", "video-editor.html"]);
 
   function normalizePrimaryNav() {
     const current = pathKey();
@@ -901,7 +901,7 @@
       ["Settings","/settings.html","Account preferences and site settings","Your space","⚙","settings preferences account"],
       ["Games","/douggames.html","Browse games and find Game Maker","Play & create","🎮","games play"],
       
-      ["Obamify (New Hot Tool)","/Tools/obamify.html","Turn any image into Obama","Tools","🔥","obamify obama image morph tool new hot"],
+      ["Obamify (New Hot Tool)","/Tools/obamify.html","Turn one picture into another","Tools","🔥","obamify obama image morph tool new hot"],
       ["DougCode / Game Maker","/Scripting/scripting.html","Build projects or make a game","Create","⌘","code coding editor project game maker"],
       ["Community Chat","/chat.html","Talk with the DougHub community","Community","◌","chat messages conversation"],
       ["DougForum","/dougforum.html","Browse discussions and ask questions","Community","☷","forum discussions posts"],

@@ -1,458 +1,259 @@
 <!DOCTYPE html>
-<html>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-
-<!-- Disable zooming: -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-
+<html lang="en">
 <head>
-    <title>Obamify — DougHub</title>
-
-    <meta name="description" content="revolutionary new technology that turns any image into obama">
-    <meta name="keywords" content="image processing, image morphing, optimal transport, meme generator">
-    <meta name="author" content="Spu7Nix">
-    <meta name="robots" content="index, follow">
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://obamify.com/">
-    <meta property="og:title" content="obamify">
-    <meta property="og:description" content="revolutionary new technology that turns any image into obama">
-    <meta property="og:image" content="https://obamify.com/assets/android-chrome-512x512.png">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
-    <meta property="og:site_name" content="obamify">
-
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://obamify.com/">
-    <meta property="twitter:title" content="obamify">
-    <meta property="twitter:description" content="revolutionary new technology that turns any image into obama">
-    <meta property="twitter:image" content="https://obamify.com/assets/android-chrome-512x512.png">
-
-    <meta name="application-name" content="obamify">
-    <meta name="format-detection" content="telephone=no">
-
-    <!-- config for our rust wasm binary. go to https://trunkrs.dev/assets/#rust for more customization -->
-    
-
-    <!-- this is the base url relative to which other urls will be constructed. trunk will insert this from the public-url option -->
-    
-
-    <link rel="icon" href="../DougHub.svg" type="image/svg+xml">
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-
-    
-    
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="white">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#404040">
-
-    <style>
-        html {
-            /* Remove touch delay: */
-            touch-action: manipulation;
-        }
-
-        body {
-            /* Light mode background color for what is not covered by the egui canvas,
-            or where the egui canvas is translucent. */
-            background: #909090;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            body {
-                /* Dark mode background color for what is not covered by the egui canvas,
-                or where the egui canvas is translucent. */
-                background: #404040;
-            }
-        }
-
-        /* Allow canvas to fill entire web page: */
-        html,
-        body {
-            overflow: hidden;
-            margin: 0 !important;
-            padding: 0 !important;
-            height: 100%;
-            width: 100%;
-        }
-
-        /* Make canvas fill entire document: */
-        canvas {
-            margin-right: auto;
-            margin-left: auto;
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            /* Limit canvas size for WebGL compatibility (max 4096x4096) */
-            max-width: 4096px;
-            max-height: 4096px;
-        }
-
-        .centered {
-            margin-right: auto;
-            margin-left: auto;
-            display: block;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #f0f0f0;
-            font-size: 24px;
-            font-family: Ubuntu-Light, Helvetica, sans-serif;
-            text-align: center;
-        }
-
-        #rfd-output {
-            font-weight: bold;
-            padding-bottom: 10px;
-            padding-top: 10px;
-        }
-
-        #rfd-input {
-            font-weight: bold;
-            padding-bottom: 10px;
-            padding-top: 10px;
-        }
-
-        #rfd-card {
-            font-family: Arial, Helvetica, sans-serif;
-            border: white 1px solid;
-            border-radius: 10px;
-        }
-
-        /* ---------------------------------------------- */
-        /* Loading animation from https://loading.io/css/ */
-        .lds-dual-ring {
-            display: inline-block;
-            width: 24px;
-            height: 24px;
-        }
-
-        .lds-dual-ring:after {
-            content: " ";
-            display: block;
-            width: 24px;
-            height: 24px;
-            margin: 0px;
-            border-radius: 50%;
-            border: 3px solid #fff;
-            border-color: #fff transparent #fff transparent;
-            animation: lds-dual-ring 1.2s linear infinite;
-        }
-
-        @keyframes lds-dual-ring {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* Bottom-left corner icons */
-        .bottom-left-icons {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            z-index: 1000;
-        }
-
-        .icon-link {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
-            background-color: rgba(0, 0, 0, 1.0);
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            overflow: visible;
-        }
-
-        .icon-link:hover {
-            transform: scale(1.1);
-            background-color: rgba(0, 0, 0, 1.0);
-        }
-
-        .icon-link img {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-        }
-
-        .icon-text {
-            position: absolute;
-            left: 100%;
-            bottom: 0;
-            background-color: rgba(0, 0, 0, 0.9);
-            color: white;
-            padding: 8px 8px;
-            padding-left: 8px;
-            border-radius: 0 8px 8px 0;
-            font-family: Fira Code, monospace, sans-serif;
-            font-size: 10px;
-            white-space: nowrap;
-            margin-left: 0px;
-            opacity: 0;
-            transform: translateX(-10px);
-            transition: all 0.3s ease;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        .bottom-left-icons:hover .icon-text {
-            padding-left: 18px;
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .bottom-left-icons:hover .icon-link {
-            border-radius: 12px 12px 0 12px;
-        }
-
-        .error {
-            padding-top: 10px;
-            font-size: small;
-            opacity: 0.6;
-        }
-
-        .shop-popup {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            background-color: rgba(0, 0, 0, 1.0);
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            overflow: visible;
-            padding: 10px;
-            
-            font-family: Fira Code, monospace, sans-serif;
-        }
-
-        .shop-popup a {
-            color:rgba(135, 80, 203, 1.0)
-        }
-
-        .close-popup {
-            position: relative;
-            color:rgb(222, 54, 54);
-
-            top: 0px;
-            right: 3px;
-            transform: translateY(-20px);
-            cursor: pointer;
-            z-index: 1001;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e20">
+<title>Obamify • DougHub</title>
+<meta name="description" content="Rearrange the pixels of one picture until it turns into another. Runs entirely in your browser.">
+<link rel="icon" href="../DougHub.svg" type="image/svg+xml">
+<script src="../display.js"></script>
+<script src="../nav.js?v=20261123-twentynine" defer></script>
+<style>
+:root{color-scheme:dark;--mute:#a3acd9;--panel:#141935;--panel2:#1a2048;--line:#2a3160}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0b0e20;color:#f1f3ff;font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}
+header.dh-head{height:70px;position:sticky;top:0;z-index:1000;padding:0 clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+header .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800}header .logo-icon{width:40px;height:40px;display:block}
+header .nav{display:flex;align-items:center;gap:8px}
+main{width:min(1100px,calc(100% - 24px));margin:0 auto;padding:10px 0 30px;display:grid;grid-template-columns:300px 1fr;gap:12px;align-items:start}
+h1{margin:0;font-size:26px}h2{margin:0 0 8px;font-size:12px;letter-spacing:.12em;color:var(--mute)}
+p{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:1.5}
+.card{padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pick{aspect-ratio:1;padding:0;border-radius:12px;border:2px solid var(--line);background:var(--panel2);cursor:pointer;overflow:hidden;font-size:22px;color:inherit}
+.pick canvas{width:100%;height:100%;display:block}.pick canvas[hidden]{display:none}
+.pick.on{border-color:#a78bfa;box-shadow:0 0 0 2px #a78bfa55}
+.b{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:inherit;cursor:pointer;font:800 14px Inter,Arial,sans-serif}
+.b:hover{border-color:#8b5cf6}.b.pri{background:linear-gradient(135deg,#6366f1,#a855f7);border-color:transparent}
+.b:disabled{opacity:.45;cursor:default}
+.go{width:100%;font-size:16px;padding:13px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+#view{width:min(100%,calc(100dvh - 190px));min-width:240px;aspect-ratio:1;border-radius:18px;border:1px solid var(--line);background:#05071a;image-rendering:pixelated}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+#status{min-height:20px;color:var(--mute);font-size:13px}
+body.drag #view{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa66}
+@media(max-width:760px){main{grid-template-columns:1fr}#view{width:100%}}
+</style>
 </head>
-
 <body>
-<a href="../index.html" style="position:fixed;top:10px;right:12px;z-index:99999;padding:7px 13px;border-radius:99px;background:#141935e6;border:1px solid #2a3160;color:#f1f3ff;font:700 13px system-ui,sans-serif;text-decoration:none">← DougHub</a>
-    <!-- The WASM code will resize the canvas dynamically -->
-    <!-- the id is hardcoded in main.rs . so, make sure both match. -->
-    <canvas id="the_canvas_id"></canvas>
-
-    <!-- the loading spinner will be removed in main.rs -->
-    <div class="centered" id="loading_text">
-        <noscript>You need javascript to use this website</noscript>
-        <p style="font-size:16px">
-            Loading…
-        </p>
-        <div class="lds-dual-ring"></div>
+<header class="dh-head"><a href="../index.html" class="logo"><span class="logo-icon"></span><span>DougHub</span></a><nav class="nav" aria-label="Main navigation"></nav></header>
+<main>
+  <aside>
+    <div class="card"><h1>Obamify</h1><p>The DougHub version. It moves every pixel of your picture until it looks like the target. Pictures stay on your computer.</p></div>
+    <div class="card"><h2>1. YOUR PICTURE</h2><div class="picks" id="srcPicks"></div><p>Upload, drop or paste any image.</p></div>
+    <div class="card"><h2>2. TURN IT INTO</h2><div class="picks" id="tgtPicks"></div></div>
+    <button class="b pri go" id="go" type="button">&#10024; Obamify it</button>
+  </aside>
+  <section class="stage">
+    <canvas id="view" width="640" height="640" aria-label="Morph preview"></canvas>
+    <div id="status" role="status"></div>
+    <div class="row">
+      <button class="b" id="play" type="button" disabled>&#9654; Morph</button>
+      <button class="b" id="back" type="button" disabled>&#9664; Reverse</button>
+      <button class="b" id="png" type="button" disabled>Save picture</button>
+      <button class="b" id="vid" type="button" disabled>Save video</button>
     </div>
-
-    <!-- Bottom-left corner icons -->
-    <div class="bottom-left-icons">
-        <a href="https://github.com/Spu7Nix/obamify" class="icon-link" target="_blank" rel="noopener noreferrer">
-            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTgiIGhlaWdodD0iOTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00OC44NTQgMEMyMS44MzkgMCAwIDIyIDAgNDkuMjE3YzAgMjEuNzU2IDEzLjk5MyA0MC4xNzIgMzMuNDA1IDQ2LjY5IDIuNDI3LjQ5IDMuMzE2LTEuMDU5IDMuMzE2LTIuMzYyIDAtMS4xNDEtLjA4LTUuMDUyLS4wOC05LjEyNy0xMy41OSAyLjkzNC0xNi40Mi01Ljg2Ny0xNi40Mi01Ljg2Ny0yLjE4NC01LjcwNC01LjQyLTcuMTctNS40Mi03LjE3LTQuNDQ4LTMuMDE1LjMyNC0zLjAxNS4zMjQtMy4wMTUgNC45MzQuMzI2IDcuNTIzIDUuMDUyIDcuNTIzIDUuMDUyIDQuMzY3IDcuNDk2IDExLjQwNCA1LjM3OCAxNC4yMzUgNC4wNzQuNDA0LTMuMTc4IDEuNjk5LTUuMzc4IDMuMDc0LTYuNi0xMC44MzktMS4xNDEtMjIuMjQzLTUuMzc4LTIyLjI0My0yNC4yODMgMC01LjM3OCAxLjk0LTkuNzc4IDUuMDE0LTEzLjItLjQ4NS0xLjIyMi0yLjE4NC02LjI3NS40ODYtMTMuMDM4IDAgMCA0LjEyNS0xLjMwNCAxMy40MjYgNS4wNTJhNDYuOTcgNDYuOTcgMCAwIDEgMTIuMjE0LTEuNjNjNC4xMjUgMCA4LjMzLjU3MSAxMi4yMTMgMS42MyA5LjMwMi02LjM1NiAxMy40MjctNS4wNTIgMTMuNDI3LTUuMDUyIDIuNjcgNi43NjMuOTcgMTEuODE2LjQ4NSAxMy4wMzggMy4xNTUgMy40MjIgNS4wMTUgNy44MjIgNS4wMTUgMTMuMiAwIDE4LjkwNS0xMS40MDQgMjMuMDYtMjIuMzI0IDI0LjI4MyAxLjc4IDEuNTQ4IDMuMzE2IDQuNDgxIDMuMzE2IDkuMTI2IDAgNi42LS4wOCAxMS44OTctLjA4IDEzLjUyNiAwIDEuMzA0Ljg5IDIuODUzIDMuMzE2IDIuMzY0IDE5LjQxMi02LjUyIDMzLjQwNS0yNC45MzUgMzMuNDA1LTQ2LjY5MUM5Ny43MDcgMjIgNzUuNzg4IDAgNDguODU0IDB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="source code" />
-            <span class="icon-text">source code</span>
-        </a>
-        <a href="https://spu7nix.net" class="icon-link" target="_blank" rel="noopener noreferrer">
-            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApQAAAKUCAYAAAC6z6g8AAAAAXNSR0IArs4c6QAAFJlJREFUeJzt3Vu0XWV9xuG9kHBKCAkJhIQQCYdYxYKKhyIeUBSCiIJSD7SWFhVRQcEKRdtBW9uq9YAipSAWW4SKFEZBkQJqUVSkWKmASi0hhFNCQhISEsLZ7l7VqzjGn/HOzDnX2s9zvUay9v6+lfzGvFjv2BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM0YTBpf2PV7AOjEE2NXjTf5520xdsigyT8PYFhs1vUbAABguAlKAAAighIAgIigBAAgIigBAIgISgAAIoISAICIoAQAICIoAQCIWMoBRk7TCzhNs6gDjBpPKAEAiAhKAAAighIAgIigBAAgIigBAIgISgAAIoISAICIoAQAICIoAQCIWMoBOtf3ZZu+s7wDdM0TSgAAIoISAICIoAQAICIoAQCICEoAACKCEgCAiKAEACAiKAEAiAhKAAAilnKATcYCTr9Y1AE2FU8oAQCICEoAACKCEgCAiKAEACAiKAEAiAhKAAAighIAgIigBAAgIigBAIhYygF+zbINT4flHeD/eUIJAEBEUAIAEBGUAABEBCUAABFBCQBARFACABARlAAARAQlAAARQQkAQMRSDkwAFnDokkUdGH2eUAIAEBGUAABEBCUAABFBCQBARFACABARlAAARAQlAAARQQkAQERQAgAQsZQDQ8wCDqPEog4ML08oAQCICEoAACKCEgCAiKAEACAiKAEAiAhKAAAighIAgIigBAAgIigBAIhYyoEWWbZpR98XV9yDdvT9HsAo8YQSAICIoAQAICIoAQCICEoAACKCEgCAiKAEACAiKAEAiAhKAAAighIAgIilHGiA5ZN2VJdPBk9sWTyP4svKeyu1P2980pOlP9G9aodFHch5QgkAQERQAgAQEZQAAEQEJQAAEUEJAEBEUAIAEBGUAABEBCUAABFBCQBAxFIOE5IFknY0vUCy2aOTS+f2v1tv6PXyyWaPb1X7ObZ8rNGfw71vh+UdJiJPKAEAiAhKAAAighIAgIigBAAgIigBAIgISgAAIoISAICIoAQAICIoAQCIWMphpFgCaUd1CeQZ66cVz6P2sl9t+9CEWiDZ7JEptV/MoPay6oKQz1E7LOowSjyhBAAgIigBAIgISgAAIoISAICIoAQAICIoAQCICEoAACKCEgCAiKAEACBiKYehYLkj0/Qix+ZrZ5bO46lpqzpZAun7felqIeUZD08t/V5+NWVdo++v7+fRdxZ1GAaeUAIAEBGUAABEBCUAABFBCQBARFACABARlAAARAQlAAARQQkAQERQAgAQsZTDJmEZox3VBY0tVs0uncf4WO3Ynpy53AJOC7paSNl83fRGf89PTV1T+jkm2vl2xfIOm4InlAAARAQlAAARQQkAQERQAgAQEZQAAEQEJQAAEUEJAEBEUAIAEBGUAABELOXwtFiyaEd1yWLLFbuUzuPxWfdathlhfV8+2XztzNI9eGraKos6PdL3e0W/eEIJAEBEUAIAEBGUAABEBCUAABFBCQBARFACABARlAAARAQlAAARQQkAQMRSzoizKNGOphcltlo6v3Ruj+28xAIOjetqIWXS6lmle/XkjBWNvj/3uR2Wd0abJ5QAAEQEJQAAEUEJAEBEUAIAEBGUAABEBCUAABFBCQBARFACABARlAAARCzlDCnLDu2oLjtsfc+C4nnUXvbovEUWcOi9rpZPtlg5p9F7+sQOy0o/h89HOyzqDCdPKAEAiAhKAAAighIAgIigBAAgIigBAIgISgAAIoISAICIoAQAICIoAQCIWMppiYWFdjS9sLDNkueUzu2R+bdZtoFQVwspW67YpfQ5enzWvY2+P5/fdljeaYcnlAAARAQlAAARQQkAQERQAgAQEZQAAEQEJQAAEUEJAEBEUAIAEBGUAABELOWELB20o7p0MHnRPsXzqL1sw563WsAZYU0vaDi3dnS2qLNs19r5Dmove3z23aWfw71qh0WdjCeUAABEBCUAABFBCQBARFACABARlAAARAQlAAARQQkAQERQAgAQEZQAAEQs5fwGlgnaUV0mmPLLfUvn8fBv3dTrpQP3KtP0ksU2d+7V6LLSI7vdZnlnCHW1kLLVfbuXzvexuYst6vSIRZ2N84QSAICIoAQAICIoAQCICEoAACKCEgCAiKAEACAiKAEAiAhKAAAighIAgIilnN/A4kA7Zvz8L0qvW//cG0dimcC9asf0208tvW7DglsavVeT79i70eWdDXv8zEJKj3S1kLL1PQtK5/vovNstNQ2hUVne8YQSAICIoAQAICIoAQCICEoAACKCEgCAiKAEACAiKAEAiAhKAAAighIAgIilnJZYHGjHqCwOVLlXmb7fl8m3P690vhsW3GxRp0e6ulfbLHl26XzHB7Vr8Oiuv3SveqTv/155QgkAQERQAgAQEZQAAEQEJQAAEUEJAEBEUAIAEBGUAABEBCUAABFBCQBApPGlnKa/Mb+rb4af9p8HFn+O2svWvuhaiwM90tW9mnrL/rXzLb67dXtf7171SFf3asp/71s634effVOj78+9akdnyzuL9yqd7yO7/8K9GkJN3ytPKAEAiAhKAAAighIAgIigBAAgIigBAIgISgAAIoISAICIoAQAICIoAQCIlJdyRuWb6ztb3rnxoNLvb+1LvmVxYAh1da+2++krSuf70PO/b1GnR7q6L9v+4sWNnu/6vX7sXvVIV/dq8qJ9Gl2W27Dnre5Vj1TvlSeUAABEBCUAABFBCQBARFACABARlAAARAQlAAARQQkAQERQAgAQEZQAAEQG4+Pjvml+I7paHJh+wyGNLg6s2e9qiwM90tmizk2vqi3q7PtdS01DqLPlnZ/tVzrf9b99g3s1hLq6V1P+5/ml8334WT/1/1uPeEIJAEBEUAIAEBGUAABEBCUAABFBCQBARFACABARlAAARAQlAAARQQkAQMRSTku6WhzY/vpDS+f74P5XWhzoka7uy7Qfv6Z2vsV3t/ZF33GveqSrezX15pc1eq/W7fND96pHOlvUue2FtUWd5/zEUlMLPKEEACAiKAEAiAhKAAAighIAgIigBAAgIigBAIgISgAAIoISAICIoAQAIDKYNL6w9ELfDN+OrhYHZnz/jaXzXf2Kr1scGEJd3avp/3Fw6XzX/M417tUQ6upebfdfryyd70MvuM6iTo90dV+2/flLGj3f9c+9cULdq+q5eUIJAEBEUAIAEBGUAABEBCUAABFBCQBARFACABARlAAARAQlAAARQQkAQGQw55rzS9/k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" alt="Spu7Nix" />
-            <span class="icon-text">my website</span>
-        </a>
-
-        
-    </div>
-
-    
-    <!--Register Service Worker. this will cache the wasm / js scripts for offline use (for PWA functionality). -->
-    <!-- Force refresh (Ctrl + F5) to load the latest files instead of cached files  -->
-    <script>
-        function close_popup(){}
-
-                // We disable caching during development so that we always view the latest version.
-        
-        function addShareButton() {
-            const downloadLink = document.getElementById('rfd-output');
-            if (!downloadLink) {
-                return;
-            }
-
-            const parent = downloadLink.parentElement;
-            if (parent.querySelector('.share-button')) {
-                return;
-            }
-
-            // remove the "Ok" button, keep only "Cancel" button
-            const rfdButtons = parent.querySelectorAll('.rfd-button');
-            if (rfdButtons.length >= 2) {
-                rfdButtons[0].remove();
-            }
-
-            if (!navigator.share) {
-                return;
-            }
-
-            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-                (navigator.maxTouchPoints && navigator.maxTouchPoints > 2);
-
-            if (!isMobile) {
-                return;
-            }
-
-            const blobUrl = downloadLink.href;
-            const fileName = downloadLink.download || 'recording.gif';
-
-            const container = document.createElement('div');
-            container.style.cssText = `
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-                align-items: center;
-                font-weight: bold;
-                padding-bottom: 10px;
-                padding-top: 10px;
-            `;
-
-            const shareButton = document.createElement('button');
-            shareButton.className = 'share-button';
-            shareButton.textContent = 'save/share';
-            shareButton.style.cssText = `
-                padding: 12px 24px;
-                background-color: #007bff;
-                color: white;
-                border: none;
-                border-radius: 5px;
-                cursor: pointer;
-                font-weight: bold;
-                font-size: 16px;
-                touch-action: manipulation;
-                -webkit-tap-highlight-color: transparent;
-                width: 100%;
-                max-width: 300px;
-            `;
-
-            shareButton.addEventListener('click', async function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-
-                try {
-                    const response = await fetch(blobUrl);
-                    const blob = await response.blob();
-                    const file = new File([blob], fileName, { type: 'image/gif' });
-
-                    if (navigator.canShare && !navigator.canShare({ files: [file] })) {
-                        throw new Error('File sharing not supported');
-                    }
-
-                    await navigator.share({
-                        files: [file],
-                        title: 'obamification',
-                        text: 'made with https://obamify.com'
-                    });
-                } catch (error) {
-                    if (error.name !== 'AbortError') {
-                        console.error('Error sharing:', error);
-                        // Fall back to showing the download link
-                        alert('Could not share file: ' + error.message + '\nTry using the download link instead.');
-                    } else {
-                        console.log('Share cancelled by user');
-                    }
-                }
-            });
-
-            // Style the download link as a secondary button
-            downloadLink.style.cssText = `
-                padding: 10px 20px;
-                background-color: transparent;
-                color: white;
-                border: 1px solid white;
-                border-radius: 5px;
-                cursor: pointer;
-                font-weight: normal;
-                font-size: 14px;
-                text-decoration: none;
-                display: inline-block;
-                touch-action: manipulation;
-            `;
-            downloadLink.textContent = 'or download file';
-
-            // Wrap everything in the container
-            parent.insertBefore(container, downloadLink);
-            container.appendChild(shareButton);
-            container.appendChild(downloadLink);
-        }
-
-        const observer = new MutationObserver(function (mutations) {
-            mutations.forEach(function (mutation) {
-                if (mutation.addedNodes.length) {
-                    addShareButton();
-                }
-            });
-        });
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', function () {
-                observer.observe(document.body, {
-                    childList: true,
-                    subtree: true
-                });
-            });
-        } else {
-            observer.observe(document.body, {
-                childList: true,
-                subtree: true
-            });
-        }
-    </script>
+  </section>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
 <script>
-(async()=>{
-try{
-const [jsText,wasmBuf]=await Promise.all([fetch('obamify/obamify.js').then(r=>{if(!r.ok)throw new Error('obamify.js '+r.status);return r.text()}),fetch('obamify/obamify_bg.wasm').then(r=>{if(!r.ok)throw new Error('wasm '+r.status);return r.arrayBuffer()})]);
-const jsUrl=URL.createObjectURL(new Blob([jsText],{type:'text/javascript'}));
-const wasmUrl=URL.createObjectURL(new Blob([wasmBuf],{type:'application/wasm'}));
-const wcode='const m=await import('+JSON.stringify(jsUrl)+');await m.default({module_or_path:fetch('+JSON.stringify(wasmUrl)+')});';
-window.__obWorkerUrl=URL.createObjectURL(new Blob([wcode],{type:'text/javascript'}));
-const m=await import(jsUrl);
-const wasm=await m.default({module_or_path:wasmBuf});
-window.wasmBindings=m;
-dispatchEvent(new CustomEvent("TrunkApplicationStarted",{detail:{wasm}}));
-}catch(e){console.error(e);const l=document.getElementById('loading_text');if(l)l.textContent='Failed to load: '+e;}
+(function () {
+  var N = 160, OUT = 640, BLOCK = OUT / N, COUNT = N * N;
+  var $ = function (id) { return document.getElementById(id); };
+  var view = $("view"), vx = view.getContext("2d");
+  var frame = vx.createImageData(OUT, OUT), buf = new Uint32Array(frame.data.buffer);
+  var src = null, tgt = null, plan = null, anim = 0, busy = false, job = 0;
+
+  function square(draw) {
+    var c = document.createElement("canvas"); c.width = c.height = OUT;
+    var x = c.getContext("2d"); x.fillStyle = "#0b0e20"; x.fillRect(0, 0, OUT, OUT); draw(x); return c;
+  }
+  function emoji(ch, bg) {
+    return square(function (x) {
+      x.fillStyle = bg; x.fillRect(0, 0, OUT, OUT);
+      x.font = "460px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+      x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ch, OUT / 2, OUT / 2 + 30);
+    });
+  }
+  function sunset() {
+    return square(function (x) {
+      var g = x.createLinearGradient(0, 0, 0, OUT);
+      [[0, "#1b1464"], [.45, "#c0398f"], [.65, "#ffb14e"], [.66, "#1f7a8c"], [1, "#051937"]].forEach(function (s) { g.addColorStop(s[0], s[1]); });
+      x.fillStyle = g; x.fillRect(0, 0, OUT, OUT);
+      x.fillStyle = "#fff3b0"; x.beginPath(); x.arc(440, 340, 80, 0, 7); x.fill();
+      x.fillStyle = "#0d1b2a"; x.beginPath(); x.moveTo(0, 430); x.lineTo(160, 260); x.lineTo(330, 430); x.fill();
+      x.fillStyle = "#f4f4f8"; x.beginPath(); x.moveTo(115, 310); x.lineTo(160, 260); x.lineTo(207, 310); x.fill();
+    });
+  }
+  function logo() {
+    // Same artwork as DougHub.svg, filled in once the file loads.
+    var c = square(function () {});
+    var i = new Image();
+    i.onload = function () { c.getContext("2d").drawImage(i, 40, 40, OUT - 80, OUT - 80); paintThumbs(); };
+    i.src = "../DougHub.svg";
+    return c;
+  }
+  function fromFile(f, done) {
+    if (!f || !/^image\//.test(f.type)) return status("That file is not a picture.");
+    var url = URL.createObjectURL(f), i = new Image();
+    i.onload = function () {
+      var side = Math.min(i.naturalWidth || OUT, i.naturalHeight || OUT);
+      done(square(function (x) { x.drawImage(i, (i.naturalWidth - side) / 2, (i.naturalHeight - side) / 2, side, side, 0, 0, OUT, OUT); }));
+      URL.revokeObjectURL(url);
+    };
+    i.onerror = function () { URL.revokeObjectURL(url); status("Could not open that picture."); };
+    i.src = url;
+  }
+  function status(t) { $("status").textContent = t || ""; }
+
+  var thumbs = [];
+  function paintThumbs() {
+    thumbs.forEach(function (t) {
+      var x = t.c.getContext("2d"); x.clearRect(0, 0, 80, 80);
+      if (t.item.img) x.drawImage(t.item.img, 0, 0, 80, 80);
+    });
+  }
+  var wanted = null;
+  function picker(box, items, choose) {
+    var custom = { name: "Your own picture", img: null, custom: true };
+    items.push(custom);
+    items.forEach(function (item) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "pick"; b.title = item.name; b.setAttribute("aria-label", item.name);
+      var c = document.createElement("canvas"); c.width = c.height = 80; b.appendChild(c); box.appendChild(b);
+      thumbs.push({ c: c, item: item });
+      function select() {
+        [].forEach.call(box.children, function (o) { o.classList.remove("on"); });
+        b.classList.add("on"); choose(item.img); changed();
+      }
+      item.set = function (img) { item.img = img; paintThumbs(); c.hidden = false; select(); };
+      b.onclick = function () {
+        if (item.custom) { wanted = item; $("file").value = ""; $("file").click(); } else select();
+      };
+      if (item.custom) { c.hidden = true; b.appendChild(document.createTextNode("➕")); item.label = b.lastChild; }
+    });
+    return custom;
+  }
+  var srcCustom = picker($("srcPicks"), [{ name: "Sunset", img: sunset() }, { name: "Duck", img: emoji("🦆", "#2b6cb0") }, { name: "Rainbow", img: emoji("🌈", "#22163f") }], function (i) { src = i; });
+  var tgtCustom = picker($("tgtPicks"), [{ name: "DougHub logo", img: logo() }, { name: "Pig", img: emoji("🐷", "#16324f") }, { name: "Alien", img: emoji("👽", "#2a0f45") }], function (i) { tgt = i; });
+  function upload(custom, f) { fromFile(f, function (c) { custom.label.textContent = ""; custom.set(c); }); }
+  $("file").onchange = function () { if (wanted) upload(wanted, this.files[0]); };
+  addEventListener("paste", function (e) { var f = e.clipboardData && e.clipboardData.files[0]; if (f) upload(srcCustom, f); });
+  ["dragover", "dragenter"].forEach(function (n) { addEventListener(n, function (e) { e.preventDefault(); document.body.classList.add("drag"); }); });
+  addEventListener("dragleave", function (e) { if (!e.relatedTarget) document.body.classList.remove("drag"); });
+  addEventListener("drop", function (e) { e.preventDefault(); document.body.classList.remove("drag"); var f = e.dataTransfer.files[0]; if (f) upload(srcCustom, f); });
+
+  function pixels(img) {
+    var c = document.createElement("canvas"); c.width = c.height = N;
+    var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, N, N);
+    return x.getImageData(0, 0, N, N).data;
+  }
+  function buttons(on) { ["play", "back", "png", "vid"].forEach(function (i) { $(i).disabled = !on; }); }
+  function changed() {
+    job++; busy = false; plan = null; cancelAnimationFrame(anim); buttons(false); $("go").disabled = false; status("");
+    if (src) vx.drawImage(src, 0, 0);
+  }
+
+  /* Give every target spot one source pixel: match by brightness, then keep
+     swapping pairs whenever the swap makes colour and travel distance better. */
+  function solve(done) {
+    var mine = ++job; busy = true;
+    var S = pixels(src), T = pixels(tgt), who = new Int32Array(COUNT);
+    function lum(D) {
+      var a = new Array(COUNT);
+      for (var i = 0; i < COUNT; i++) a[i] = [D[i * 4] * 3 + D[i * 4 + 1] * 6 + D[i * 4 + 2], i];
+      return a.sort(function (p, q) { return p[0] - q[0]; });
+    }
+    var ls = lum(S), lt = lum(T);
+    for (var i = 0; i < COUNT; i++) who[lt[i][1]] = ls[i][1];
+    function cost(t, s) {
+      var a = t * 4, b = s * 4;
+      var r = T[a] - S[b], g = T[a + 1] - S[b + 1], bl = T[a + 2] - S[b + 2];
+      var dx = t % N - s % N, dy = (t / N | 0) - (s / N | 0);
+      return 2 * r * r + 4 * g * g + 3 * bl * bl + .9 * (dx * dx + dy * dy);
+    }
+    var round = 0, ROUNDS = 80, PER = COUNT * 6;
+    (function step() {
+      if (mine !== job) return;
+      var until = performance.now() + 30;
+      while (round < ROUNDS && performance.now() < until) {
+        var radius = Math.max(2, Math.round(N * Math.pow(1 - round / ROUNDS, 2)));
+        for (var k = 0; k < PER; k++) {
+          var a = Math.random() * COUNT | 0;
+          var x = a % N + (Math.random() * (2 * radius + 1) | 0) - radius;
+          var y = (a / N | 0) + (Math.random() * (2 * radius + 1) | 0) - radius;
+          if (x < 0 || y < 0 || x >= N || y >= N) continue;
+          var b = y * N + x, sa = who[a], sb = who[b];
+          if (cost(a, sb) + cost(b, sa) < cost(a, sa) + cost(b, sb)) { who[a] = sb; who[b] = sa; }
+        }
+        round++;
+      }
+      status("Rearranging " + COUNT.toLocaleString() + " pixels… " + Math.round(round / ROUNDS * 100) + "%");
+      if (round < ROUNDS) return setTimeout(step, 0);
+      var colour = new Uint32Array(COUNT), delay = new Float32Array(COUNT), bend = new Float32Array(COUNT);
+      for (var t = 0; t < COUNT; t++) {
+        var p = who[t] * 4;
+        colour[t] = (255 << 24 | S[p + 2] << 16 | S[p + 1] << 8 | S[p]) >>> 0;
+        delay[t] = Math.random() * .3;
+        bend[t] = (Math.random() - .5) * 60;
+      }
+      busy = false; done({ who: who, colour: colour, delay: delay, bend: bend });
+    })();
+  }
+
+  function draw(progress) {
+    buf.fill(0xff1a0705);
+    for (var t = 0; t < COUNT; t++) {
+      var s = plan.who[t], q = (progress - plan.delay[t]) / .7;
+      q = q < 0 ? 0 : q > 1 ? 1 : q * q * (3 - 2 * q);
+      var sx = s % N, sy = s / N | 0, tx = t % N, ty = t / N | 0;
+      var arc = Math.sin(q * Math.PI) * plan.bend[t];
+      var X = Math.round((sx + (tx - sx) * q) * BLOCK + arc), Y = Math.round((sy + (ty - sy) * q) * BLOCK - arc);
+      if (X < 0) X = 0; else if (X > OUT - BLOCK) X = OUT - BLOCK;
+      if (Y < 0) Y = 0; else if (Y > OUT - BLOCK) Y = OUT - BLOCK;
+      for (var r = 0; r < BLOCK; r++) buf.fill(plan.colour[t], (Y + r) * OUT + X, (Y + r) * OUT + X + BLOCK);
+    }
+    vx.putImageData(frame, 0, 0);
+  }
+  function animate(from, to, done) {
+    cancelAnimationFrame(anim);
+    var start = 0;
+    anim = requestAnimationFrame(function tick(now) {
+      if (!start) start = now;
+      var k = Math.min(1, (now - start) / 4000);
+      draw(from + (to - from) * k);
+      if (k < 1) anim = requestAnimationFrame(tick); else if (done) done();
+    });
+  }
+
+  $("go").onclick = function () {
+    if (busy) return;
+    if (!src || !tgt) return status("Pick a picture and a target first.");
+    $("go").disabled = true; buttons(false); cancelAnimationFrame(anim);
+    solve(function (p) {
+      plan = p; $("go").disabled = false; buttons(true); status("Done!"); animate(0, 1);
+      if (window.dhEngage) window.dhEngage.make();
+    });
+  };
+  $("play").onclick = function () { animate(0, 1); };
+  $("back").onclick = function () { animate(1, 0); };
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+  $("png").onclick = function () { cancelAnimationFrame(anim); draw(1); view.toBlob(function (b) { download(b, "obamify.png"); }); };
+  $("vid").onclick = function () {
+    if (!window.MediaRecorder || !view.captureStream) return status("This browser cannot record video.");
+    var rec = new MediaRecorder(view.captureStream(30), { videoBitsPerSecond: 8e6 }), parts = [];
+    rec.ondataavailable = function (e) { parts.push(e.data); };
+    rec.onstop = function () { download(new Blob(parts, { type: "video/webm" }), "obamify.webm"); status("Video saved."); $("go").disabled = false; buttons(!!plan); };
+    buttons(false); $("go").disabled = true; status("Recording…"); draw(0); rec.start();
+    setTimeout(function () { animate(0, 1, function () { setTimeout(function () { rec.stop(); }, 800); }); }, 500);
+  };
+
+  $("srcPicks").children[0].click();
+  $("tgtPicks").children[0].click();
+  paintThumbs();
 })();
-</script></body>
-
+</script>
+</body>
 </html>
-
-<!-- Powered by egui: https://github.com/emilk/egui/ -->
