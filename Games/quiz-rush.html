@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Rush • DougHub</title>
+<link rel="icon" href="../DougHub.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;font-family:'Trebuchet MS',Arial,sans-serif;color:#fff;background:linear-gradient(135deg,#4a1fb8,#b4257f);background-attachment:fixed}
+main{width:min(880px,calc(100% - 24px));margin:0 auto;padding:12px 0 24px}
+a.back{color:#fff;text-decoration:none;font-weight:700;background:#0004;padding:8px 13px;border-radius:12px;display:inline-block}
+h1{font-size:44px;margin:12px 0 4px;text-align:center}p{text-align:center;margin:6px 0 14px}
+.card{background:#ffffff18;border:3px solid #ffffff30;border-radius:22px;padding:16px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:700 17px inherit;font-family:inherit;border:0;border-radius:16px;padding:13px 22px;cursor:pointer;background:#fff;color:#2d1466;box-shadow:0 6px 0 #0005;transition:transform .1s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}button:disabled{cursor:default;transform:none}
+button.on{background:#ffd23f}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answers button{min-height:84px;color:#fff;font-size:20px}
+.a0{background:#e5484d}.a1{background:#2f7ff0}.a2{background:#e0a100}.a3{background:#27a85a}.answers button.dim{opacity:.3}.answers button.right{outline:6px solid #fff}
+.q{font-size:clamp(20px,4vw,32px);text-align:center;font-weight:700;min-height:80px;display:grid;place-items:center}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:20px;font-weight:700;margin-top:10px}
+.chests{display:flex;justify-content:center;gap:16px;margin-top:10px}.chests button{font-size:58px;padding:16px 26px;background:#ffffff25}
+.board div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#0003;margin-top:6px;font-weight:700}.board .me{background:#ffd23f;color:#2d1466}
+textarea{width:100%;min-height:150px;border-radius:14px;border:0;padding:12px;font:15px monospace}
+.big{font-size:30px;text-align:center;font-weight:700;min-height:44px}
+@media(max-width:520px){.answers{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../douggames.html">← Games</a>
+  <div id="screen"></div>
+</main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, screen = $("screen");
+  function rnd(n) { return Math.random() * n | 0; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function parse(txt) {
+    return txt.split("\n").map(function (l) { var p = l.split("|").map(function (s) { return s.trim(); }).filter(Boolean); return p.length >= 3 ? [p[0], p[1], p.slice(2, 5)] : null; }).filter(Boolean);
+  }
+  var SETS = {
+    Science: parse("What planet is called the Red Planet?|Mars|Venus|Jupiter|Saturn\nWhat gas do plants take in?|Carbon dioxide|Oxygen|Helium|Hydrogen\nHow many bones does an adult human have?|206|106|306|412\nWhat is the largest planet?|Jupiter|Saturn|Neptune|Earth\nWater boils at what temperature in Celsius?|100|50|90|212\nWhat is H2O?|Water|Salt|Oxygen|Sugar\nWhich animal is a mammal?|Dolphin|Shark|Frog|Lizard\nWhat force pulls things down?|Gravity|Friction|Magnetism|Wind\nWhat is the closest star to Earth?|The Sun|Sirius|Polaris|Vega\nWhat do bees make?|Honey|Silk|Milk|Wool\nWhich organ pumps blood?|Heart|Lung|Liver|Kidney\nHow many legs does a spider have?|8|6|10|12"),
+    World: parse("What is the capital of France?|Paris|Rome|Madrid|Berlin\nWhich is the largest ocean?|Pacific|Atlantic|Indian|Arctic\nHow many continents are there?|7|5|6|8\nWhat is the capital of Japan?|Tokyo|Kyoto|Seoul|Beijing\nWhich country has the shape of a boot?|Italy|Spain|Greece|Chile\nWhat is the longest river in South America?|Amazon|Nile|Danube|Ganges\nWhich desert is in northern Africa?|Sahara|Gobi|Mojave|Atacama\nWhat is the capital of Canada?|Ottawa|Toronto|Vancouver|Montreal\nKangaroos come from which country?|Australia|Brazil|India|Kenya\nThe pyramids of Giza are in which country?|Egypt|Mexico|Peru|Iraq\nWhich is the smallest country?|Vatican City|Monaco|Malta|Iceland\nMount Everest is in which mountain range?|Himalayas|Alps|Andes|Rockies"),
+    Words: parse("What is the opposite of ancient?|Modern|Old|Huge|Quiet\nWhich word is a noun?|River|Quickly|Blue|Jump\nWhat is a synonym for happy?|Joyful|Gloomy|Angry|Tired\nWhat is the plural of mouse (the animal)?|Mice|Mouses|Mousees|Meese\nWhich is spelled correctly?|Necessary|Neccesary|Necesary|Neccessary\nWhat do you call a word that sounds like another?|Homophone|Antonym|Prefix|Verb\nWhich word is a verb?|Swim|Table|Green|Softly\nWhat is the past tense of 'bring'?|Brought|Brang|Bringed|Brung\nWhich is spelled correctly?|Because|Becuase|Becaus|Beacuse\nWhat mark ends a question?|?|!|.|,")
+  };
+  function mathQ() {
+    var t = rnd(3), a, b, v;
+    if (t === 0) { a = 10 + rnd(80); b = 10 + rnd(80); v = a + b; return q(a + " + " + b, v); }
+    if (t === 1) { a = 30 + rnd(70); b = 5 + rnd(25); v = a - b; return q(a + " − " + b, v); }
+    a = 2 + rnd(11); b = 2 + rnd(11); return q(a + " × " + b, a * b);
+    function q(text, v) {
+      var w = [];
+      while (w.length < 3) { var x = v + (rnd(2) ? 1 : -1) * (1 + rnd(12)); if (x !== v && x >= 0 && w.indexOf(String(x)) < 0) w.push(String(x)); }
+      return ["What is " + text + "?", String(v), w];
+    }
+  }
+  var custom = ""; try { custom = localStorage.getItem("dh_quiz_custom") || ""; } catch (e) {}
+  var choice = "Math", gold, bots, left, timer, deck, streak;
+  function best() { try { return +localStorage.getItem("dh_quiz_best") || 0; } catch (e) { return 0; } }
+
+  function menu() {
+    clearInterval(timer);
+    var names = ["Math", "Science", "World", "Words", "My set"];
+    screen.innerHTML = '<h1>⚡ Quiz Rush</h1><p>Answer fast, pick a chest, and finish with more gold than the bots. 90 seconds a round.' + (best() ? "<br>Your best: " + best() + " gold" : "") + '</p><div class="row">' +
+      names.map(function (n) { return '<button data-set="' + n + '" class="' + (n === choice ? "on" : "") + '">' + n + "</button>"; }).join("") + "</div>" +
+      (choice === "My set" ? '<div class="card"><b>Write your own questions</b>, one per line:<br>question | right answer | wrong | wrong | wrong<textarea id="custom" placeholder="Who is our school mascot?|A tiger|A bear|A duck">' + esc(custom) + "</textarea></div>" : "") +
+      '<p style="margin-top:18px"><button id="start" style="font-size:24px;background:#3ddc97">▶ Play</button></p><div class="big" id="warn"></div>';
+    [].forEach.call(screen.querySelectorAll("[data-set]"), function (b) { b.onclick = function () { choice = b.dataset.set; menu(); }; });
+    var ta = $("custom"); if (ta) ta.oninput = function () { custom = ta.value; try { localStorage.setItem("dh_quiz_custom", custom); } catch (e) {} };
+    $("start").onclick = start;
+  }
+  function start() {
+    if (choice === "My set" && parse(custom).length < 4) { $("warn").textContent = "Add at least 4 questions first."; return; }
+    gold = 0; streak = 0; left = 90; deck = [];
+    bots = [["Robo Pig", 0], ["Captain Duck", 0], ["Sir Frog", 0]].map(function (b) { return { name: b[0], gold: b[1] }; });
+    if (window.dhEngage) window.dhEngage.game("quiz-rush");
+    screen.innerHTML = '<div class="hud"><span>⏱ <span id="time">90</span>s</span><span>🔥 <span id="streak">0</span></span><span>🪙 <span id="gold">0</span></span></div><div id="stage"></div><div class="card board" id="board"></div>';
+    clearInterval(timer);
+    timer = setInterval(function () {
+      left--; $("time").textContent = left;
+      bots.forEach(function (b) { if (Math.random() < .18) b.gold += 10 + rnd(30); });
+      hud();
+      if (left <= 0) finish();
+    }, 1000);
+    ask(); hud();
+  }
+  function hud() {
+    if (!$("gold")) return;
+    $("gold").textContent = gold; $("streak").textContent = streak;
+    $("board").innerHTML = bots.concat([{ name: "You", gold: gold, me: true }]).sort(function (a, b) { return b.gold - a.gold; }).map(function (p, i) { return '<div class="' + (p.me ? "me" : "") + '"><span>' + (i + 1) + ". " + p.name + "</span><span>🪙 " + p.gold + "</span></div>"; }).join("");
+  }
+  function next() {
+    if (choice === "Math") return mathQ();
+    if (!deck.length) deck = shuffle((choice === "My set" ? parse(custom) : SETS[choice]).slice());
+    return deck.pop();
+  }
+  function ask() {
+    if (left <= 0) return;
+    var q = next(), options = shuffle([q[1]].concat(q[2]));
+    $("stage").innerHTML = '<div class="card q">' + esc(q[0]) + '</div><div class="card answers">' + options.map(function (o, i) { return '<button class="a' + i + '">' + esc(o) + "</button>"; }).join("") + "</div>";
+    var buttons = $("stage").querySelectorAll(".answers button");
+    [].forEach.call(buttons, function (b, i) {
+      b.onclick = function () {
+        var right = options[i] === q[1];
+        [].forEach.call(buttons, function (x, j) { x.disabled = true; if (options[j] === q[1]) x.classList.add("right"); else x.classList.add("dim"); });
+        streak = right ? streak + 1 : 0; hud();
+        var mine = $("stage").firstChild;
+        setTimeout(function () { if (left > 0 && $("stage") && $("stage").firstChild === mine) right ? chests() : ask(); }, right ? 450 : 1600);
+      };
+    });
+  }
+  function chests() {
+    $("stage").innerHTML = '<div class="card"><div class="q">Correct! Pick a chest.</div><div class="chests"><button>🎁</button><button>🎁</button><button>🎁</button></div><div class="big" id="got"></div></div>';
+    var buttons = $("stage").querySelectorAll(".chests button");
+    [].forEach.call(buttons, function (b) {
+      b.onclick = function () {
+        [].forEach.call(buttons, function (x) { x.disabled = true; });
+        var r = Math.random(), bonus = 1 + Math.min(streak, 5) * .1, text, icon, rich = bots.slice().sort(function (a, c) { return c.gold - a.gold; })[0];
+        if (r < .52) { var n = Math.round((10 + rnd(5) * 10) * bonus); gold += n; icon = "🪙"; text = "+" + n + " gold"; }
+        else if (r < .66) { gold *= 2; icon = "✨"; text = "Double gold!"; }
+        else if (r < .72) { gold *= 3; icon = "💎"; text = "TRIPLE gold!"; }
+        else if (r < .84) { var s = Math.round(rich.gold * .25); rich.gold -= s; gold += s; icon = "🦝"; text = "Stole " + s + " from " + rich.name; }
+        else if (r < .93) { var l = Math.round(gold * .25); gold -= l; icon = "💨"; text = "Lost " + l + " gold"; }
+        else { var t = gold; gold = rich.gold; rich.gold = t; icon = "🔄"; text = "Swapped with " + rich.name; }
+        b.textContent = icon; $("got").textContent = text; hud();
+        var mine = $("stage").firstChild;
+        setTimeout(function () { if (left > 0 && $("stage") && $("stage").firstChild === mine) ask(); }, 1100);
+      };
+    });
+  }
+  function finish() {
+    clearInterval(timer);
+    var all = bots.concat([{ name: "You", gold: gold, me: true }]).sort(function (a, b) { return b.gold - a.gold; });
+    var place = all.map(function (p) { return !!p.me; }).indexOf(true) + 1;
+    if (gold > best()) try { localStorage.setItem("dh_quiz_best", gold); } catch (e) {}
+    screen.innerHTML = "<h1>" + (place === 1 ? "🏆 You won!" : "You came #" + place) + '</h1><div class="card board">' + all.map(function (p, i) { return '<div class="' + (p.me ? "me" : "") + '"><span>' + ["🥇", "🥈", "🥉", "4."][i] + " " + p.name + "</span><span>🪙 " + p.gold + '</span></div>'; }).join("") + '</div><div class="big" id="reward"></div><div class="row"><button id="again">Play again</button><button id="change">Change questions</button></div>';
+    $("again").onclick = start; $("change").onclick = menu;
+    if (gold > 0 && window.supabase) {
+      var db = window.supabase.createClient("https://agsqdqcsmsppcdqxlppj.supabase.co", "sb_publishable_Oq1WvEHgoHcjmCBGbEnoYQ_BqYA1p52");
+      db.auth.getSession().then(function (r) {
+        if (!r.data.session) { if ($("reward")) $("reward").textContent = "Log in to earn shop credits."; return; }
+        db.rpc("dh_claim_daily_game", { p_game: "quizrush" }).then(function (x) { if ($("reward") && x.data && x.data.claimed) $("reward").textContent = "+" + x.data.credits_awarded + " shop credits!"; });
+      });
+    }
+  }
+  menu();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../engage.js?v=1" defer></script>
+</body>
+</html>

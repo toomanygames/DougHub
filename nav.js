@@ -963,7 +963,8 @@
   }
 
   function start() {
-    try { if (!window.__dhEngage) { var eg = document.createElement("script"); eg.src = new URL("engage.js?v=1", NAV_SCRIPT_URL).href; eg.defer = true; document.head.appendChild(eg); } } catch (e) {}
+    try { if (!document.getElementById("dh-fonts")) { var fl = document.createElement("link"); fl.id = "dh-fonts"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap"; document.head.appendChild(fl); } } catch (e) {}
+    try { if (!window.__dhEngage) { var eg = document.createElement("script"); eg.src = new URL("engage.js?v=2", NAV_SCRIPT_URL).href; eg.defer = true; document.head.appendChild(eg); } } catch (e) {}
     loadSideConversations();
     addNavStyle();
     document.getElementById("dh-global-help")?.remove();

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pig Patrol Tower Defense • DougHub</title>
+<link rel="icon" href="../DougHub.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#12172e;color:#fff;font-family:'Trebuchet MS',Arial,sans-serif;overflow:hidden}
+#app{height:100dvh;display:grid;grid-template-rows:auto 1fr;gap:8px;padding:8px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}
+.top a,.top .chip,button{border:0;border-radius:12px;padding:8px 13px;background:#252d55;color:#fff;font:700 14px inherit;font-family:inherit;text-decoration:none;box-shadow:0 4px 0 #0006}
+button{cursor:pointer}button:active{transform:translateY(2px);box-shadow:0 1px 0 #0006}button:disabled{opacity:.4;cursor:default}
+.sp{flex:1}.go{background:#2fb463}.on{background:#7c5cff}
+.mid{min-height:0;display:grid;grid-template-columns:1fr 232px;gap:8px}
+.board{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+canvas{border-radius:16px;touch-action:none;cursor:crosshair}
+aside{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:5px}
+.tw{display:flex;align-items:center;gap:9px;text-align:left;padding:7px 9px}.tw i{font-style:normal;font-size:24px}.tw small{display:block;color:#aeb6e0;font-weight:400;font-size:11px}.tw b{display:block}.tw.on small{color:#eee}
+.info{padding:10px;border-radius:14px;background:#1d2447;font-size:13px;line-height:1.5}.info button{margin-top:6px;width:100%}
+.over{position:fixed;inset:0;display:none;place-items:center;background:#070a18e6;text-align:center;z-index:5}.over.show{display:grid}.over .box{width:min(440px,92vw)}.over h1{font-size:34px;margin:0 0 8px}.over p{color:#c5ccef}.over button{margin:5px}
+@media(max-width:700px){html,body{overflow:auto}.mid{grid-template-columns:1fr}#app{height:auto}aside{flex-direction:row;overflow-x:auto}.tw{min-width:150px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <a href="../douggames.html">← Games</a>
+    <span class="chip">❤️ <span id="lives"></span></span><span class="chip">🪙 <span id="gold"></span></span><span class="chip">🌊 <span id="wave"></span></span>
+    <span class="sp"></span>
+    <button class="go" id="next">▶ Start wave</button><button id="auto">Auto: off</button><button id="speed">1×</button><button id="pause">⏸</button><button id="menu">Maps</button>
+  </div>
+  <div class="mid">
+    <div class="board"><canvas id="c"></canvas></div>
+    <aside><div id="shop" style="display:contents"></div><div class="info" id="info"></div></aside>
+  </div>
+</div>
+<div class="over show" id="over"><div class="box"><h1 id="ot">🐷 Pig Patrol</h1><p id="op">Build a team of animals and stop the slimes before they reach the barn. Survive 30 waves, then keep going in endless mode.</p><div id="ob"></div></div></div>
+<script>
+(function () {
+  var C = 40, W = 20, H = 12, cv = document.getElementById("c"), g = cv.getContext("2d");
+  var $ = function (i) { return document.getElementById(i); };
+  var MAPS = [
+    { name: "Meadow (easy)", ground: "#3f8f4f", alt: "#469956", path: "#d8b26a", pts: [[-1,2],[4,2],[4,9],[9,9],[9,3],[14,3],[14,8],[20,8]] },
+    { name: "Desert (medium)", ground: "#c9964f", alt: "#d1a05a", path: "#8a5a34", pts: [[-1,6],[5,6],[5,1],[11,1],[11,10],[16,10],[16,5],[20,5]] },
+    { name: "Frost (hard)", ground: "#9fc4dd", alt: "#abcde4", path: "#5c7fa8", pts: [[3,-1],[3,6],[12,6],[12,12]] }
+  ];
+  var TOWERS = [
+    { id: "pig", icon: "🐷", name: "Pig Slinger", cost: 60, range: 110, rate: .7, dmg: 12, color: "#ff9ac1", tip: "Cheap and steady" },
+    { id: "duck", icon: "🦆", name: "Quack Gun", cost: 110, range: 95, rate: .18, dmg: 5, color: "#ffe36e", tip: "Very fast" },
+    { id: "frog", icon: "🐸", name: "Frost Frog", cost: 120, range: 100, rate: .9, dmg: 6, slow: .5, color: "#8ff0ff", tip: "Slows enemies" },
+    { id: "bear", icon: "🐻", name: "Boom Bear", cost: 180, range: 115, rate: 1.4, dmg: 30, splash: 55, color: "#ff9a3d", tip: "Area blast" },
+    { id: "owl", icon: "🦉", name: "Sniper Owl", cost: 220, range: 240, rate: 2.0, dmg: 95, color: "#d7b8ff", tip: "Huge range and hit" },
+    { id: "bee", icon: "🐝", name: "Honey Hive", cost: 150, range: 0, rate: 0, dmg: 0, income: 25, color: "#ffc533", tip: "Earns coins each wave" }
+  ];
+  var map, road, blocked, towers, foes, shots, puffs, gold, lives, wave, spawn, spawnT, playing = false, paused = false, speed = 1, auto = false, pick = null, sel = null, hover = null, won = false;
+
+  function best(i) { try { return +localStorage.getItem("dh_td_best_" + i) || 0; } catch (e) { return 0; } }
+  function setup(i) {
+    map = MAPS[i]; map.i = i;
+    road = map.pts.map(function (p) { return { x: p[0] * C + C / 2, y: p[1] * C + C / 2 }; });
+    blocked = {};
+    for (var k = 0; k < map.pts.length - 1; k++) {
+      var a = map.pts[k], b = map.pts[k + 1], n = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]);
+      for (var s = 0; s <= n; s++) blocked[(a[0] + Math.sign(b[0] - a[0]) * s) + "," + (a[1] + Math.sign(b[1] - a[1]) * s)] = 1;
+    }
+    towers = []; foes = []; shots = []; puffs = []; spawn = []; gold = 180; lives = 20; wave = 0; sel = null; pick = TOWERS[0]; playing = true; paused = false; won = false;
+    $("over").classList.remove("show"); ui();
+    if (window.dhEngage) window.dhEngage.game("tower-defense");
+  }
+  function overlay(title, text, buttons) {
+    $("ot").textContent = title; $("op").textContent = text; $("ob").innerHTML = "";
+    buttons.forEach(function (b) { var el = document.createElement("button"); el.textContent = b[0]; el.onclick = b[1]; $("ob").appendChild(el); });
+    $("over").classList.add("show");
+  }
+  function mapMenu(title, text) {
+    playing = false;
+    overlay(title || "🐷 Pig Patrol", text || "Pick a map.", MAPS.map(function (m, i) { return [m.name + (best(i) ? " · best wave " + best(i) : ""), function () { setup(i); }]; }));
+  }
+  function reward() {
+    if (!window.supabase) return;
+    var db = window.supabase.createClient("https://agsqdqcsmsppcdqxlppj.supabase.co", "sb_publishable_Oq1WvEHgoHcjmCBGbEnoYQ_BqYA1p52");
+    db.auth.getSession().then(function (r) {
+      if (!r.data.session) return;
+      db.rpc("dh_claim_daily_game", { p_game: "defense" }).then(function (x) { if (x.data && x.data.claimed) note("+" + x.data.credits_awarded + " shop credits!"); });
+    });
+  }
+  var msg = "", msgT = 0;
+  function note(t) { msg = t; msgT = 3; }
+
+  function startWave() {
+    if (!playing || spawn.length || foes.length) return;
+    wave++;
+    var hp = 26 * Math.pow(1.14, wave - 1) * (1 + map.i * .15), n = 8 + Math.floor(wave * 1.1);
+    for (var k = 0; k < n; k++) {
+      var t = "slime";
+      if (wave > 3 && k % 4 === 3) t = "runner";
+      if (wave > 6 && k % 5 === 4) t = "tank";
+      spawn.push(foe(t, hp));
+    }
+    if (wave % 5 === 0) spawn.push(foe("boss", hp));
+    spawnT = 0; ui();
+  }
+  function foe(t, hp) {
+    var k = { slime: [1, 55, "#63e06f", 13, 5], runner: [.6, 105, "#ffd23f", 10, 5], tank: [3, 36, "#7a8bff", 16, 9], boss: [14, 30, "#ff5c7a", 24, 60] }[t];
+    return { x: road[0].x, y: road[0].y, seg: 1, hp: hp * k[0], max: hp * k[0], sp: k[1], color: k[2], r: k[3], gold: k[4], boss: t === "boss", slow: 0, dist: 0 };
+  }
+  function stats(t) {
+    var m = Math.pow(1.65, t.lvl - 1);
+    return { dmg: t.type.dmg * m, range: t.type.range * (1 + (t.lvl - 1) * .12), rate: t.type.rate * Math.pow(.9, t.lvl - 1) };
+  }
+  function upCost(t) { return Math.round(t.type.cost * .8 * t.lvl); }
+  function hit(f, d, slow) { f.hp -= d; if (slow) f.slow = 1.6; }
+
+  function update(dt) {
+    if (msgT > 0) msgT -= dt;
+    if (spawn.length) { spawnT -= dt; if (spawnT <= 0) { foes.push(spawn.shift()); spawnT = .55; } }
+    var k, f;
+    for (k = foes.length - 1; k >= 0; k--) {
+      f = foes[k];
+      var v = f.sp * (f.slow > 0 ? (f.boss ? .75 : .5) : 1) * dt; f.slow -= dt; f.dist += v;
+      while (v > 0 && f.seg < road.length) {
+        var p = road[f.seg], dx = p.x - f.x, dy = p.y - f.y, d = Math.hypot(dx, dy);
+        if (d <= v) { f.x = p.x; f.y = p.y; f.seg++; v -= d; } else { f.x += dx / d * v; f.y += dy / d * v; v = 0; }
+      }
+      if (f.seg >= road.length) { foes.splice(k, 1); lives -= f.boss ? 5 : 1; ui(); if (lives <= 0) { lives = 0; ui(); return mapMenu("The slimes got in!", "You reached wave " + wave + ". Pick a map to try again."); } }
+    }
+    towers.forEach(function (t) {
+      if (!t.type.rate) return;
+      t.cool -= dt; if (t.cool > 0) return;
+      var s = stats(t), target = null;
+      foes.forEach(function (f) { if (f.hp > 0 && Math.hypot(f.x - t.x, f.y - t.y) <= s.range && (!target || f.dist > target.dist)) target = f; });
+      if (!target) return;
+      t.cool = s.rate;
+      shots.push({ x: t.x, y: t.y, to: target, dmg: s.dmg, type: t.type });
+    });
+    for (k = shots.length - 1; k >= 0; k--) {
+      var b = shots[k], tx = b.to.x - b.x, ty = b.to.y - b.y, td = Math.hypot(tx, ty), step = 520 * dt;
+      if (td > step) { b.x += tx / td * step; b.y += ty / td * step; continue; }
+      shots.splice(k, 1);
+      if (b.type.splash) {
+        puffs.push({ x: b.to.x, y: b.to.y, r: b.type.splash, t: .25, c: b.type.color });
+        foes.forEach(function (f) { if (Math.hypot(f.x - b.to.x, f.y - b.to.y) <= b.type.splash) hit(f, b.dmg); });
+      } else hit(b.to, b.dmg, b.type.slow);
+    }
+    for (k = foes.length - 1; k >= 0; k--) if (foes[k].hp <= 0) { gold += foes[k].gold; puffs.push({ x: foes[k].x, y: foes[k].y, r: foes[k].r * 1.6, t: .25, c: foes[k].color }); foes.splice(k, 1); ui(); }
+    for (k = puffs.length - 1; k >= 0; k--) if ((puffs[k].t -= dt) <= 0) puffs.splice(k, 1);
+    if (wave && !spawn.length && !foes.length && playing && !update.done[wave]) {
+      update.done[wave] = 1;
+      var bonus = 20 + wave * 3;
+      towers.forEach(function (t) { if (t.type.income) bonus += Math.round(t.type.income * t.lvl); });
+      gold += bonus; note("Wave " + wave + " cleared! +" + bonus + " coins");
+      if (wave > best(map.i)) try { localStorage.setItem("dh_td_best_" + map.i, wave); } catch (e) {}
+      if (wave === 10) reward();
+      ui();
+      if (wave === 30 && !won) { won = true; paused = true; overlay("🏆 You win!", "30 waves defended. Keep going for as long as you can?", [["Endless mode", function () { paused = false; $("over").classList.remove("show"); }], ["Maps", function () { mapMenu(); }]]); }
+      else if (auto) setTimeout(function () { if (playing && !paused) startWave(); }, 900);
+    }
+  }
+  update.done = {};
+  var realSetup = setup; setup = function (i) { update.done = {}; realSetup(i); };
+
+  function circle(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  function text(t, x, y, size) { g.font = size + "px 'Segoe UI Emoji','Apple Color Emoji',sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.fillText(t, x, y); }
+  function draw() {
+    if (!map) { g.fillStyle = "#1d2447"; g.fillRect(0, 0, W * C, H * C); return; }
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { g.fillStyle = (x + y) % 2 ? map.ground : map.alt; g.fillRect(x * C, y * C, C, C); }
+    g.lineJoin = g.lineCap = "round";
+    [[C * .96, "#0003"], [C * .82, map.path]].forEach(function (l) { g.lineWidth = l[0]; g.strokeStyle = l[1]; g.beginPath(); road.forEach(function (p, i) { i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); }); g.stroke(); });
+    var end = road[road.length - 1];
+    text("🏠", Math.max(22, Math.min(W * C - 22, end.x)), Math.max(22, Math.min(H * C - 22, end.y)), 36);
+    var show = sel || (pick && hover && free(hover.cx, hover.cy) ? { x: hover.cx * C + 20, y: hover.cy * C + 20, type: pick, lvl: 1 } : null);
+    if (show && show.type.range) { g.globalAlpha = .18; circle(show.x, show.y, stats(show).range, "#fff"); g.globalAlpha = 1; }
+    towers.forEach(function (t) {
+      circle(t.x, t.y + 3, 18, "#0004"); circle(t.x, t.y, 18, t.type.color);
+      if (t === sel) { g.lineWidth = 3; g.strokeStyle = "#fff"; g.beginPath(); g.arc(t.x, t.y, 20, 0, 7); g.stroke(); }
+      text(t.type.icon, t.x, t.y + 1, 24);
+      for (var i = 0; i < t.lvl; i++) circle(t.x - (t.lvl - 1) * 4 + i * 8, t.y + 18, 3, "#fff");
+    });
+    foes.forEach(function (f) {
+      var wob = Math.sin(f.dist / 7) * 2;
+      g.fillStyle = "#0004"; g.beginPath(); g.ellipse(f.x, f.y + f.r, f.r, f.r / 3, 0, 0, 7); g.fill();
+      g.fillStyle = f.slow > 0 ? "#bdf3ff" : f.color; g.beginPath(); g.ellipse(f.x, f.y, f.r + wob / 2, f.r - wob / 2, 0, 0, 7); g.fill();
+      circle(f.x - f.r * .35, f.y - 2, f.r * .22, "#fff"); circle(f.x + f.r * .35, f.y - 2, f.r * .22, "#fff");
+      circle(f.x - f.r * .3, f.y - 2, f.r * .11, "#222"); circle(f.x + f.r * .4, f.y - 2, f.r * .11, "#222");
+      if (f.boss) text("👑", f.x, f.y - f.r - 9, 18);
+      if (f.hp < f.max) { g.fillStyle = "#0008"; g.fillRect(f.x - 16, f.y - f.r - 7, 32, 4); g.fillStyle = "#6dff8b"; g.fillRect(f.x - 16, f.y - f.r - 7, 32 * Math.max(0, f.hp / f.max), 4); }
+    });
+    shots.forEach(function (b) { circle(b.x, b.y, b.type.splash ? 7 : 4, b.type.color); });
+    puffs.forEach(function (p) { g.globalAlpha = p.t * 3; circle(p.x, p.y, p.r * (1.2 - p.t), p.c); g.globalAlpha = 1; });
+    if (msgT > 0) { g.fillStyle = "#000a"; g.fillRect(W * C / 2 - 170, 12, 340, 34); g.font = "bold 18px Trebuchet MS"; g.textAlign = "center"; g.fillStyle = "#fff"; g.fillText(msg, W * C / 2, 30); }
+    if (paused) text("⏸", W * C / 2, H * C / 2, 90);
+  }
+  function free(x, y) { return x >= 0 && y >= 0 && x < W && y < H && !blocked[x + "," + y] && !towers.some(function (t) { return t.cx === x && t.cy === y; }); }
+  function ui() {
+    $("lives").textContent = lives; $("gold").textContent = gold; $("wave").textContent = wave + (wave > 30 ? " ∞" : " / 30");
+    $("next").disabled = !!(spawn.length || foes.length);
+    [].forEach.call($("shop").children, function (b, i) { b.classList.toggle("on", pick === TOWERS[i] && !sel); b.style.opacity = gold < TOWERS[i].cost ? .5 : 1; });
+    var h = "Pick an animal (keys 1–6), then click the grass. Click a tower to upgrade it. Space starts a wave.";
+    if (sel) {
+      var s = stats(sel);
+      h = "<b>" + sel.type.icon + " " + sel.type.name + "</b> · level " + sel.lvl + "<br>" + (sel.type.income ? "Earns " + sel.type.income * sel.lvl + " per wave" : "Damage " + Math.round(s.dmg) + " · range " + Math.round(s.range)) +
+        (sel.lvl < 4 ? '<button id="up" ' + (gold < upCost(sel) ? "disabled" : "") + ">⬆ Upgrade 🪙" + upCost(sel) + "</button>" : "<br>Max level") + '<button id="sell">Sell 🪙' + Math.round(sel.spent * .7) + "</button>";
+    }
+    if (ui.html !== h) { $("info").innerHTML = ui.html = h; }
+    var up = $("up"), sl = $("sell");
+    if (up) up.onclick = function () { var c = upCost(sel); if (gold >= c && sel.lvl < 4) { gold -= c; sel.spent += c; sel.lvl++; ui(); } };
+    if (sl) sl.onclick = function () { gold += Math.round(sel.spent * .7); towers.splice(towers.indexOf(sel), 1); sel = null; ui(); };
+  }
+  TOWERS.forEach(function (t) {
+    var b = document.createElement("button"); b.className = "tw";
+    b.innerHTML = "<i>" + t.icon + "</i><span><b>" + t.name + " · 🪙" + t.cost + "</b><small>" + t.tip + "</small></span>";
+    b.onclick = function () { pick = t; sel = null; ui(); };
+    $("shop").appendChild(b);
+  });
+  function cell(e) { var r = cv.getBoundingClientRect(); return { cx: Math.floor((e.clientX - r.left) / r.width * W), cy: Math.floor((e.clientY - r.top) / r.height * H) }; }
+  cv.addEventListener("pointermove", function (e) { hover = cell(e); });
+  cv.addEventListener("pointerleave", function () { hover = null; });
+  cv.addEventListener("pointerdown", function (e) {
+    if (!playing) return;
+    var c = cell(e), t = towers.filter(function (t) { return t.cx === c.cx && t.cy === c.cy; })[0];
+    if (t) sel = t;
+    else if (sel) sel = null;
+    else if (pick && free(c.cx, c.cy)) {
+      if (gold < pick.cost) note("Not enough coins");
+      else { gold -= pick.cost; towers.push({ type: pick, cx: c.cx, cy: c.cy, x: c.cx * C + 20, y: c.cy * C + 20, lvl: 1, cool: 0, spent: pick.cost }); }
+    }
+    ui();
+  });
+  $("next").onclick = startWave;
+  $("auto").onclick = function () { auto = !auto; this.textContent = "Auto: " + (auto ? "on" : "off"); this.classList.toggle("on", auto); if (auto) startWave(); };
+  $("speed").onclick = function () { speed = speed === 1 ? 2 : speed === 2 ? 3 : 1; this.textContent = speed + "×"; };
+  $("pause").onclick = function () { paused = !paused; };
+  $("menu").onclick = function () { mapMenu(); };
+  addEventListener("keydown", function (e) {
+    if (e.key === " ") { e.preventDefault(); startWave(); }
+    else if (TOWERS[+e.key - 1]) { pick = TOWERS[+e.key - 1]; sel = null; ui(); }
+    else if (e.key === "p") paused = !paused;
+    else if (e.key === "Escape") { sel = null; ui(); }
+  });
+  function fit() {
+    var box = cv.parentElement, w = box.clientWidth, h = innerWidth > 700 ? box.clientHeight : 9999;
+    var k = Math.min(w / (W * C), h / (H * C)), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.style.width = W * C * k + "px"; cv.style.height = H * C * k + "px";
+    cv.width = Math.round(W * C * k * dpr); cv.height = Math.round(H * C * k * dpr);
+    g.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
+  }
+  addEventListener("resize", fit);
+  var last = 0;
+  function loop(now) {
+    var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (playing && !paused) for (var i = 0; i < speed && playing && !paused; i++) update(dt);
+    draw(); requestAnimationFrame(loop);
+  }
+  lives = 20; gold = 180; wave = 0; spawn = []; foes = []; towers = [];
+  ui(); fit(); mapMenu("🐷 Pig Patrol", "Build a team of animals and stop the slimes before they reach the barn. Survive 30 waves, then keep going in endless mode.");
+  requestAnimationFrame(loop);
+  window.__td = { setup: function (i) { setup(i); }, tick: function (s) { for (var i = 0; i < s * 60; i++) if (playing && !paused) update(1 / 60); draw(); } };
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../engage.js?v=1" defer></script>
+</body>
+</html>
