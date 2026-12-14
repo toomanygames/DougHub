@@ -514,4 +514,4 @@ html body>header:is(header,.dh-head){width:100%!important;max-width:none!importa
 html{scrollbar-gutter:stable}
 /* the old theme blurred the link strip itself, which drew a dark box behind the links */
 html body>header:is(header,.dh-head) nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:none!important;border:0!important;box-shadow:none!important}
-html body>header:is(header,.dh-head){background:#0b0e20!important}
+html body>header:is(header,.dh-head){background:#0b0e20ad!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
