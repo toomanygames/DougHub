@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<style data-dh-boot>html{background:#0b0e20}html:not(.dh-ready) body{opacity:0;animation:dh-boot 0s 1.5s forwards}@keyframes dh-boot{to{opacity:1}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>DougHub Settings</title>
@@ -494,7 +495,7 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(99,102,241,.12
 .dh-custom-color-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dh-custom-color{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff04;font-size:11px;color:#c6cbe0}.dh-custom-color input[type=color]{width:100%;height:42px;padding:3px;border:1px solid #ffffff20;border-radius:9px;background:#0a0d1c;cursor:pointer}
 .dh-custom-palette-preview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #ffffff18;border-radius:12px;background:#080a16;color:#f5f6ff}.dh-custom-palette-preview span{font-size:10px;opacity:.75}.dh-custom-palette-preview b{margin-right:auto;font-size:14px}.dh-custom-palette-preview button{padding:8px 10px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff0a;color:inherit;cursor:pointer}
 @media(max-width:650px){.dh-custom-color-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>  <script src="nav.js?v=20261214-thirtyfour" defer></script>
+</style>  <script src="nav.js?v=20261214-thirtyfive" defer></script>
 
 <script src="search-autofill-fix.js?v=3" defer></script>
 
@@ -818,7 +819,10 @@ document.addEventListener("DOMContentLoaded",function(){
   }
 </style>
 
-<link rel="stylesheet" href="dh-app-look.css?v=20261214-nav2">
+<link rel="stylesheet" href="douqhub-theme.css?v=20261026-shared" data-dh-shared-css="true">
+<link rel="stylesheet" href="seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
+<link rel="stylesheet" href="dh-app-look.css?v=20261214-nav2" data-dh-app-look="true">
+<link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
 </head>
 
 <body>

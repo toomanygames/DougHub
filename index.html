@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style data-dh-boot>html{background:#0b0e20}html:not(.dh-ready) body{opacity:0;animation:dh-boot 0s 1.5s forwards}@keyframes dh-boot{to{opacity:1}}</style>
 <script>
 /* Signed-in visitors who leave dashboard auto-open on go straight to the dashboard
    before the homepage draws. Both checks read localStorage, so there is no wait for the network. */
@@ -20,7 +21,7 @@ if(s&&s.user&&s.refresh_token)location.replace("dashboard.html");}catch(e){}})()
 <link rel="icon" href="DougHub.svg" type="image/svg+xml">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="display.js"></script>
-<script src="nav.js?v=20261214-thirtyfour" defer></script>
+<script src="nav.js?v=20261214-thirtyfive" defer></script>
 <script src="side-conversations.js?v=20261024-view-slider" defer></script>
 <script src="search-autofill-fix.js?v=3" defer></script>
 <style>
@@ -59,6 +60,10 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px}foot
 .dlcard h2{margin:0;font-size:24px}.dlcard p{margin:5px 0 0;color:var(--mute);max-width:560px}.dlcard .grow{flex:1;min-width:240px}
 .hero-actions{align-items:center;gap:16px!important}
 </style>
+<link rel="stylesheet" href="douqhub-theme.css?v=20261026-shared" data-dh-shared-css="true">
+<link rel="stylesheet" href="seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
+<link rel="stylesheet" href="dh-app-look.css?v=20261214-nav2" data-dh-app-look="true">
+<link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
 </head>
 <body>
 <header><a href="index.html" class="logo" aria-label="DougHub home"><span class="logo-icon">D</span><span>DougHub</span></a><nav class="nav" aria-label="Main navigation"></nav></header>

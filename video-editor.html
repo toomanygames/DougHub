@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style data-dh-boot>html{background:#0b0e20}html:not(.dh-ready) body{opacity:0;animation:dh-boot 0s 1.5s forwards}@keyframes dh-boot{to{opacity:1}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e20">
 <title>Video Editor • DougHub</title>
 <meta name="description" content="Cut, arrange and export videos right in your browser. Add clips, pictures, music, text, fades and filters.">
 <link rel="icon" href="DougHub.svg" type="image/svg+xml">
 <script src="display.js"></script>
-<script src="nav.js?v=20261214-thirtyfour" defer></script>
+<script src="nav.js?v=20261214-thirtyfive" defer></script>
 <style>
 :root{color-scheme:dark;--mute:#a3acd9;--panel:#141935;--panel2:#1a2048;--line:#2a3160}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f1f3ff}a{color:inherit;text-decoration:none}
@@ -67,6 +68,10 @@ progress{width:160px;accent-color:#a78bfa}
 @media(max-width:1100px){.grid{grid-template-columns:200px minmax(0,1fr)}.props{grid-column:1/-1}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.bin{max-height:200px;flex-direction:row;overflow-x:auto}.item{min-width:200px}.tlbody{grid-template-columns:52px 1fr}.labels div{font-size:10px}}
 </style>
+<link rel="stylesheet" href="douqhub-theme.css?v=20261026-shared" data-dh-shared-css="true">
+<link rel="stylesheet" href="seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
+<link rel="stylesheet" href="dh-app-look.css?v=20261214-nav2" data-dh-app-look="true">
+<link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
 </head>
 <body>
 <header class="dh-head"><a href="index.html" class="logo"><span class="logo-icon"></span><span>DougHub</span></a><nav class="nav" aria-label="Main navigation"></nav></header>

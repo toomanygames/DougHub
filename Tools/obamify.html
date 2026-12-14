@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style data-dh-boot>html{background:#0b0e20}html:not(.dh-ready) body{opacity:0;animation:dh-boot 0s 1.5s forwards}@keyframes dh-boot{to{opacity:1}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e20">
 <title>Obamify • DougHub</title>
 <meta name="description" content="Rearrange the pixels of one picture until it turns into another. Runs entirely in your browser.">
 <link rel="icon" href="../DougHub.svg" type="image/svg+xml">
 <script src="../display.js"></script>
-<script src="../nav.js?v=20261214-thirtyfour" defer></script>
+<script src="../nav.js?v=20261214-thirtyfive" defer></script>
 <style>
 :root{color-scheme:dark;--mute:#a3acd9;--panel:#141935;--panel2:#1a2048;--line:#2a3160}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0b0e20;color:#f1f3ff;font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}
@@ -34,6 +35,10 @@ p{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:1.5}
 body.drag #view{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa66}
 @media(max-width:760px){main{grid-template-columns:1fr}#view{width:100%}}
 </style>
+<link rel="stylesheet" href="../douqhub-theme.css?v=20261026-shared" data-dh-shared-css="true">
+<link rel="stylesheet" href="../seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
+<link rel="stylesheet" href="../dh-app-look.css?v=20261214-nav2" data-dh-app-look="true">
+<link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
 </head>
 <body>
 <header class="dh-head"><a href="../index.html" class="logo"><span class="logo-icon"></span><span>DougHub</span></a><nav class="nav" aria-label="Main navigation"></nav></header>

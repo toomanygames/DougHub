@@ -2,6 +2,7 @@
 <html lang="en" data-dh-theme="normal">
 <head>
 <meta charset="utf-8">
+<style data-dh-boot>html{background:#0b0e20}html:not(.dh-ready) body{opacity:0;animation:dh-boot 0s 1.5s forwards}@keyframes dh-boot{to{opacity:1}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050611">
 <title>DougHub Video Calls</title>
@@ -10,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@videosdk.live/js-sdk@1.2.0/videosdk.js"></script>
 <script src="/display.js" defer></script>
 <script src="/chat-access-guard.js?v=3" defer></script>
-<script src="/nav.js?v=20261214-thirtyfour" defer></script>
+<script src="/nav.js?v=20261214-thirtyfive" defer></script>
 <style>
 :root{color-scheme:dark;--call-line:rgba(177,184,255,.16);--call-panel:rgba(13,17,39,.86);--call-muted:#a4abc7;--call-accent:#818cf8}
 *{box-sizing:border-box}
@@ -266,6 +267,10 @@ main{width:100%;height:calc(100dvh - 54px);min-height:0;margin:0;padding:10px 12
 .myinstants-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.myinstants-search input{min-width:0;width:100%;height:38px;padding:0 11px;border:1px solid #a5b4fc24;border-radius:10px;background:#070918;color:#f5f6ff;font-size:12px}.myinstants-search .call-btn{min-height:38px}.myinstants-tabs{display:flex;gap:6px;margin:10px 0}.myinstants-tab{flex:1;min-height:32px;border:1px solid #a5b4fc20;border-radius:9px;background:#ffffff06;color:#bfc5df;font-size:10px;font-weight:800;cursor:pointer}.myinstants-tab.active{background:#818cf821;border-color:#818cf866;color:#f5f6ff}.myinstants-results{display:grid;gap:7px;max-height:30dvh;overflow:auto;overscroll-behavior:contain}.myinstants-result{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid #a5b4fc1d;border-radius:11px;background:linear-gradient(120deg,#6366f110,#a855f70b)}.myinstants-result-title{flex:1;min-width:0;color:#edf0ff;font-size:11px;font-weight:750;overflow-wrap:anywhere}.myinstants-result button{flex-shrink:0;min-height:32px;padding:0 10px;border:1px solid #8b86ff55;border-radius:9px;background:#6366f125;color:#fff;font-size:10px;font-weight:850;cursor:pointer}.myinstants-result button:disabled{opacity:.45}.soundboard-credit{margin:8px 0 0;color:#858ca8;font-size:9px;line-height:1.5}.soundboard-credit a{color:#a5b4fc}
 @media(max-width:600px){.call-toolbar .call-icon-btn{width:42px;min-width:42px}.call-slideout{right:7px;bottom:68px;width:calc(100% - 14px);max-height:60dvh}}
 </style>
+<link rel="stylesheet" href="douqhub-theme.css?v=20261026-shared" data-dh-shared-css="true">
+<link rel="stylesheet" href="seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
+<link rel="stylesheet" href="dh-app-look.css?v=20261214-nav2" data-dh-app-look="true">
+<link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
 </head>
 <body>
 <header class="dh-head"><a href="/index.html" class="logo"><span class="logo-icon"></span><span>DougHub</span></a><nav class="nav" aria-label="Main navigation"></nav></header>

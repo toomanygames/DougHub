@@ -975,6 +975,7 @@ installQuickFind();
     addMessageTabs();
     markActiveLinks();
     // Feature flags are optional; never let a missing flag loader break the header.\n    if (typeof loadFlags === "function" && typeof applyFlags === "function") loadFlags().then(applyFlags).catch(() => {});
+    window.setTimeout(function () { document.documentElement.classList.add("dh-ready"); }, 0);
     installPageScheduleButtonGuards();
     refreshPageScheduleButtonGuards(true);
     window.setInterval(() => refreshPageScheduleButtonGuards(true), 30000);
