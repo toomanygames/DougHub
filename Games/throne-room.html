@@ -85,7 +85,7 @@ const PET=[
 function loadIcons(){new Set([...Object.values(BUILD).map(b=>b.e),...PET.map(p=>p.f)]).forEach(n=>{const i=new Image();i.src=AS+"icons/"+n+".png";IMG[n]=i})}loadIcons();
 const RAID=["bandits","a wild boar herd","goblins","a rival baron's men","wolves"];
 let S;
-function fresh(){return{day:1,gold:120,food:60,def:12,joy:60,pop:20,b:{farm:1,market:0,barracks:0,wall:0,chapel:0,house:2},q:3,cur:null,over:false,log:"",best:0}}
+function fresh(){return{day:1,gold:120,food:60,def:12,joy:60,pop:20,b:{farm:1,market:0,barracks:0,wall:0,chapel:0,house:2},q:3,cur:null,over:false,log:"",best:0,threat:{name:"Bandits",due:6,power:22}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.b)return s}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 S=load();
@@ -93,8 +93,9 @@ const cap=()=>20+S.b.house*10;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function norm(){S.gold=Math.max(0,Math.round(S.gold));S.food=Math.max(0,Math.round(S.food));S.def=Math.max(0,Math.round(S.def));S.joy=clamp(Math.round(S.joy),0,100)}
 function hud(){
-  const it=[[ico("I_GoldCoin"),"Gold",S.gold],[ico("I_C_Bread"),"Food",S.food],[ico("A_Armour01"),"Defense",S.def],[ico("C_Hat01"),"Folk",S.pop+"/"+cap()],[ico("Ac_Medal01"),"Joy",S.joy+"%"],[ico("I_Clock"),"Day",S.day]];
-  $("#hud").innerHTML=it.map(([e,l,v])=>`<div class="stat">${e} ${v}<small>${l}</small>${l==="Joy"?`<div class="bar"><i style="width:${S.joy}%;background:${S.joy<30?"#d24":"#e9b949"}"></i></div>`:""}</div>`).join("");
+  const it=[[ico("I_GoldCoin"),"Gold",S.gold],[ico("I_C_Bread"),"Food",S.food],[ico("A_Armour01"),"Army",S.def],[ico("C_Hat01"),"Folk",S.pop+"/"+cap()],[ico("Ac_Medal01"),"Joy",S.joy+"%"],[ico("I_Clock"),"Day",S.day]];
+  const th=S.threat?`<div class="stat" style="border-color:${S.threat.due-S.day<=1?"#d24":"#c79a4a"}">⚠ ${S.threat.name}<small>in ${Math.max(0,S.threat.due-S.day)} day(s) · need ${S.threat.power} army</small></div>`:"";
+  $("#hud").innerHTML=it.map(([e,l,v])=>`<div class="stat">${e} ${v}<small>${l}</small>${l==="Joy"?`<div class="bar"><i style="width:${S.joy}%;background:${S.joy<30?"#d24":"#e9b949"}"></i></div>`:""}</div>`).join("")+th;
 }
 let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
 function apply(e,label){
@@ -126,13 +127,13 @@ function endDay(){
   if(S.food<=0){S.food=0;S.joy-=14;const d=Math.ceil(S.pop*0.1);S.pop-=d;lines.push(`Famine! ${d} people left the kingdom.`)}
   // growth
   if(S.joy>=55&&S.food>25&&S.pop<cap()){const g2=Math.min(cap()-S.pop,1+Math.floor(S.joy/35));S.pop+=g2;lines.push(`${g2} newcomers joined the kingdom.`)}
-  // raid
-  const raidChance=S.day>3?0.38:0.1;
-  if(Math.random()<raidChance){
-    const threat=Math.round(8+S.day*2.2+rnd(0,10)),power=S.def+S.b.barracks*8+S.b.wall*15;
-    const who=pick(RAID);
-    if(power>=threat){lines.push(`${who} attacked (${threat}) but your defenses (${power}) held!`);S.joy+=3}
-    else{const loss=Math.min(S.gold,Math.round((threat-power)*3));S.gold-=loss;const d=Math.min(S.pop-1,Math.ceil((threat-power)/6));S.pop-=d;S.joy-=8;lines.push(`${who} raided you (${threat} vs ${power})! Lost ${loss} gold and ${d} people.`)}
+  // scheduled invasion (like a deadline you prepare for)
+  if(!S.threat)S.threat={name:pick(["Bandits","Goblin warband","A rival baron","Wolf pack","Raiders from the north"]),due:S.day+rnd(5,8)|0,power:Math.round(18+S.day*2.6)};
+  if(S.day>=S.threat.due){
+    const power=S.def+S.b.barracks*8+S.b.wall*15,t=S.threat;
+    if(power>=t.power){const lost=Math.round(t.power*0.25);S.def=Math.max(0,S.def-lost);S.gold+=40;S.joy+=6;lines.push(`${t.name} attacked (${t.power}) and your army (${power}) won. You lost ${lost} soldiers and captured 40 gold.`)}
+    else{const loss=Math.min(S.gold,Math.round((t.power-power)*3));S.gold-=loss;const d=Math.min(S.pop-1,Math.ceil((t.power-power)/5));S.pop-=d;S.def=Math.round(S.def*0.5);S.joy-=12;lines.push(`${t.name} (${t.power}) crushed your army (${power})! Lost ${loss} gold and ${d} people.`)}
+    S.threat=null;
   }
   S.joy-=1;norm();
   S.best=Math.max(S.best,S.day);
@@ -152,13 +153,14 @@ function shop(){
   const el=$("#shop");el.classList.add("on");
   el.innerHTML=`<h2>Royal Builders — ${ico("I_GoldCoin")} ${S.gold}</h2><div class="grid">`+Object.entries(BUILD).map(([k,v])=>{
     const n=S.b[k],cost=Math.round(v.cost*(1+n*0.25));
-    return `<div class="card"><b>${ico(v.e,28)} ${v.n} (${n}/${v.max})</b><span>${v.d}</span><button data-k="${k}" ${S.gold<cost||n>=v.max?"disabled":""}>${n>=v.max?"Maxed":"Build — "+cost+" gold"}</button></div>`}).join("")+`</div><p style="text-align:center"><button id="sx">Back to the throne</button></p>`;
+    return `<div class="card"><b>${ico(v.e,28)} ${v.n} (${n}/${v.max})</b><span>${v.d}</span><button data-k="${k}" ${S.gold<cost||n>=v.max?"disabled":""}>${n>=v.max?"Maxed":"Build — "+cost+" gold"}</button></div>`}).join("")+`<div class="card"><b>${ico("W_Gold_Sword",28)} Recruit soldiers</b><span>+6 army right now</span><button id="rec" ${S.gold<35?"disabled":""}>Recruit — 35 gold</button></div></div><p style="text-align:center"><button id="sx">Back to the throne</button></p>`;
   el.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{
     const k=b.dataset.k,v=BUILD[k],cost=Math.round(v.cost*(1+S.b[k]*0.25));
     if(S.gold<cost||S.b[k]>=v.max)return;S.gold-=cost;S.b[k]++;
     if(k==="barracks")S.def+=8;if(k==="wall")S.def+=15;
     norm();hud();save();sfx(520);shop();toast(v.n+" built!");
   });
+  $("#rec").onclick=()=>{if(S.gold<35)return;S.gold-=35;S.def+=6;norm();hud();save();sfx(520);shop();toast("6 soldiers recruited")};
   $("#sx").onclick=()=>el.classList.remove("on");
 }
 $("#bShop").onclick=shop;
@@ -264,7 +266,7 @@ function room(){
     if(im&&im.complete){g.imageSmoothingEnabled=false;g.drawImage(im,px-34,py-74+bob2,68,68)}
   }
   // gold sparkle line
-  g.textAlign="left";g.fillStyle="#ffffff88";g.font="13px sans-serif";g.fillText(`Petitions left today: ${Math.max(0,S.q)}`,12,H-10);
+  g.textAlign="left";g.fillStyle="#ffffff88";g.font="13px sans-serif";g.fillText(`Petitioners waiting: ${Math.max(0,S.q)}`,12,H-10);
 }
 let last=0;
 function loop(ts){
