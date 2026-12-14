@@ -22,7 +22,7 @@
     }
     if (!document.querySelector('link[data-dh-app-look]')) {
       const look = document.createElement("link");
-      look.rel = "stylesheet"; look.href = new URL("dh-app-look.css?v=20261214-nav3", root).href;
+      look.rel = "stylesheet"; look.href = new URL("dh-app-look.css?v=20261214-nav4", root).href;
       look.dataset.dhAppLook = "true"; document.head.appendChild(look);
     }
     if (!document.querySelector('script[data-dh-seasonal-js]')) {
@@ -964,7 +964,7 @@
 
   function start() {
     try { if (!document.getElementById("dh-fonts")) { var fl = document.createElement("link"); fl.id = "dh-fonts"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap"; document.head.appendChild(fl); } } catch (e) {}
-    try { if (!window.__dhEngage) { var eg = document.createElement("script"); eg.src = new URL("engage.js?v=2", NAV_SCRIPT_URL).href; eg.defer = true; document.head.appendChild(eg); } } catch (e) {}
+    try { if (!window.__dhEngage) { var eg = document.createElement("script"); eg.src = new URL("engage.js?v=3", NAV_SCRIPT_URL).href; eg.defer = true; document.head.appendChild(eg); } } catch (e) {}
     loadSideConversations();
     addNavStyle();
     document.getElementById("dh-global-help")?.remove();

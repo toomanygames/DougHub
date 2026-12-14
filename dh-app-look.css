@@ -512,3 +512,6 @@ html body>header:is(header,.dh-head) .account-btn{min-height:40px}
 /* same spot, same look on every page, so the nav never jumps when you change page */
 html body>header:is(header,.dh-head){width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important;padding-left:clamp(16px,4vw,52px)!important;padding-right:clamp(16px,4vw,52px)!important;background:#0b0e20f2!important;border-bottom:3px solid transparent!important;border-image:linear-gradient(90deg,#f97316,#ec4899,#8b5cf6,#06b6d4,#22c55e) 1!important;box-shadow:none!important}
 html{scrollbar-gutter:stable}
+/* the old theme blurred the link strip itself, which drew a dark box behind the links */
+html body>header:is(header,.dh-head) nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:none!important;border:0!important;box-shadow:none!important}
+html body>header:is(header,.dh-head){background:#0b0e20!important}

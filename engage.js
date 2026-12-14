@@ -179,11 +179,11 @@
 
   /* ---------- UI ---------- */
   var CSS = "" +
-    ".dhe-pill{position:fixed;left:14px;bottom:14px;z-index:9000;display:flex;align-items:center;gap:8px;padding:7px 11px 7px 9px;border:1px solid #ffffff2e;border-radius:999px;background:linear-gradient(120deg,#1c1f45f2,#2a1d55f2);color:#fff;font:800 12px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 26px #0007;backdrop-filter:blur(10px)}" +
+    ".dhe-pill{position:fixed;right:14px;bottom:14px;z-index:9000;display:flex;align-items:center;gap:8px;padding:7px 11px 7px 9px;border:1px solid #ffffff2e;border-radius:999px;background:linear-gradient(120deg,#1c1f45f2,#2a1d55f2);color:#fff;font:800 12px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 26px #0007;backdrop-filter:blur(10px)}" +
     ".dhe-pill:hover{border-color:#b5a4ff}.dhe-pill .f{font-size:14px}.dhe-lv{min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#8a70ff,#d06ae0);font-size:11px}" +
     ".dhe-bar{width:54px;height:6px;border-radius:9px;background:#ffffff22;overflow:hidden}.dhe-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd36a,#ff8a5c);border-radius:9px;transition:width .5s}" +
     ".dhe-dot{position:absolute;right:6px;top:3px;width:9px;height:9px;border-radius:50%;background:#ff5c7a;box-shadow:0 0 0 2px #1c1f45}" +
-    ".dhe-panel{position:fixed;left:14px;bottom:62px;z-index:9001;width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 90px);overflow:auto;padding:15px;border:1px solid #ffffff2b;border-radius:18px;background:linear-gradient(150deg,#1c1f45,#10132b);color:#fff;font:600 12px Inter,Arial,sans-serif;box-shadow:0 22px 60px #000a}" +
+    ".dhe-panel{position:fixed;right:14px;bottom:62px;z-index:9001;width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 90px);overflow:auto;padding:15px;border:1px solid #ffffff2b;border-radius:18px;background:linear-gradient(150deg,#1c1f45,#10132b);color:#fff;font:600 12px Inter,Arial,sans-serif;box-shadow:0 22px 60px #000a}" +
     ".dhe-panel[hidden]{display:none}.dhe-panel h4{margin:14px 0 7px;font-size:10px;letter-spacing:.14em;color:#aaa4ff;font-weight:900;text-transform:uppercase}" +
     ".dhe-top{display:flex;align-items:center;gap:11px}.dhe-top .dhe-lv{width:42px;height:42px;font-size:19px}.dhe-top b{display:block;font-size:15px}.dhe-top small{color:#aab0d0;font-size:10px}" +
     ".dhe-xp{height:9px;margin-top:10px;border-radius:9px;background:#ffffff1e;overflow:hidden}.dhe-xp i{display:block;height:100%;background:linear-gradient(90deg,#ffd36a,#ff8a5c);transition:width .5s}.dhe-xpt{display:flex;justify-content:space-between;margin-top:4px;color:#9aa2c6;font-size:10px}" +
@@ -197,7 +197,7 @@
     "@keyframes dhe-in{from{opacity:0;transform:translateY(-12px) scale(.94)}}@keyframes dhe-out{to{opacity:0;transform:translateY(-8px)}}" +
     ".dhe-c{position:fixed;top:-12px;z-index:9600;width:8px;height:12px;pointer-events:none;animation:dhe-fall linear forwards}@keyframes dhe-fall{to{transform:translate3d(var(--dx),105vh,0) rotate(var(--r));opacity:.9}}" +
     ".dhe-modal{position:fixed;inset:0;z-index:9700;display:grid;place-items:center;background:#03040bc8;backdrop-filter:blur(8px)}.dhe-chest-card{width:min(280px,86vw);padding:26px 22px;border:1px solid #c5a4ff80;border-radius:22px;background:radial-gradient(circle at 50% 0,#8b62e65c,transparent 60%),linear-gradient(150deg,#252452,#11152b);color:#fff;text-align:center;font-family:Inter,Arial,sans-serif;animation:dhe-pop .45s cubic-bezier(.2,1.6,.4,1)}.dhe-chest-emoji{font-size:84px;line-height:1.1;filter:drop-shadow(0 10px 18px #0009)}.dhe-chest-card h3{margin:8px 0 4px;font-size:21px}.dhe-chest-card p{margin:0 0 15px;color:#c0c7e3;font-size:12px}.dhe-chest-card button{width:100%;padding:11px;border:0;border-radius:11px;background:linear-gradient(120deg,#8a70ff,#d06ae0);color:#fff;font:900 12px Inter,Arial,sans-serif;cursor:pointer}@keyframes dhe-pop{from{transform:scale(.4);opacity:0}}" +
-    "@media(max-width:600px){.dhe-pill{left:8px;bottom:8px;padding:6px 9px}.dhe-bar{width:36px}.dhe-panel{left:8px;bottom:54px}}" +
+    "@media(max-width:600px){.dhe-pill{right:8px;bottom:8px;padding:6px 9px}.dhe-bar{width:36px}.dhe-panel{right:8px;bottom:54px}}" +
     "@media(prefers-reduced-motion:reduce){.dhe-chestbtn.ready,.dhe-c{animation:none}.dhe-c{display:none}}";
 
   var pill, panel, tbox;
