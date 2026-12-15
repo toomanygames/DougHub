@@ -2531,6 +2531,21 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
 :root body #openGameRequest.btn-line:not(#_){background:transparent!important;border-color:rgba(99,102,241,.667)!important;color:#e0e4ff!important;-webkit-text-fill-color:#e0e4ff}
 :root body #dhGameBrowser:not(#_){position:static!important}
 </style>
+<style data-source="gm-slider">
+.gm-slider{position:relative;height:300px;min-width:0;border-radius:22px;overflow:hidden}
+.gm-track{display:flex;height:100%;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.gm-slider .gm-feature{flex:0 0 100%;box-sizing:border-box;box-shadow:none}
+.gm-dots{position:absolute;right:16px;top:16px;display:flex;gap:7px;padding:7px 10px;border-radius:999px;background:#0b0e20b3}
+.gm-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#ffffff66;cursor:pointer;transition:width .3s,background .3s}
+.gm-dots button[aria-current="true"]{width:24px;background:#fff}
+.gm-spot .gm-pick.on{border-color:#8b5cf6;background:#6366f133}
+.gm-spot .gm-feature img.gm-cover{left:auto!important;right:26px;top:50%!important;bottom:auto;width:44%!important;height:auto!important;aspect-ratio:16/10;transform:translateY(-50%);border-radius:16px;box-shadow:0 18px 40px #000a}
+.gm-spot .gm-feature:hover img.gm-cover{transform:translateY(-50%) scale(1.03)}
+.gm-slider .gm-feature-shade{background:linear-gradient(90deg,#0b0e20f2 30%,#0b0e2066 65%,#0b0e2000)}
+.gm-slider .gm-feature-body{right:auto;top:0;justify-content:center;width:52%;box-sizing:border-box}
+@media(max-width:620px){.gm-spot .gm-feature img.gm-cover{right:14px;top:14px!important;width:46%!important;transform:none}.gm-spot .gm-feature:hover img.gm-cover{transform:none}.gm-slider .gm-feature-body{top:auto;width:100%;padding:16px}.gm-spot .gm-feature .gm-feature-text{display:none!important}.gm-dots{left:14px;right:auto}}
+@media(prefers-reduced-motion:reduce){.gm-track{transition:none}}
+</style>
 </head>
 
 <body>
@@ -2667,16 +2682,72 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
   </section>
 
 <section class="gm-spot" aria-label="Featured game">
-    <a class="gm-feature" href="Games/quiet-woods.html" style="--accent:#22c55e">
-      <img src="Games/art/bg/quiet-woods.svg" alt="" width="640" height="400">
-      <span class="gm-feature-shade"></span>
-      <span class="gm-feature-body">
-        <span class="gm-badge">Featured</span>
-        <strong>99 Nights in the Wonder Woods</strong>
-        <span class="gm-feature-text">Explore a colorful 3D forest, make friends with animals, build a cozy cabin and uncover the mystery of 99 nights.</span>
-        <span class="btn-solid gm-feature-play">Play now</span>
-      </span>
-    </a>
+    <div class="gm-slider" aria-roledescription="carousel" aria-label="Featured games">
+      <div class="gm-track">
+        <a class="gm-feature" href="Games/quiet-woods.html" style="--accent:#22c55e">
+          <img src="Games/art/bg/quiet-woods.svg" alt="" width="640" height="400">
+          <span class="gm-feature-shade"></span>
+          <img class="gm-cover" src="Games/art/quiet-woods.svg" alt="">
+          <span class="gm-feature-body">
+            <span class="gm-badge">Featured</span>
+            <strong>99 Nights in the Wonder Woods</strong>
+            <span class="gm-feature-text">Explore a colorful 3D forest, make friends with animals, build a cozy cabin and uncover the mystery of 99 nights.</span>
+            <span class="btn-solid gm-feature-play">Play now</span>
+          </span>
+        </a>
+        <a class="gm-feature" href="Games/pig-clicker.html" style="--accent:#ec4899" inert>
+          <img src="Games/art/bg/pig-clicker.svg" alt="" width="640" height="400">
+          <span class="gm-feature-shade"></span>
+          <img class="gm-cover" src="Games/art/pig-clicker.svg" alt="">
+          <span class="gm-feature-body">
+            <span class="gm-badge">Top pick</span>
+            <strong>Pig Clicker</strong>
+            <span class="gm-feature-text">Click the pig, buy upgrades and watch your pig pile grow.</span>
+            <span class="btn-solid gm-feature-play">Play now</span>
+          </span>
+        </a>
+        <a class="gm-feature" href="Games/doug-gp.html" style="--accent:#ef4444" inert>
+          <img src="Games/art/bg/doug-gp.svg" alt="" width="640" height="400">
+          <span class="gm-feature-shade"></span>
+          <img class="gm-cover" src="Games/art/doug-gp.svg" alt="">
+          <span class="gm-feature-body">
+            <span class="gm-badge">Top pick</span>
+            <strong>Doug Grand Prix</strong>
+            <span class="gm-feature-text">Race in 3D, tune your car in the garage and take on your friends.</span>
+            <span class="btn-solid gm-feature-play">Play now</span>
+          </span>
+        </a>
+        <a class="gm-feature" href="Games/bubble-grove.html" style="--accent:#14b8a6" inert>
+          <img src="Games/art/bg/bubble-grove.svg" alt="" width="640" height="400">
+          <span class="gm-feature-shade"></span>
+          <img class="gm-cover" src="Games/art/bubble-grove.svg" alt="">
+          <span class="gm-feature-body">
+            <span class="gm-badge">Top pick</span>
+            <strong>Bubble Grove</strong>
+            <span class="gm-feature-text">Aim, match and pop your way through a cozy bubble shooter.</span>
+            <span class="btn-solid gm-feature-play">Play now</span>
+          </span>
+        </a>
+        <a class="gm-feature" href="Games/bundt-bakery.html" style="--accent:#f59e0b" inert>
+          <img src="Games/art/bg/bundt-bakery.svg" alt="" width="640" height="400">
+          <span class="gm-feature-shade"></span>
+          <img class="gm-cover" src="Games/art/bundt-bakery.svg" alt="">
+          <span class="gm-feature-body">
+            <span class="gm-badge">Top pick</span>
+            <strong>Bundt Bakery</strong>
+            <span class="gm-feature-text">Bake cakes, serve customers and run your own cozy bakery.</span>
+            <span class="btn-solid gm-feature-play">Play now</span>
+          </span>
+        </a>
+      </div>
+      <div class="gm-dots">
+        <button type="button" aria-label="Show 99 Nights in the Wonder Woods" aria-current="true"></button>
+        <button type="button" aria-label="Show Pig Clicker"></button>
+        <button type="button" aria-label="Show Doug Grand Prix"></button>
+        <button type="button" aria-label="Show Bubble Grove"></button>
+        <button type="button" aria-label="Show Bundt Bakery"></button>
+      </div>
+    </div>
     <div class="gm-picks" aria-label="Top picks">
       <span class="gm-picks-title">TOP PICKS</span>
       <a class="gm-pick" href="Games/pig-clicker.html"><img src="Games/art/pig-clicker.svg" alt=""><span><strong>Pig Clicker</strong><small>Click, upgrade, repeat</small></span><b>Play</b></a>
@@ -4686,6 +4757,39 @@ updateFeedbackCount();
 function sync(){var many=g.scrollHeight>720;b.parentNode.hidden=!many&&g.classList.contains("collapsed");}
 b.addEventListener("click",function(){var c=g.classList.toggle("collapsed");b.textContent=c?"Show all community games":"Show fewer";});
 new MutationObserver(sync).observe(g,{childList:true});setTimeout(sync,1500);setTimeout(sync,4000);
+})();
+</script>
+<script>
+// The featured card slides through itself and the top picks.
+(() => {
+  const spot = document.querySelector('.gm-spot');
+  const track = spot?.querySelector('.gm-track');
+  if (!track) return;
+  const slides = [...track.children];
+  const dots = [...spot.querySelectorAll('.gm-dots button')];
+  const picks = [...spot.querySelectorAll('.gm-pick')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at = 0, timer = 0, hovering = false;
+  function show(i) {
+    at = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(${-100 * at}%)`;
+    slides.forEach((slide, n) => { slide.inert = n !== at; });
+    dots.forEach((dot, n) => dot.toggleAttribute('aria-current', n === at));
+    dots[at].setAttribute('aria-current', 'true');
+    picks.forEach(pick => pick.classList.toggle('on', pick.getAttribute('href') === slides[at].getAttribute('href')));
+  }
+  function play() {
+    clearInterval(timer);
+    if (!still) timer = setInterval(() => { if (!hovering && !document.hidden) show(at + 1); }, 4000);
+  }
+  dots.forEach((dot, n) => dot.addEventListener('click', () => { show(n); play(); }));
+  picks.forEach(pick => pick.addEventListener('pointerenter', () => {
+    const i = slides.findIndex(slide => slide.getAttribute('href') === pick.getAttribute('href'));
+    if (i >= 0) show(i);
+  }));
+  spot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  spot.addEventListener('pointerleave', () => { hovering = false; play(); });
+  play();
 })();
 </script>
 </body>
