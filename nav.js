@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  // The Chat button is hidden everywhere (nav bar, home page, Games page, Messages tabs).
+  if (!document.getElementById("dh-hide-chat")) { const h = document.createElement("style"); h.id = "dh-hide-chat"; h.textContent = 'a[href$="chat.html"],#communityChatLink{display:none!important}'; document.head.appendChild(h); }
   // Every branded page loads this shared header controller through nav.js, so
   // global header spacing and icon sizing can be maintained in one file.
   const NAV_SCRIPT_URL = document.currentScript && document.currentScript.src
@@ -903,8 +905,7 @@
       
       ["Obamify (New Hot Tool)","/Tools/obamify.html","Turn one picture into another","Tools","🔥","obamify obama image morph tool new hot"],
       ["DougCode / Game Maker","/Scripting/scripting.html","Build projects or make a game","Create","⌘","code coding editor project game maker"],
-      ["Community Chat","/chat.html","Talk with the DougHub community","Community","◌","chat messages conversation"],
-      ["DougForum","/dougforum.html","Browse discussions and ask questions","Community","☷","forum discussions posts"],
+            ["DougForum","/dougforum.html","Browse discussions and ask questions","Community","☷","forum discussions posts"],
       ["DougHub Music","/douqhub-music.html","Listen to community music","Entertainment","♫","music songs albums audio"],
       ["DougTube","/DougTube.html","Watch and share videos","Entertainment","▶","youtube video watch"],
       ["My Games & Videos","/my-games.html","Find your saved creations","Your space","▣","uploads creations videos"],
