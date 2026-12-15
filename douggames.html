@@ -2495,6 +2495,39 @@ main{width:min(1180px,calc(100% - 32px))!important}
 <link rel="stylesheet" href="seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
 <link rel="stylesheet" href="dh-app-look.css?v=20261214-nav5" data-dh-app-look="true">
 <link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
+<style data-games-v3>
+main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;margin-inline:auto!important}
+.gm-hero{padding-block:22px 6px!important}
+.gm-shop-top{margin-bottom:14px!important}
+.gm-spot{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important;gap:16px!important;margin-bottom:6px!important}
+.gm-spot .gm-feature{height:300px!important;border-radius:22px!important;overflow:hidden}
+.gm-spot .gm-feature img{width:100%!important;height:100%!important;object-fit:cover!important}
+.gm-spot .gm-feature strong{font-size:clamp(24px,3vw,38px)!important;line-height:1.1}
+.gm-spot .gm-feature .gm-feature-text{display:block!important;max-width:46ch}
+.gm-spot .gm-picks{height:300px;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:space-between;border-radius:22px!important}
+.gm-spot .gm-pick:nth-of-type(n+4){display:flex!important}
+.gm-spot .gm-pick img{width:72px!important;height:45px!important;object-fit:cover;border-radius:9px!important}
+#doug-games{margin-top:8px!important;padding-top:6px!important}
+#doug-games .section-header{margin-bottom:10px!important;padding-bottom:0!important;border:0!important}
+#doug-games .dh-game-browser{position:sticky;top:76px;z-index:20;background:#0d1128f2!important;backdrop-filter:blur(12px);border-radius:18px!important}
+#doug-games .dh-ggrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important;gap:18px!important;align-items:stretch}
+#doug-games .dh-gc{border-radius:18px!important;overflow:hidden;display:flex;flex-direction:column;background:#12162e!important;border:2px solid #ffffff14!important;box-shadow:0 10px 24px #0005!important;transition:transform .16s,border-color .16s,box-shadow .16s!important}
+#doug-games .dh-gc[hidden]{display:none!important}
+#doug-games .dh-gc:hover,#doug-games .dh-gc:focus-visible{transform:translateY(-6px);border-color:var(--accent)!important;box-shadow:0 18px 34px color-mix(in srgb,var(--accent) 35%,transparent)!important}
+#doug-games .dh-gc-art{position:relative;display:block;width:100%;aspect-ratio:16/10;height:auto!important;min-height:0!important;padding:0!important;overflow:hidden}
+#doug-games .dh-gc-art img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;margin:0!important;padding:0!important;border-radius:0!important;transform:none;transition:transform .25s}
+#doug-games .dh-gc:hover .dh-gc-art img{transform:scale(1.05)}
+#doug-games .dh-gc-genre{position:absolute;z-index:2;top:auto!important;bottom:8px!important;left:8px!important;right:auto!important}
+#doug-games .dh-gc-badge{position:absolute;z-index:2;top:auto!important;bottom:8px!important;right:8px!important;left:auto!important}
+#doug-games .dh-gc-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px!important;flex:1}
+#doug-games .dh-gc-title{font-size:17px!important;line-height:1.25;margin:0!important;min-height:0!important}
+#doug-games .dh-gc-desc{font-size:13px!important;line-height:1.4;margin:0!important;min-height:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#doug-games a.dh-gc .dh-gc-play{display:none!important}
+#doug-games a.dh-gc .dh-gc-art::after{content:"▶";position:absolute;z-index:3;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;color:#171a36;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px #0007;opacity:0;transform:scale(.6);transition:.18s}
+#doug-games a.dh-gc:hover .dh-gc-art::after,#doug-games a.dh-gc:focus-visible .dh-gc-art::after{opacity:1;transform:scale(1)}
+@media(max-width:900px){.gm-spot{grid-template-columns:1fr!important}.gm-spot .gm-picks{height:auto}#doug-games .dh-game-browser{position:static}}
+@media(max-height:620px){#doug-games .dh-game-browser{position:static}}
+</style>
 </head>
 
 <body>
@@ -2632,7 +2665,7 @@ main{width:min(1180px,calc(100% - 32px))!important}
 
 <section class="gm-spot" aria-label="Featured game">
     <a class="gm-feature" href="Games/quiet-woods.html" style="--accent:#22c55e">
-      <img src="Games/art/quiet-woods.svg" alt="" width="640" height="640">
+      <img src="Games/art/bg/quiet-woods.svg" alt="" width="640" height="400">
       <span class="gm-feature-shade"></span>
       <span class="gm-feature-body">
         <span class="gm-badge">Featured</span>
@@ -2649,78 +2682,6 @@ main{width:min(1180px,calc(100% - 32px))!important}
       <a class="gm-pick" href="Games/bundt-bakery.html"><img src="Games/art/bundt-bakery.svg" alt=""><span><strong>Bundt Bakery</strong><small>Run a cozy bakery</small></span><b>Play</b></a>
     </div>
   </section>
-
-  <nav class="games-discovery-nav gm-jump" aria-label="Jump to a section">
-    <a class="games-discovery-link active" href="#community-games">Community</a>
-    <a class="games-discovery-link" href="#doug-games">Arcade</a>
-    <a class="games-discovery-link" href="#daily-games">Daily games</a>
-    <a class="games-discovery-link" href="#trendingSection">Trending</a>
-    <a class="games-discovery-link" href="Games/shop.html">Shop</a>
-  </nav>
-<!-- COMMUNITY GAMES -->
-
-    <section class="section" id="community-games" style="scroll-margin-top:90px">
-
-        <div class="section-header">
-
-            <div>
-
-                <h2 class="section-title">
-                    Community Games
-                </h2>
-
-                <p class="section-subtitle">
-                    Games created with the DougHub Creator.
-                </p>
-
-            </div>
-
-            <div class="game-search-controls">
-              <input
-                type="search"
-                id="gameSearch"
-                class="search-box"
-                name="dh_find_community"
-                 placeholder="Search community games..."
-                 autocomplete="off"
-                 data-search-input
-                autocorrect="off"
-                autocapitalize="off"
-                spellcheck="false"
-                inputmode="search"
-                aria-label="Search community games"
-                data-form-type="other"
-                data-lpignore="true"
-                data-1p-ignore="true"
-              >
-              <select id="gameFilter" aria-label="Filter community games">
-                <option value="all">All games</option>
-                <option value="favorites">★ Favorites</option>
-                <option value="new">New games</option>
-              </select>
-            </div>
-
-        </div>
-
-        <div class="community-slider-shell">
-            <button class="community-slider-arrow left" type="button" aria-label="Previous community games">‹</button>
-            <div
-                id="communityGames"
-                class="community-games"
-            >
-
-            <div class="empty">
-                Loading community games...
-            </div>
-
-            </div>
-            <button class="community-slider-arrow right" type="button" aria-label="Next community games">›</button>
-        </div>
-        <div class="community-more"><button type="button" id="communityMore" class="btn-soft">Show all community games</button></div>
-
-    </section>
-
-<!-- DOUG'S GAMES -->
 
     <section class="section" id="doug-games">
 
@@ -2746,7 +2707,7 @@ main{width:min(1180px,calc(100% - 32px))!important}
           <div class="dh-game-genres" role="group" aria-label="Filter games by genre">
             <button type="button" class="active" data-genre="all" aria-pressed="true">All games</button>
             <button type="button" data-genre="adventure" aria-pressed="false">Adventure</button>
-            <button type="button" data-genre="sim" aria-pressed="false">Sim</button><button type="button" data-genre="racing" aria-pressed="false">Racing</button><button type="button" data-genre="strategy" aria-pressed="false">Strategy</button><button type="button" data-genre="quiz" aria-pressed="false">Quiz</button>
+            <button type="button" data-genre="sim" aria-pressed="false">Sim</button><button type="button" data-genre="strategy" aria-pressed="false">Strategy</button><button type="button" data-genre="quiz" aria-pressed="false">Quiz</button>
             <button type="button" data-genre="clicker" aria-pressed="false">Clicker</button>
             <button type="button" data-genre="arcade" aria-pressed="false">Arcade</button>
             <button type="button" data-genre="puzzle" aria-pressed="false">Puzzle</button>
@@ -2772,7 +2733,7 @@ main{width:min(1180px,calc(100% - 32px))!important}
                 <span class="dh-gc-play">Try it <span aria-hidden="true">▶</span></span>
               </span>
             </a>
-            <a href="Games/doug-gp.html" class="dh-gc" data-genre="racing" style="--accent:#ff5a4d;--art:url('Games/art/doug-gp.svg')">
+            <a href="Games/doug-gp.html" class="dh-gc" data-genre="driving" style="--accent:#ff5a4d;--art:url('Games/art/doug-gp.svg')">
               <span class="dh-gc-art"><span class="dh-gc-genre">Racing</span><img src="Games/art/doug-gp.svg" alt="Doug Grand Prix 3D" loading="lazy"></span>
               <span class="dh-gc-body">
                 <span class="dh-gc-title">Doug Grand Prix 3D</span>
@@ -3101,6 +3062,80 @@ main{width:min(1180px,calc(100% - 32px))!important}
           </div>
 
     </section>
+
+  <nav class="games-discovery-nav gm-jump" aria-label="Jump to a section">
+    <a class="games-discovery-link active" href="#community-games">Community</a>
+    <a class="games-discovery-link" href="#doug-games">Arcade</a>
+    <a class="games-discovery-link" href="#daily-games">Daily games</a>
+    <a class="games-discovery-link" href="#trendingSection">Trending</a>
+    <a class="games-discovery-link" href="Games/shop.html">Shop</a>
+  </nav>
+<!-- COMMUNITY GAMES -->
+
+    <section class="section" id="community-games" style="scroll-margin-top:90px">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2 class="section-title">
+                    Community Games
+                </h2>
+
+                <p class="section-subtitle">
+                    Games created with the DougHub Creator.
+                </p>
+
+            </div>
+
+            <div class="game-search-controls">
+              <input
+                type="search"
+                id="gameSearch"
+                class="search-box"
+                name="dh_find_community"
+                 placeholder="Search community games..."
+                 autocomplete="off"
+                 data-search-input
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                inputmode="search"
+                aria-label="Search community games"
+                data-form-type="other"
+                data-lpignore="true"
+                data-1p-ignore="true"
+              >
+              <select id="gameFilter" aria-label="Filter community games">
+                <option value="all">All games</option>
+                <option value="favorites">★ Favorites</option>
+                <option value="new">New games</option>
+              </select>
+            </div>
+
+        </div>
+
+        <div class="community-slider-shell">
+            <button class="community-slider-arrow left" type="button" aria-label="Previous community games">‹</button>
+            <div
+                id="communityGames"
+                class="community-games"
+            >
+
+            <div class="empty">
+                Loading community games...
+            </div>
+
+            </div>
+            <button class="community-slider-arrow right" type="button" aria-label="Next community games">›</button>
+        </div>
+        <div class="community-more"><button type="button" id="communityMore" class="btn-soft">Show all community games</button></div>
+
+    </section>
+
+<!-- DOUG'S GAMES -->
+
+
 
 
 
