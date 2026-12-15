@@ -50,6 +50,15 @@ button.on{background:#ffd23f}button.go{background:#35d07f;font-size:24px;padding
 input.code{width:170px;text-align:center;text-transform:uppercase;letter-spacing:.3em;font:700 22px monospace;border:0;border-radius:12px;padding:8px}
 .big-code{font:700 40px monospace;letter-spacing:.3em;color:#ffd23f}button:disabled{opacity:.5;cursor:default}
 body.garage #menu{justify-content:flex-end;background:linear-gradient(#070a1a00 35%,#070a1aee 70%)}body.garage #menu h1,body.garage .tag{display:none}body.garage .card{max-height:56vh;overflow:auto}body.garage .grid button{padding:8px 10px}
+/* menu art: Kenney, CC0 (see kenney/LICENSE.txt) */
+#menu{cursor:url(kenney/cursor-pointer_toon_a.png),auto}#menu button,#menu a{cursor:url(kenney/cursor-hand_point.png) 12 2,pointer}
+#menu h1{position:relative}.flag{width:min(400px,100%);height:14px;border-radius:4px;background:repeating-conic-gradient(#fff 0 25%,#14151c 0 50%) 0 0/14px 14px}
+.tiles button,.tiles a{display:flex;align-items:center;justify-content:center;gap:10px}.ico{width:30px;height:30px;object-fit:contain;flex:none}.red .ico{width:40px;height:40px}
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(400px,100%)}
+.tracks button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:3px solid #ffffff30;border-radius:12px;background:#141a38ee;color:#fff;font:800 12px 'Trebuchet MS',Arial,sans-serif;box-shadow:0 4px 0 #0007}
+.tracks button.on{border-color:#ffd23f;background:#2a2d55}.pic{width:100%;height:58px;border-radius:7px;background:center/cover;display:flex;align-items:flex-start;justify-content:flex-end;padding:5px}.pic img{width:30px;height:30px;object-fit:contain}
+.chips span{display:flex;align-items:center;gap:5px}.chips .ico{width:16px;height:16px}
+@media(max-height:640px){.pic{height:36px}.pic img{width:22px;height:22px}#menu h1{font-size:34px}.tiles button,.tiles a{padding:8px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -571,6 +580,9 @@ function finish() {
 /* ---------- menus ---------- */
 let screen = "home", open = true, result = "", publicParties = [], lobbyCh = null, room = null, notice = "";
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const TRACK_ART = [["bg-backgroundColorGrass", "el-sun"], ["bg-backgroundColorFall", "el-cloud5"], ["bg-backgroundCastles", "el-moonFull"]];
+const icon = name => `<img class="ico" src="kenney/${name}.png" alt="">`;
+function trackCards(active) { return '<div class="tracks">' + TRACKS.map((t, i) => `<button data-a="track" data-v="${i}" class="${i === active ? "on" : ""}"><span class="pic" style="background-image:url(kenney/${TRACK_ART[i][0]}.png)"><img src="kenney/${TRACK_ART[i][1]}.png" alt=""></span>${t.name.replace(/^\S+ /, "")}</button>`).join("") + "</div>"; }
 function trackButtons(active, locked) { return '<div class="row">' + TRACKS.map((t, i) => `<button data-a="track" data-v="${i}" class="${i === active ? "on" : ""}" ${locked ? "disabled" : ""}>${t.name}</button>`).join("") + "</div>"; }
 function show(name) {
   if (name !== "results") { document.body.classList.remove("racing"); $("lights").style.display = "none"; }
@@ -581,11 +593,12 @@ function show(name) {
 function render() {
   if (!open) return;
   let h = "";
-  if (screen === "home") h = `${result ? `<div>${esc(result)}</div>` : ""}${trackButtons(track)}
-    <div class="tiles"><button class="red wide" data-a="solo">🏁 Race</button><button data-a="practice">⏱ Practice</button><button data-a="go" data-v="party">👥 Multiplayer</button>
-    <button data-a="go" data-v="garage">🔧 Garage</button><a href="../douggames.html">← Games</a></div>
-    <div class="chips"><span>🏎️ ${esc(myName)}</span><span>🪙 ${save.coins} coins</span><span>${esc(TRACKS[track].name)}</span></div>
-    <div style="font-size:13px;color:#dbe0ff">W A S D or arrows to drive · Space drift · Shift boost · C camera · R reset · Esc menu</div>`;
+  if (screen === "home") h = `${result ? `<div class="chips"><span>${icon("medal1")}${esc(result)}</span></div>` : ""}<div class="flag"></div>${trackCards(track)}
+    <div class="tiles"><button class="red wide" data-a="solo">${icon("icon-trophy")}Race</button><button data-a="practice">${icon("icon-return")}Practice</button><button data-a="go" data-v="party">${icon("icon-leaderboardsComplex")}Multiplayer</button>
+    <button data-a="go" data-v="garage">${icon("icon-gear")}Garage</button><a href="../douggames.html">${icon("icon-arrowLeft")}Games</a></div>
+    <div class="chips"><span>${icon("medal3")}${esc(myName)}</span><span>${icon("icon-star")}${save.coins} coins</span></div>
+    <div style="font-size:13px;color:#dbe0ff">W A S D or arrows to drive · Space drift · Shift boost · C camera · R reset · Esc menu</div>
+    <div style="font-size:11px;color:#aab2dd">Menu art by Kenney (kenney.nl), CC0</div>`;
   if (screen === "garage") {
     const card = (kind, list, cur) => list.map((x, i) => { const has = save.owned.includes(kind + i) || !x.price; return `<button data-a="${kind}" data-v="${i}" class="${cur === i ? "on" : ""}" ${!has && save.coins < x.price ? "disabled" : ""}>${x.name}<small>${has ? (cur === i ? "Using" : "Owned") : "🪙 " + x.price}</small></button>`; }).join("");
     h = `<div class="card"><h3>Garage · 🪙 ${save.coins} race coins (earned by finishing races)</h3><div class="grid">${card("skin", SKINS, skin)}</div>
