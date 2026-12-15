@@ -818,7 +818,7 @@ h1.title{color:#f8fafc;font-size:clamp(54px,10vw,80px);letter-spacing:-.06em;tex
 @media(max-width:520px){.dh-topbar{padding:10px 12px}.dh-brand{font-size:15px}.container{margin:18px auto 14px}.above-game{align-items:flex-start}.game-intro{font-size:12px}.restart-button{padding:0 10px;font-size:12px}.dh-credits-card{padding:16px}}
 @media(prefers-reduced-motion:reduce){.dh-back,.dh-credit-btn{transition:none}}
 </style>
-<script src="../game-art.js" defer></script>
+<script src="../game-art.js?v=2" defer></script>
 <script src="leaderboard.js" data-game-key="puzzle-2048" defer></script>
 <script src="fit-screen.js" defer></script><link rel="stylesheet" href="../douqhub-theme.css?v=20261026-shared" data-dh-shared-css="true">
 <link rel="stylesheet" href="../seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
@@ -1786,5 +1786,6 @@ document.getElementById("dhCreditsClose").addEventListener("click",function(){do
 document.getElementById("dhCredits").addEventListener("click",function(e){if(e.target===this){this.classList.remove("show");document.getElementById("dhCreditsOpen").focus();}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("dhCredits").classList.remove("show");}});
 </script>
+<script src="cover-theme.js?v=1" defer></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ body{display:flex;flex-direction:column}
 .game{display:block;flex:1;width:100%;min-height:0;border:0;background:#c9b7a4}
 @media(max-width:560px){.topbar{gap:7px;padding:0 8px}.heading span{display:none}.back{padding:8px}.action{padding:8px 9px}}
 </style>
-<script src="../game-art.js" defer></script>
+<script src="../game-art.js?v=2" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -54,5 +54,6 @@ document.addEventListener("fullscreenchange",()=>{
   document.getElementById("fullscreenButton").textContent=document.fullscreenElement?"EXIT FULLSCREEN":"FULLSCREEN";
 });
 </script>
-<script src="../engage.js?v=3" defer></script></body>
+<script src="../engage.js?v=3" defer></script><script src="cover-theme.js?v=1" defer></script>
+</body>
 </html>

@@ -106,7 +106,7 @@
   .footer a:hover { color: #ffd76e; }
 </style>
 <script>window.t=function(key,data){var values={"common.bestScore":"Best score","dinoRun.first":"First","common.bestLabel":"Best","dinoRun.share":"I scored {n} in Dino Run! {url}","common.copied":"Copied!","common.shareScore":"Share score"};var value=values[key]||key;if(data){Object.keys(data).forEach(function(k){value=value.replace(new RegExp("\\{"+k+"\\}","g"),data[k]);});}return value;};</script>
-<script src="../game-art.js" defer></script>\n<script src="leaderboard.js" data-game-key="starfall-run" defer></script>
+<script src="../game-art.js?v=2" defer></script>\n<script src="leaderboard.js" data-game-key="starfall-run" defer></script>
 </head>
 <body>
 
@@ -615,5 +615,6 @@
   document.addEventListener('visibilitychange', function () { last = performance.now(); });
 })();
 </script>
-<script src="../engage.js?v=3" defer></script></body>
+<script src="../engage.js?v=3" defer></script><script src="cover-theme.js?v=1" defer></script>
+</body>
 </html>

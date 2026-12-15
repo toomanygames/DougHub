@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 100 640 300" width="640" height="300"><defs><filter id="sticker" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/><feDropShadow in="o" dx="0" dy="7" stdDeviation="5" flood-opacity=".35" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="ink" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d"/><feFlood flood-color="#15102b"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="neon" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#3ff6ff"/><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ff4fd8"/></filter><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-opacity=".45"/></filter><filter id="lift" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="-3" stdDeviation="6" flood-opacity=".3"/></filter></defs><g transform="translate(320 265) rotate(0)"><g filter="url(#sticker)"><svg x="-109.8" y="-109.8" width="219.6" height="219.6" viewBox="0 0 72 72" overflow="visible">
+  <g id="g1_color">
+    <rect x="37.0753" y="36.0532" width="26.8836" height="18.1139" fill="#fff"/>
+    <polygon fill="#ea5a47" stroke="#ea5a47" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="49.7353 23.2 37.35 36 62.75 36 49.7353 23.2"/>
+    <path fill="#ea5a47" d="m46.3648,26.1096l-5.9648,5.9499v-7.5733c0-.9313.7665-1.4862,1.6978-1.4862h3.2923c.9313,0,1.0829,1.1231,1.0829,2.0544,0,0-.1081,1.0552-.1081,1.0552Z"/>
+    <rect x="43" y="42" width="6" height="12" fill="#a57939"/>
+    <rect x="54" y="42" width="6" height="5" fill="#92d3f5"/>
+    <path fill="#b1cc33" d="m41.0059,28.3393c0-3.3123-3.4447-6.0025-7.6937-6.0025-.3549.0029-.7095.025-1.0622.0662-1.7995-3.4553-5.7065-5.8554-10.2499-5.8554-6.2478,0-11.3122,4.5286-11.3122,10.1144.0012.3692.0247.738.0704,1.1043-2.7927.9002-4.7583,3.0439-4.7583,5.5473,0,3.3123,3.4446,6.0025,7.6936,6.0025,1.6151.0139,3.2056-.4022,4.6137-1.207,1.8177,1.4766,4.7264,2.4385,8.0154,2.4385,5.5105,0,9.9776-2.6875,9.9776-6.0025-.0009-.2191-.0214-.4377-.0612-.6531,2.7966-.9016,4.7668-3.0467,4.7668-5.5527Z"/>
+  </g>
+  <g id="g1_line">
+    <polyline fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="46 27 49.7353 23 63.5 35.0976 63.5 54 36.75 54 36.75 41.5482"/>
+    <rect x="43" y="42" width="6" height="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <rect x="54" y="42" width="6" height="5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <polyline fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="43 24 45.5 24 45.5 27"/>
+    <polyline fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="22.5 54 22.5 46.8269 17.5 42"/>
+    <line x1="23.0408" x2="25.885" y1="46.7265" y2="43.7657" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="m41.0059,28.3393c0-3.3123-3.4447-6.0025-7.6937-6.0025-.3549.0029-.7095.025-1.0622.0662-1.7995-3.4553-5.7065-5.8554-10.2499-5.8554-6.2478,0-11.3122,4.5286-11.3122,10.1144.0012.3692.0247.738.0704,1.1043-2.7927.9002-4.7583,3.0439-4.7583,5.5473,0,3.3123,3.4446,6.0025,7.6936,6.0025,1.6151.0139,3.2056-.4022,4.6137-1.207,1.8177,1.4766,4.7264,2.4385,8.0154,2.4385,5.5105,0,9.9776-2.6875,9.9776-6.0025-.0009-.2191-.0214-.4377-.0612-.6531,2.7966-.9016,4.7668-3.0467,4.7668-5.5527Z"/>
+    <line x1="63.5" x2="42.5" y1="36" y2="36" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  </g>
+</svg></g></g><g transform="translate(180 320) rotate(0)"><g filter="url(#sticker)"><svg x="-67.1" y="-67.1" width="134.2" height="134.2" viewBox="0 0 72 72" overflow="visible">
+  <g id="g2_color">
+    <rect x="18.54" y="26" width="34.92" height="25.95" fill="#9b9b9a"/>
+    <rect x="12" y="56" width="48" height="4" fill="#fff" stroke-miterlimit="10"/>
+    <rect x="14.13" y="22" width="43.74" height="4" fill="#fff" stroke-miterlimit="10"/>
+    <rect x="15.72" y="52" width="40.55" height="4" fill="#fff" stroke-miterlimit="10"/>
+    <rect x="18.5" y="26" width="4" height="26" fill="#fff" stroke-miterlimit="10"/>
+    <rect x="27.35" y="26.15" width="4" height="26" fill="#fff" stroke-miterlimit="10"/>
+    <rect x="49.52" y="25.95" width="3.941" height="26" fill="#fff" stroke-miterlimit="10"/>
+    <polygon fill="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" points="36 12 19 21.75 53 21.75"/>
+    <rect x="40.35" y="26.15" width="4" height="26" fill="#fff" stroke-miterlimit="10"/>
+  </g>
+  <g id="g2_hair"/>
+  <g id="g2_skin"/>
+  <g id="g2_skin-shadow"/>
+  <g id="g2_line">
+    <rect x="11.99" y="55.89" width="48.01" height="3.993" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <rect x="14.18" y="21.76" width="43.65" height="3.999" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2.001"/>
+    <rect x="15.27" y="51.76" width="41.47" height="3.993" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2"/>
+    <rect x="18.35" y="25.61" width="4.298" height="26.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.702"/>
+    <rect x="27.35" y="25.61" width="4.298" height="26.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.702"/>
+    <rect x="49.35" y="25.61" width="4.298" height="26.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.702"/>
+    <polygon transform="matrix(1.091 0 0 .9982 -3.283 .098)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.916" points="36 12 19 21.75 53 21.75"/>
+    <rect x="40.35" y="25.61" width="4.298" height="26.3" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.702"/>
+  </g>
+</svg></g></g></svg>

@@ -680,5 +680,7 @@ window.__gp = { start: startRace, show, get room() { return room; }, get parties
   sim(sec, k) { Object.assign(keys, k || {}); for (let i = 0; i < sec * 60; i++) { step(1 / 60); sync(1 / 60); } camSnap = true; moveCamera(.016); hud(); composer.render(); return { state, v: me.v, lap: me.lap }; } };
 </script>
 <script src="../engage.js?v=3" defer></script>
+<script src="cover-theme.js?v=1" defer></script>
+<script src="game-art.js?v=2" defer></script>
 </body>
 </html>
