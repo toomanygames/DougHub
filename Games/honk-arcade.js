@@ -112,7 +112,8 @@ class Arcade {
     this.scoreEl = root.querySelector("[data-score] b"); this.infoEl = root.querySelector("[data-info]");
     this.msgH = root.querySelector(".a-msg h1"); this.msgP = root.querySelector(".a-msg p");
     root.querySelector(".a-quit").addEventListener("click", () => this.close(true));
-    const r = this.renderer = new THREE.WebGLRenderer({ canvas: root.querySelector("canvas"), antialias: true });
+    const r = this.renderer = new THREE.WebGLRenderer({ canvas: root.querySelector("canvas"), antialias: !window.DHPerf?.low });
+    window.DHPerf?.tune(r);
     r.setPixelRatio(Math.min(2, devicePixelRatio)); r.outputColorSpace = THREE.SRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     const s = this.scene = new THREE.Scene(); s.background = skyTexture("#7cc4ee", "#d8f0fb"); s.fog = new THREE.Fog("#d8f0fb", 40, 90);
     this.cam = new THREE.PerspectiveCamera(55, 1, .1, 260);

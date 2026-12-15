@@ -104,7 +104,8 @@ class Concert {
 
   /* ---------------- 3D scene ---------------- */
   buildScene() {
-    const r = this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true });
+    const r = this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: !window.DHPerf?.low });
+    window.DHPerf?.tune(r);
     r.setPixelRatio(Math.min(2, devicePixelRatio)); r.outputColorSpace = THREE.SRGBColorSpace; r.autoClear = false;
     const s = this.scene = new THREE.Scene(); s.background = new THREE.Color("#140f2a"); s.fog = new THREE.Fog("#140f2a", 30, 70);
     this.cam = new THREE.PerspectiveCamera(50, 1, 0.1, 200);

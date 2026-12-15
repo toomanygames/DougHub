@@ -32,6 +32,7 @@
 </div>
 <div class="overlay hidden" id="pauseMenu"><div class="panel"><div class="eyebrow">PIT STOP</div><h2 class="title"><span>PAUSED</span></h2><p class="desc">Catch your breath, driver. The highway will be waiting.</p><div class="actions"><button class="primary" id="resumeBtn">▶ RESUME</button><button class="secondary" id="restartBtn">↻ RESTART RUN</button><button class="secondary" id="quitBtn">EXIT TO MENU</button></div></div></div>
 <div class="overlay hidden" id="overMenu"><div class="panel"><div class="eyebrow">RUN COMPLETE</div><h2 class="title"><span id="overTitle">CRASHED!</span></h2><p class="desc" id="overDesc">That traffic had other plans.</p><div class="features"><div class="feature"><b id="finalScore">0</b><small>Score</small></div><div class="feature"><b id="finalCoins">0</b><small>Coins collected</small></div><div class="feature"><b id="finalDistance">0 m</b><small>Distance</small></div></div><div class="actions"><button class="primary" id="againBtn">↻ DRIVE AGAIN</button><button class="secondary" id="menuBtn">MAIN MENU</button></div></div></div>
+<script src="lowspec.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=>{'use strict';
@@ -94,7 +95,7 @@ function makeBackdrop(){
  for(let i=0;i<80;i++){const star=new THREE.Mesh(new THREE.SphereGeometry(.12+Math.random()*.12,6,5),new THREE.MeshBasicMaterial({color:Math.random()>.5?'#ffffff':'#a5b4fc'}));star.position.set((Math.random()-.5)*250,12+Math.random()*85,-Math.random()*300);scene.add(star);}
 }
 function init3D(){
- try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){$('menu').classList.remove('hidden');$('startBtn').disabled=true;$('helpText').textContent='Your browser could not start WebGL. Try updating your browser or enabling hardware acceleration.';return false;}
+ try{renderer=new THREE.WebGLRenderer({canvas,antialias:!window.DHPerf?.low,alpha:false,powerPreference:'high-performance'});window.DHPerf?.tune(renderer);}catch(e){$('menu').classList.remove('hidden');$('startBtn').disabled=true;$('helpText').textContent='Your browser could not start WebGL. Try updating your browser or enabling hardware acceleration.';return false;}
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
  scene=new THREE.Scene();scene.background=new THREE.Color('#101630');scene.fog=new THREE.Fog('#101630',38,185);
  camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,500);camera.position.set(0,6.1,12.5);camera.lookAt(0,1,-7);

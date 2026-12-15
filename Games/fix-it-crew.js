@@ -84,7 +84,8 @@ function grp(...kids) { const g = new THREE.Group(); kids.forEach(k => g.add(k))
 
 /* ====================== renderer / scene ====================== */
 const canvas = $("view");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !window.DHPerf?.low, powerPreference: "high-performance" });
+window.DHPerf?.tune(renderer);
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(48, 1, .1, 400);

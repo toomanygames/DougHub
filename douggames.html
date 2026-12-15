@@ -1981,7 +1981,6 @@ footer{padding:22px 0 32px;color:#747792;font-size:11px}
 .game-card[href*="fix-it-crew"]::before{background-image:url("Games/art/fix-it-crew.svg")}
 .game-card[href*="shadows-of-ashmere"]::before{background-image:url("Games/art/shadows-of-ashmere.svg")}
 .game-card[href*="dougworld"]::before{background-image:url("Games/art/dougworld.svg")}
-.game-card[href*="ocean-drive"]::before{background-image:url("Games/art/ocean-drive.svg")}
 .game-card[href*="racing.html"]::before{background-image:url("Games/art/racing.svg")}
 .game-card[href*="puzzle.html"]::before{background-image:url("Games/art/puzzle.svg")}
 .game-card[href*="sudoku.html"]::before{background-image:url("Games/art/sudoku.svg")}
@@ -2003,7 +2002,6 @@ footer{padding:22px 0 32px;color:#747792;font-size:11px}
 .game-card[href*="fix-it-crew"] .game-icon{background-image:url("Games/art/fix-it-crew.svg")}
 .game-card[href*="shadows-of-ashmere"] .game-icon{background-image:url("Games/art/shadows-of-ashmere.svg")}
 .game-card[href*="dougworld"] .game-icon{background-image:url("Games/art/dougworld.svg")}
-.game-card[href*="ocean-drive"] .game-icon{background-image:url("Games/art/ocean-drive.svg")}
 .game-card[href*="racing.html"] .game-icon{background-image:url("Games/art/racing.svg")}
 #drivePigSwitcher::before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:65%;background:url("Games/art/drive-pig.svg") center/cover no-repeat;opacity:.55;mask-image:linear-gradient(90deg,transparent,#000 55%)}
 #drivePigIcon{font-size:0!important;background:url("Games/art/drive-pig.svg") center/cover!important}
@@ -2493,7 +2491,7 @@ main{width:min(1180px,calc(100% - 32px))!important}
 </style>
 <link rel="stylesheet" href="douqhub-theme.css?v=20261026-shared" data-dh-shared-css="true">
 <link rel="stylesheet" href="seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
-<link rel="stylesheet" href="dh-app-look.css?v=20261214-nav5" data-dh-app-look="true">
+<link rel="stylesheet" href="dh-app-look.css?v=20261214-wide1" data-dh-app-look="true">
 <link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
 <style data-games-v3>
 main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;margin-inline:auto!important}
@@ -2510,7 +2508,7 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
 #doug-games{margin-top:8px!important;padding-top:6px!important}
 #doug-games .section-header{margin-bottom:10px!important;padding-bottom:0!important;border:0!important}
 #doug-games .dh-game-browser{position:sticky;top:76px;z-index:20;background:#0d1128f2!important;backdrop-filter:blur(12px);border-radius:18px!important}
-#doug-games .dh-ggrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important;gap:18px!important;align-items:stretch}
+#doug-games .dh-ggrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:18px!important;align-items:stretch}
 #doug-games .dh-gc{border-radius:18px!important;overflow:hidden;display:flex;flex-direction:column;background:#12162e!important;border:2px solid #ffffff14!important;box-shadow:0 10px 24px #0005!important;transition:transform .16s,border-color .16s,box-shadow .16s!important}
 #doug-games .dh-gc[hidden]{display:none!important}
 #doug-games .dh-gc:hover,#doug-games .dh-gc:focus-visible{transform:translateY(-6px);border-color:var(--accent)!important;box-shadow:0 18px 34px color-mix(in srgb,var(--accent) 35%,transparent)!important}
@@ -2527,6 +2525,11 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
 #doug-games a.dh-gc:hover .dh-gc-art::after,#doug-games a.dh-gc:focus-visible .dh-gc-art::after{opacity:1;transform:scale(1)}
 @media(max-width:900px){.gm-spot{grid-template-columns:1fr!important}.gm-spot .gm-picks{height:auto}#doug-games .dh-game-browser{position:static}}
 @media(max-height:620px){#doug-games .dh-game-browser{position:static}}
+#doug-games .dh-ggroup{content-visibility:auto;contain-intrinsic-size:auto 620px}
+#openGameRequest.btn-line:not(#_){font-family:inherit!important;cursor:pointer;border-width:2px!important;border-style:solid!important;border-radius:14px!important;min-height:49px!important;box-sizing:border-box}
+:root body .dh-game-browser:not(#_){background:#10132b!important}
+:root body #openGameRequest.btn-line:not(#_){background:transparent!important;border-color:rgba(99,102,241,.667)!important;color:#e0e4ff!important;-webkit-text-fill-color:#e0e4ff}
+:root body #dhGameBrowser:not(#_){position:static!important}
 </style>
 </head>
 
@@ -2652,9 +2655,9 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
         <a class="btn-solid" href="#doug-games">Browse games</a>
         <a class="btn-line" href="#community-games">Community games</a>
         <a class="btn-line" href="Scripting/scripting.html">Make a game</a>
-        <button type="button" class="btn-text" id="openGameRequest">Request a game</button>
+        <button type="button" class="btn-line" id="openGameRequest">Request a game</button>
       </div>
-      <div class="gm-meta"><span><strong id="userCount">&mdash;</strong> members</span><span><strong id="gameCount">45</strong> arcade games</span></div>
+      <div class="gm-meta"><span><strong id="userCount">&mdash;</strong> members</span><span><strong id="gameCount">24</strong> arcade games</span></div>
     </div>
 </section>
 
@@ -2677,7 +2680,7 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
     <div class="gm-picks" aria-label="Top picks">
       <span class="gm-picks-title">TOP PICKS</span>
       <a class="gm-pick" href="Games/pig-clicker.html"><img src="Games/art/pig-clicker.svg" alt=""><span><strong>Pig Clicker</strong><small>Click, upgrade, repeat</small></span><b>Play</b></a>
-      <a class="gm-pick" href="Games/ocean-drive.html"><img src="Games/art/ocean-drive.svg" alt=""><span><strong>Ocean Drive</strong><small>Cruise a beach district</small></span><b>Play</b></a>
+      <a class="gm-pick" href="Games/doug-gp.html"><img src="Games/art/doug-gp.svg" alt=""><span><strong>Doug Grand Prix</strong><small>3D racing with friends</small></span><b>Play</b></a>
       <a class="gm-pick" href="Games/bubble-grove.html"><img src="Games/art/bubble-grove.svg" alt=""><span><strong>Bubble Grove</strong><small>Cozy bubble shooter</small></span><b>Play</b></a>
       <a class="gm-pick" href="Games/bundt-bakery.html"><img src="Games/art/bundt-bakery.svg" alt=""><span><strong>Bundt Bakery</strong><small>Run a cozy bakery</small></span><b>Play</b></a>
     </div>
@@ -2703,7 +2706,6 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
 
 
         <div class="dh-game-browser" id="dhGameBrowser">
-          <div class="dh-game-search-wrap"><span aria-hidden="true">⌕</span><input id="dhGameSearch" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games"></div>
           <div class="dh-game-genres" role="group" aria-label="Filter games by genre">
             <button type="button" class="active" data-genre="all" aria-pressed="true">All games</button>
             <button type="button" data-genre="adventure" aria-pressed="false">Adventure</button>
@@ -2714,25 +2716,11 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
             <button type="button" data-genre="driving" aria-pressed="false">Driving</button>
             <button type="button" data-genre="survival" aria-pressed="false">Survival</button>
           </div>
-          <p class="dh-game-results" id="dhGameResults" aria-live="polite">Browse by genre or search by name.</p>
+          <p class="dh-game-results" id="dhGameResults" aria-live="polite">Browse by genre.</p>
         </div>
+        <div class="dh-ggroup">
+          <div class="dh-ggroup-head"><h3>3D worlds</h3><span class="dh-ggroup-count">5</span></div>
         <div class="dh-ggrid">
-          <a href="Games/off-brand-beat-battle.html" class="dh-gc" data-genre="arcade" style="--accent:#ff5ca8;--art:url('Games/art/off-brand-beat-battle.svg')">
-            <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/off-brand-beat-battle.svg" alt="Off-Brand Beat Battle logo" loading="lazy"></span>
-            <span class="dh-gc-body">
-              <span class="dh-gc-title">Off-Brand Beat Battle</span>
-              <span class="dh-gc-desc">Out-sing a muffin, a man in a trash can, a goose and a lawyer across four weeks. Buy upgrades and save a million for a cooler name. What could go wrong?</span>
-              <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-            </span>
-          </a>
-            <a href="Tools/obamify.html" class="dh-gc" data-genre="arcade" style="--accent:#4f7cff;--art:url('Games/art/obamify.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Fun</span><img src="Games/art/obamify.svg" alt="Obamify" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Obamify</span>
-                <span class="dh-gc-desc">Watch one picture rearrange its own pixels into another one.</span>
-                <span class="dh-gc-play">Try it <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
             <a href="Games/doug-gp.html" class="dh-gc" data-genre="driving" style="--accent:#ff5a4d;--art:url('Games/art/doug-gp.svg')">
               <span class="dh-gc-art"><span class="dh-gc-genre">Racing</span><img src="Games/art/doug-gp.svg" alt="Doug Grand Prix 3D" loading="lazy"></span>
               <span class="dh-gc-body">
@@ -2741,19 +2729,11 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
                 <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
               </span>
             </a>
-            <a href="Games/tower-defense.html" class="dh-gc" data-genre="strategy" style="--accent:#4fae58;--art:url('Games/art/tower-defense.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Strategy</span><img src="Games/art/tower-defense.svg" alt="Pig Patrol Tower Defense" loading="lazy"></span>
+            <a href="Games/dougworld.html" class="dh-gc" data-genre="adventure" style="--accent:#38bdf8;--art:url('Games/art/dougworld.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/dougworld.svg" alt="DougWorld 3D logo" loading="lazy"></span>
               <span class="dh-gc-body">
-                <span class="dh-gc-title">Pig Patrol Tower Defense</span>
-                <span class="dh-gc-desc">Place animal towers, upgrade them and stop the slimes. Three maps and endless mode.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/quiz-rush.html" class="dh-gc" data-genre="quiz" style="--accent:#8b5cf6;--art:url('Games/art/quiz-rush.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Quiz</span><img src="Games/art/quiz-rush.svg" alt="Quiz Rush" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Quiz Rush</span>
-                <span class="dh-gc-desc">Answer questions, open chests, steal gold and beat the bots. Write your own question sets.</span>
+                <span class="dh-gc-title">DougWorld 3D</span>
+                <span class="dh-gc-desc">Play with friends in 3D: design your character, build working houses and play games.</span>
                 <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
               </span>
             </a>
@@ -2765,6 +2745,117 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
                 <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
               </span>
             </a>
+            <a href="Games/goose-gig.html" class="dh-gc" data-genre="adventure" style="--accent:#a855f7;--art:url('Games/art/goose-gig.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/goose-gig.svg" alt="Honk and Roll logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Honk &amp; Roll: The Goose Gig</span>
+                <span class="dh-gc-desc">The Honk Empire goose gets kicked out of the nest and chases a music career. 3D cutscenes, five genres and a music battle against a new rival every level.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+            <a href="Games/quiet-woods.html" class="dh-gc" data-genre="survival" data-official-game="true" style="--accent:#22c55e;--art:url('Games/art/quiet-woods.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-badge">✦ Featured</span><span class="dh-gc-genre">Survival</span><img src="Games/art/quiet-woods.svg" alt="Wonder Woods logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">99 Nights in the Wonder Woods</span>
+                <span class="dh-gc-desc">Explore a colorful 3D forest, make friends with animals, collect treasures, build a cozy cabin, and uncover the mystery of 99 nights.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+        </div>
+        </div>
+        <div class="dh-ggroup">
+          <div class="dh-ggroup-head"><h3>Action and arcade</h3><span class="dh-ggroup-count">5</span></div>
+        <div class="dh-ggrid">
+          <a href="Games/off-brand-beat-battle.html" class="dh-gc" data-genre="arcade" style="--accent:#ff5ca8;--art:url('Games/art/off-brand-beat-battle.svg')">
+            <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/off-brand-beat-battle.svg" alt="Off-Brand Beat Battle logo" loading="lazy"></span>
+            <span class="dh-gc-body">
+              <span class="dh-gc-title">Off-Brand Beat Battle</span>
+              <span class="dh-gc-desc">Out-sing a muffin, a man in a trash can, a goose and a lawyer across four weeks. Buy upgrades and save a million for a cooler name. What could go wrong?</span>
+              <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+            </span>
+          </a>
+            <a href="Games/tower-defense.html" class="dh-gc" data-genre="strategy" style="--accent:#4fae58;--art:url('Games/art/tower-defense.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Strategy</span><img src="Games/art/tower-defense.svg" alt="Pig Patrol Tower Defense" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Pig Patrol Tower Defense</span>
+                <span class="dh-gc-desc">Place animal towers, upgrade them and stop the slimes. Three maps and endless mode.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+            <a href="Games/bubble-grove.html" class="dh-gc" data-genre="arcade" style="--accent:#06b6d4;--art:url('Games/art/bubble-grove.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/bubble-grove.svg" alt="Bubble Grove logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Bubble Grove</span>
+                <span class="dh-gc-desc">A cozy woodland bubble shooter. Aim, match 3 or more of the same color, pop clusters, and drop floating bubbles for bonus points.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+            <a href="Games/crystal-breaker.html" class="dh-gc" data-genre="arcade" style="--accent:#60a5fa;--art:url('Games/art/crystal-breaker.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/crystal-breaker.svg" alt="Crystal Breaker logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Crystal Breaker</span>
+                <span class="dh-gc-desc">A neon brick-breaker. Keep the energy core alive, clear crystal waves, and chase a high score.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+            <a href="Games/starfall-run.html" class="dh-gc" data-genre="arcade" style="--accent:#f59e0b;--art:url('Games/art/starfall-run.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/starfall-run.svg" alt="Starfall Run logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Starfall Run</span>
+                <span class="dh-gc-desc">Dodge the meteor storm, dash through danger, and collect glowing shards as the pace ramps up.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+        </div>
+        </div>
+        <div class="dh-ggroup">
+          <div class="dh-ggroup-head"><h3>Adventure and story</h3><span class="dh-ggroup-count">5</span></div>
+        <div class="dh-ggrid">
+            <a href="Games/shadows-of-ashmere.html" class="dh-gc" data-genre="adventure" style="--accent:#8b5cf6;--art:url('Games/art/shadows-of-ashmere.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/shadows-of-ashmere.svg" alt="Shadows of Ashmere logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Shadows of Ashmere</span>
+                <span class="dh-gc-desc">A pixel-art adventure. After raiders take your village, explore the Keep, the enchanted forest, the castle and its dungeons to win Ashmere back.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+            <a href="Games/white-mask.html" class="dh-gc" data-genre="adventure" style="--accent:#e5e7eb;--art:url('Games/art/white-mask.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-badge">Demo</span><span class="dh-gc-genre">Adventure</span><img src="Games/art/white-mask.svg" alt="White Mask logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">White Mask</span>
+                <span class="dh-gc-desc">A 3D mystery in a locked mansion. Early demo, not fully released. Made by Can-Man.</span>
+                <span class="dh-gc-play">Play demo <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+            <a href="Games/fighting-fantasy.html" class="dh-gc" data-genre="adventure" style="--accent:#ef4444;--art:url('Games/art/fighting-fantasy.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/fighting-fantasy.svg" alt="Fighting Fantasy V.1 logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Fighting Fantasy V.1</span>
+                <span class="dh-gc-desc">A fantasy adventure made by Xan. Fight your way through the world.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
+              </span>
+            </a>
+            <a href="Games/throne-room.html" class="dh-gc" data-genre="sim" style="--accent:#e9b949;--art:url('Games/art/throne-room.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-badge">★ New</span><span class="dh-gc-genre">Sim</span><img src="Games/art/throne-room.svg" alt="Throne Room logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Throne Room</span>
+                <span class="dh-gc-desc">Rule from your throne. Hear petitions, grant or deny them, and watch your kingdom grow (or burn) through the window. Manage gold, food, defense and joy.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+              </span>
+            </a>
+            <a href="Games/cave-quest.html" class="dh-gc" data-genre="adventure" style="--accent:#a78bfa;--art:url('Games/art/cave-quest.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/cave-quest.svg" alt="Cave Quest logo" loading="lazy"></span>
+              <span class="dh-gc-body">
+                <span class="dh-gc-title">Cave Quest</span>
+                <span class="dh-gc-desc">Explore dark caves, fight monsters and find treasure.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
+              </span>
+            </a>
+        </div>
+        </div>
+        <div class="dh-ggroup">
+          <div class="dh-ggroup-head"><h3>Build and collect</h3><span class="dh-ggroup-count">5</span></div>
+        <div class="dh-ggrid">
             <a href="Games/bundt-bakery.html" class="dh-gc" data-genre="sim" style="--accent:#f472b6;--art:url('Games/art/bundt-bakery.svg')">
               <span class="dh-gc-art"><span class="dh-gc-genre">Sim</span><img src="Games/art/bundt-bakery.svg" alt="Bundt Bakery logo" loading="lazy"></span>
               <span class="dh-gc-body">
@@ -2781,28 +2872,12 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
                 <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
               </span>
             </a>
-            <a href="Games/goose-gig.html" class="dh-gc" data-genre="adventure" style="--accent:#a855f7;--art:url('Games/art/goose-gig.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/goose-gig.svg" alt="Honk and Roll logo" loading="lazy"></span>
+            <a href="Games/block-town.html" class="dh-gc" data-genre="sim" style="--accent:#22c55e;--art:url('Games/art/block-town.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Sim</span><img src="Games/art/block-town.svg" alt="Block Town logo" loading="lazy"></span>
               <span class="dh-gc-body">
-                <span class="dh-gc-title">Honk &amp; Roll: The Goose Gig</span>
-                <span class="dh-gc-desc">The Honk Empire goose gets kicked out of the nest and chases a music career. 3D cutscenes, five genres and a music battle against a new rival every level.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/sparkroot.html" class="dh-gc" data-genre="clicker" style="--accent:#f97316;--art:url('Games/art/sparkroot.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Clicker</span><img src="Games/art/sparkroot.svg" alt="Sparkroot logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Sparkroot</span>
-                <span class="dh-gc-desc">Grow a glowing upgrade tree, rebirth for seeds and unlock a rebirth tree of permanent powers.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/dougworld.html" class="dh-gc" data-genre="adventure" style="--accent:#38bdf8;--art:url('Games/art/dougworld.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/dougworld.svg" alt="DougWorld 3D logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">DougWorld 3D</span>
-                <span class="dh-gc-desc">Play with friends in 3D: design your character, build working houses and play games.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+                <span class="dh-gc-title">Block Town</span>
+                <span class="dh-gc-desc">Place blocks, build houses and grow a cozy little town.</span>
+                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
               </span>
             </a>
             <a href="Games/honk-empire.html" class="dh-gc" data-genre="clicker" style="--accent:#f43f5e;--art:url('Games/art/honk-empire.svg')">
@@ -2810,92 +2885,6 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
               <span class="dh-gc-body">
                 <span class="dh-gc-title">Honk Empire</span>
                 <span class="dh-gc-desc">Build a goose empire: pets, worlds, rebirths, events and a leaderboard.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/shadows-of-ashmere.html" class="dh-gc" data-genre="adventure" style="--accent:#8b5cf6;--art:url('Games/art/shadows-of-ashmere.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/shadows-of-ashmere.svg" alt="Shadows of Ashmere logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Shadows of Ashmere</span>
-                <span class="dh-gc-desc">A pixel-art adventure. After raiders take your village, explore the Keep, the enchanted forest, the castle and its dungeons to win Ashmere back.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/quiet-woods.html" class="dh-gc" data-genre="survival" data-official-game="true" style="--accent:#22c55e;--art:url('Games/art/quiet-woods.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-badge">✦ Featured</span><span class="dh-gc-genre">Survival</span><img src="Games/art/quiet-woods.svg" alt="Wonder Woods logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">99 Nights in the Wonder Woods</span>
-                <span class="dh-gc-desc">Explore a colorful 3D forest, make friends with animals, collect treasures, build a cozy cabin, and uncover the mystery of 99 nights.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/titlebound.html" class="dh-gc" data-genre="clicker" style="--accent:#eab308;--art:url('Games/art/titlebound.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Clicker</span><img src="Games/art/titlebound.svg" alt="TITLEBOUND logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">TITLEBOUND: Realms of Fortune</span>
-                <span class="dh-gc-desc">Roll from 650 cosmic titles, hunt nine rarity tiers, collect absurd discoveries, and grow a permanent luck upgrade tree.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/throne-room.html" class="dh-gc" data-genre="sim" style="--accent:#e9b949;--art:url('Games/art/throne-room.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-badge">★ New</span><span class="dh-gc-genre">Sim</span><img src="Games/art/throne-room.svg" alt="Throne Room logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Throne Room</span>
-                <span class="dh-gc-desc">Rule from your throne. Hear petitions, grant or deny them, and watch your kingdom grow (or burn) through the window. Manage gold, food, defense and joy.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/bubble-grove.html" class="dh-gc" data-genre="arcade" style="--accent:#06b6d4;--art:url('Games/art/bubble-grove.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/bubble-grove.svg" alt="Bubble Grove logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Bubble Grove</span>
-                <span class="dh-gc-desc">A cozy woodland bubble shooter. Aim, match 3 or more of the same color, pop clusters, and drop floating bubbles for bonus points.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/starfall-run.html" class="dh-gc" data-genre="arcade" style="--accent:#f59e0b;--art:url('Games/art/starfall-run.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/starfall-run.svg" alt="Starfall Run logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Starfall Run</span>
-                <span class="dh-gc-desc">Dodge the meteor storm, dash through danger, and collect glowing shards as the pace ramps up.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/crystal-breaker.html" class="dh-gc" data-genre="arcade" style="--accent:#60a5fa;--art:url('Games/art/crystal-breaker.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/crystal-breaker.svg" alt="Crystal Breaker logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Crystal Breaker</span>
-                <span class="dh-gc-desc">A neon brick-breaker. Keep the energy core alive, clear crystal waves, and chase a high score.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <div class="dh-gc dh-gc-drive" id="drivePigSwitcher" data-genre="driving" style="--accent:#f472b6;--art:url('Games/art/drive-pig.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-badge">2 games in 1</span><span class="dh-gc-genre">Driving</span><img id="drivePigIcon" src="Games/art/drive-pig.svg" alt="Drive Pig logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title" id="drivePigTitle">Drive Pig</span>
-                <span class="dh-gc-desc" id="drivePigDescription">Pick the classic stunt course or jump into Pig Racing3D.</span>
-                <span class="drive-pig-toggle" role="group" aria-label="Choose a Drive Pig game version">
-                  <span class="drive-pig-slider" id="drivePigSlider"></span>
-                  <button type="button" class="drive-pig-option active" data-drive-version="classic" aria-pressed="true"><span class="drive-pig-option-icon">🐷</span><span><b>Drive Pig</b><small>Classic</small></span></button>
-                  <button type="button" class="drive-pig-option" data-drive-version="racing" aria-pressed="false"><span class="drive-pig-option-icon">🏎️</span><span><b>Pig Racing3D</b><small>3D racer</small></span></button>
-                </span>
-                <span class="dh-gc-status"><span class="drive-pig-live-dot"></span><span id="drivePigStatus">Classic stunt-course adventure</span></span>
-                <a class="dh-gc-play" id="drivePigPlay" href="Games/drive-pig.html">PLAY DRIVE PIG <span>→</span></a>
-              </span>
-            </div>
-            <a href="Games/ocean-drive.html" class="dh-gc" data-genre="driving" style="--accent:#0ea5e9;--art:url('Games/art/ocean-drive.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Driving</span><img src="Games/art/ocean-drive.svg" alt="Ocean Drive logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Ocean Drive</span>
-                <span class="dh-gc-desc">Explore a detailed Miami-style beach district, walk the promenade, hop into cars, cruise with traffic, and visit the shore.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/racing.html" class="dh-gc" data-genre="driving" style="--accent:#fb923c;--art:url('Games/art/racing.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Driving</span><img src="Games/art/racing.svg" alt="Doug Racing logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Doug Racing</span>
-                <span class="dh-gc-desc">Race around the track and try to beat your best time.</span>
                 <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
               </span>
             </a>
@@ -2907,11 +2896,16 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
                 <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
               </span>
             </a>
-            <a href="Games/rebirth-clicker.html" class="dh-gc" data-genre="clicker" style="--accent:#ef4444;--art:url('Games/art/rebirth-clicker.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Clicker</span><img src="Games/art/rebirth-clicker.svg" alt="Rebirth Clicker logo" loading="lazy"></span>
+        </div>
+        </div>
+        <div class="dh-ggroup">
+          <div class="dh-ggroup-head"><h3>Puzzle and quiz</h3><span class="dh-ggroup-count">4</span></div>
+        <div class="dh-ggrid">
+            <a href="Games/quiz-rush.html" class="dh-gc" data-genre="quiz" style="--accent:#8b5cf6;--art:url('Games/art/quiz-rush.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Quiz</span><img src="Games/art/quiz-rush.svg" alt="Quiz Rush" loading="lazy"></span>
               <span class="dh-gc-body">
-                <span class="dh-gc-title">Rebirth Clicker</span>
-                <span class="dh-gc-desc">Click, upgrade, rebirth, and build your progress.</span>
+                <span class="dh-gc-title">Quiz Rush</span>
+                <span class="dh-gc-desc">Answer questions, open chests, steal gold and beat the bots. Write your own question sets.</span>
                 <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
               </span>
             </a>
@@ -2931,135 +2925,16 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
                 <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
               </span>
             </a>
-            <a href="Games/gem-garden.html" class="dh-gc" data-genre="puzzle" style="--accent:#10b981;--art:url('Games/art/gem-garden.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Puzzle</span><img src="Games/art/gem-garden.svg" alt="Gem Garden logo" loading="lazy"></span>
+            <a href="Tools/obamify.html" class="dh-gc" data-genre="arcade" style="--accent:#4f7cff;--art:url('Games/art/obamify.svg')">
+              <span class="dh-gc-art"><span class="dh-gc-genre">Fun</span><img src="Games/art/obamify.svg" alt="Obamify" loading="lazy"></span>
               <span class="dh-gc-body">
-                <span class="dh-gc-title">Gem Garden</span>
-                <span class="dh-gc-desc">Swap colorful gems, build matches, and clear the board before your moves run out.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
+                <span class="dh-gc-title">Obamify</span>
+                <span class="dh-gc-desc">Watch one picture rearrange its own pixels into another one.</span>
+                <span class="dh-gc-play">Try it <span aria-hidden="true">▶</span></span>
               </span>
             </a>
-            <a href="Games/pipe-parade.html" class="dh-gc" data-genre="puzzle" style="--accent:#14b8a6;--art:url('Games/art/pipe-parade.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Puzzle</span><img src="Games/art/pipe-parade.svg" alt="Pipe Parade logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Pipe Parade</span>
-                <span class="dh-gc-desc">Rotate the pipe pieces and connect the route from start to finish.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/rune-decode.html" class="dh-gc" data-genre="puzzle" style="--accent:#a78bfa;--art:url('Games/art/rune-decode.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Puzzle</span><img src="Games/art/rune-decode.svg" alt="Rune Decoder logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Rune Decoder</span>
-                <span class="dh-gc-desc">Crack a longer rune cipher. Translate the symbols, reverse the shift, and solve the hidden word.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/brick-bounce.html" class="dh-gc" data-genre="arcade" style="--accent:#6366f1;--art:url('Games/art/brick-bounce.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/brick-bounce.svg" alt="Brick Bounce logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Brick Bounce</span>
-                <span class="dh-gc-desc">Keep the ball moving, steer your paddle, and clear every block.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">▶</span></span>
-              </span>
-            </a>
-            <a href="Games/beat-tiles.html" class="dh-gc" data-genre="arcade" style="--accent:#f472b6;--art:url('Games/art/beat-tiles.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/beat-tiles.svg" alt="Beat Tiles logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Beat Tiles</span>
-                <span class="dh-gc-desc">Tap the tiles in time with the music. Miss a beat and the combo breaks.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/block-town.html" class="dh-gc" data-genre="sim" style="--accent:#22c55e;--art:url('Games/art/block-town.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Sim</span><img src="Games/art/block-town.svg" alt="Block Town logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Block Town</span>
-                <span class="dh-gc-desc">Place blocks, build houses and grow a cozy little town.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/brick-smash.html" class="dh-gc" data-genre="arcade" style="--accent:#38bdf8;--art:url('Games/art/brick-smash.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/brick-smash.svg" alt="Brick Smash logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Brick Smash</span>
-                <span class="dh-gc-desc">Bounce the ball, smash every brick and chase a new high score.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/cave-quest.html" class="dh-gc" data-genre="adventure" style="--accent:#a78bfa;--art:url('Games/art/cave-quest.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/cave-quest.svg" alt="Cave Quest logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Cave Quest</span>
-                <span class="dh-gc-desc">Explore dark caves, fight monsters and find treasure.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/coin-smash.html" class="dh-gc" data-genre="clicker" style="--accent:#facc15;--art:url('Games/art/coin-smash.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Clicker</span><img src="Games/art/coin-smash.svg" alt="Coin Smash logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Coin Smash</span>
-                <span class="dh-gc-desc">Smash coins, buy upgrades and let the money roll in.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/crystal-merge.html" class="dh-gc" data-genre="puzzle" style="--accent:#67e8f9;--art:url('Games/art/crystal-merge.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Puzzle</span><img src="Games/art/crystal-merge.svg" alt="Crystal Merge logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Crystal Merge</span>
-                <span class="dh-gc-desc">Drop crystals and merge matching ones into bigger gems.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/fighting-fantasy.html" class="dh-gc" data-genre="adventure" style="--accent:#ef4444;--art:url('Games/art/fighting-fantasy.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Adventure</span><img src="Games/art/fighting-fantasy.svg" alt="Fighting Fantasy V.1 logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Fighting Fantasy V.1</span>
-                <span class="dh-gc-desc">A fantasy adventure made by Xan. Fight your way through the world.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/grotto-escape.html" class="dh-gc" data-genre="arcade" style="--accent:#34d399;--art:url('Games/art/grotto-escape.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/grotto-escape.svg" alt="Grotto Escape logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Grotto Escape</span>
-                <span class="dh-gc-desc">A retro platformer. Jump, shoot and escape the grotto.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/lantern-lake.html" class="dh-gc" data-genre="sim" style="--accent:#fb923c;--art:url('Games/art/lantern-lake.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Sim</span><img src="Games/art/lantern-lake.svg" alt="Lantern Lake logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Lantern Lake</span>
-                <span class="dh-gc-desc">Light lanterns on a quiet lake and watch them float away.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/pond-fisher.html" class="dh-gc" data-genre="sim" style="--accent:#0ea5e9;--art:url('Games/art/pond-fisher.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Sim</span><img src="Games/art/pond-fisher.svg" alt="Pond Fisher logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Pond Fisher</span>
-                <span class="dh-gc-desc">Cast your line, catch fish and fill up the pond book.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/sky-hop.html" class="dh-gc" data-genre="arcade" style="--accent:#60a5fa;--art:url('Games/art/sky-hop.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/sky-hop.svg" alt="Sky Hop logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Sky Hop</span>
-                <span class="dh-gc-desc">Hop from cloud to cloud and climb as high as you can.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-            <a href="Games/star-salvo.html" class="dh-gc" data-genre="arcade" style="--accent:#8b5cf6;--art:url('Games/art/star-salvo.svg')">
-              <span class="dh-gc-art"><span class="dh-gc-genre">Arcade</span><img src="Games/art/star-salvo.svg" alt="Star Salvo logo" loading="lazy"></span>
-              <span class="dh-gc-body">
-                <span class="dh-gc-title">Star Salvo</span>
-                <span class="dh-gc-desc">Fly a little ship through space and blast the asteroids.</span>
-                <span class="dh-gc-play">Play now <span aria-hidden="true">&#9654;</span></span>
-              </span>
-            </a>
-          </div>
+        </div>
+        </div>
 
     </section>
 
@@ -4736,25 +4611,24 @@ updateFeedbackCount();
 (()=>{
  const root=document.getElementById("dhGameBrowser"),section=document.getElementById("doug-games");
  if(!root||!section)return;
- const search=document.getElementById("dhGameSearch"),result=document.getElementById("dhGameResults");
+ const result=document.getElementById("dhGameResults");
  const cards=[...section.querySelectorAll(".dh-gc")],groups=[...section.querySelectorAll(".dh-ggroup")];
  let active="all";
  function apply(){
-  const q=search.value.trim().toLowerCase();let shown=0;
+  let shown=0;
   cards.forEach(card=>{
-   const visible=(active==="all"||card.dataset.genre===active)&&(!q||card.textContent.toLowerCase().includes(q));
+   const visible=active==="all"||card.dataset.genre===active;
    card.hidden=!visible;if(visible)shown++;
   });
   groups.forEach(group=>{group.hidden=![...group.querySelectorAll(".dh-gc")].some(card=>!card.hidden);});
   const label=root.querySelector('[data-genre="'+active+'"]')?.textContent||active;
-  result.textContent=shown?shown+" game"+(shown===1?"":"s")+" shown"+(active==="all"?"":" · "+label)+".":"No games match. Try another search or genre.";
+  result.textContent=shown?shown+" game"+(shown===1?"":"s")+" shown"+(active==="all"?"":" · "+label)+".":"No games match. Try another genre.";
  }
  root.querySelectorAll("[data-genre]").forEach(button=>button.addEventListener("click",()=>{
   active=button.dataset.genre;
   root.querySelectorAll("[data-genre]").forEach(b=>{const on=b===button;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
   apply();
  }));
- search.addEventListener("input",apply);
  apply();
 })();
 </script>

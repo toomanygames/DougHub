@@ -121,7 +121,8 @@ function partTexture(color, url) {
 
 /* ============================== scene ============================== */
 const canvas = $("view");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !window.DHPerf?.low });
+window.DHPerf?.tune(renderer);
 renderer.setPixelRatio(Math.min(2, devicePixelRatio));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;

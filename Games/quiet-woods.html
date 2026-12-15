@@ -61,6 +61,7 @@
 <div id="wakeScene" aria-live="polite"><div id="wake3d" aria-hidden="true"></div><div class="wake-dialogue" id="wakeDialogue"><small>DOCTOR</small>Oh good, you're awake.</div><div class="wake-flash"></div><div class="wake-credit">Original CC0 3D scene art · Three.js (MIT)</div></div>
 <div id="wakeWin"><div class="win-card"><div style="font-size:42px">🌈⭐🌼</div><h1>YOU WIN!</h1><p>You made it back to the Wonder Woods!</p><button class="primary" id="wakeContinue">KEEP EXPLORING</button></div></div>
 <div id="hospital"><div class="card"><div class="eyebrow2">SOMEWHERE VERY DIFFERENT…</div><div class="doctor">👩‍⚕️</div><h1 id="hospitalTitle">You're awake!</h1><div class="dialogue" id="doctorText">“Hello! Can you hear me? You're in the hospital. You've been in a coma for four years. We've been waiting for you to wake up.”</div><p id="hospitalExtra">The Wonder Woods slowly fade into a memory. Was it a dream, or somewhere your mind went while you were asleep?</p><div class="row"><button class="primary" id="finish">THE END ✨</button></div></div></div>
+<script src="lowspec.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=>{
@@ -106,7 +107,7 @@ if(kind==='flower'){for(let i=0;i<5;i++){const a=i*Math.PI*2/5;ball(g,Math.cos(a
 const o={kind,x,z,mesh:g,used:false,respawn:0};objects.push(o);return o}
 function makePlayer(){playerGroup=new THREE.Group();world.add(playerGroup);const skin=mat(0xffd0a8),shirt=mat(0x64b9e8),pants=mat(0x536c9d),hair=mat(0x6d493c),shoe=mat(0xffdc88);ball(playerGroup,0,1.45,0,.35,skin);ball(playerGroup,0,1.73,.03,.36,hair);box(playerGroup,0,.92,0,.58,.72,.38,shirt);for(let s of [-1,1]){box(playerGroup,s*.17,.34,0,.2,.55,.22,pants);box(playerGroup,s*.17,.09,-.04,.25,.16,.34,shoe);box(playerGroup,s*.39,.97,0,.18,.55,.2,skin);}for(let s of [-1,1])ball(playerGroup,s*.13,1.5,.3,.045,mat(0x31465a));ball(playerGroup,0,1.36,.33,.05,mat(0xf28d9d));}
 function makeAnimal(kind,x,z){const o=addObject(kind,x,z);animals.push({obj:o,x,z,t:rand(0,9)});}
-function buildWorld(){scene=new THREE.Scene();scene.background=new THREE.Color(0x9bdce7);scene.fog=new THREE.Fog(0x9bdce7,45,120);camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,220);renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;$('world').appendChild(renderer.domElement);clock=new THREE.Clock();world=new THREE.Group();scene.add(world);hemi=new THREE.HemisphereLight(0xffffff,0x7e9b74,2);scene.add(hemi);dayLight=new THREE.DirectionalLight(0xfff3d7,2);dayLight.position.set(-20,35,15);scene.add(dayLight);
+function buildWorld(){scene=new THREE.Scene();scene.background=new THREE.Color(0x9bdce7);scene.fog=new THREE.Fog(0x9bdce7,45,120);camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,220);renderer=new THREE.WebGLRenderer({antialias:!window.DHPerf?.low,alpha:false});window.DHPerf?.tune(renderer);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;$('world').appendChild(renderer.domElement);clock=new THREE.Clock();world=new THREE.Group();scene.add(world);hemi=new THREE.HemisphereLight(0xffffff,0x7e9b74,2);scene.add(hemi);dayLight=new THREE.DirectionalLight(0xfff3d7,2);dayLight.position.set(-20,35,15);scene.add(dayLight);
 const grass=mat(0x83d69a),path=mat(0xf2d99c),water=mat(0x68cfe0,.35);mesh(world,new THREE.PlaneGeometry(180,180),grass,0,-.12,0).rotation.x=-Math.PI/2;const pathMesh=mesh(world,new THREE.PlaneGeometry(5,65),path,-2,-.08,-5);pathMesh.rotation.x=-Math.PI/2;pathMesh.rotation.z=.18;const river=mesh(world,new THREE.PlaneGeometry(5,85),water,19,-.07,0);river.rotation.x=-Math.PI/2;river.rotation.z=.35;
 for(let i=0;i<90;i++){let x=rand(-48,48),z=rand(-48,48);if(Math.hypot(x,z)<8||Math.abs(x-19)<5)continue;addObject('tree',x,z)}
 for(let i=0;i<28;i++){let x=rand(-34,34),z=rand(-34,34);if(Math.hypot(x,z)<7)continue;addObject('berry',x,z)}
@@ -143,7 +144,7 @@ function buildWake3D(){
  if(wake3d)return;
  const s=new THREE.Scene();s.background=new THREE.Color(0xd8edf7);s.fog=new THREE.Fog(0xd8edf7,28,65);
  const c=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);c.position.set(8,6.2,12);c.lookAt(0,1.5,0);
- const r=new THREE.WebGLRenderer({antialias:true,alpha:false});r.setPixelRatio(Math.min(devicePixelRatio||1,1.7));r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;$('wake3d').replaceChildren(r.domElement);
+ const r=new THREE.WebGLRenderer({antialias:!window.DHPerf?.low,alpha:false});window.DHPerf?.tune(r);r.setPixelRatio(Math.min(devicePixelRatio||1,1.7));r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;$('wake3d').replaceChildren(r.domElement);
  s.add(new THREE.HemisphereLight(0xeaf8ff,0x71869a,2.1));const key=new THREE.DirectionalLight(0xfff0d7,2.4);key.position.set(-5,12,7);key.castShadow=true;s.add(key);const fill=new THREE.DirectionalLight(0x9acdf0,1.1);fill.position.set(7,5,-8);s.add(fill);
  const M=(color,rough=.82,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
  const m={wall:M(0xe8f2f4),floor:M(0xc7dce4),trim:M(0xffffff),blue:M(0x8ec9df),dark:M(0x40566a),wood:M(0x9b765b),sheet:M(0xf8ffff),skin:M(0xe8b995),hair:M(0x60483d),coat:M(0xf5fbff),scrub:M(0x4f9c9b),metal:M(0x9daeb8,.35,.65),red:M(0xd98178),roof:M(0x657d91),green:M(0x6fa47d)};
@@ -201,6 +202,4 @@ S.saveTimer+=dt;if(S.saveTimer>8){S.saveTimer=0;save()}nearObj=closest();const q
 $('start').onclick=()=>start(true);$('continue').onclick=()=>start(false);$('gather').onclick=collectNearby;$('buildFire').onclick=buildCamp;$('buildHome').onclick=buildHome;$('bag').onclick=()=>openPanel('bag');$('journal').onclick=()=>openPanel('notes');$('closePanel').onclick=closePanel;$('finish').onclick=()=>location.href='../douggames.html';$('wakeContinue').onclick=()=>{$('wakeWin').classList.remove('active');S.paused=false;S.finished=false;};
 buildWorld();
 })();
-</script><script src="../engage.js?v=3" defer></script><script src="cover-theme.js?v=1" defer></script>
-<script src="game-art.js?v=2" defer></script>
-</body></html>
+</script><script src="../engage.js?v=3" defer></script></body></html>

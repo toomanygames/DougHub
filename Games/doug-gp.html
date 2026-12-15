@@ -49,6 +49,7 @@ body.garage #menu{justify-content:flex-end;background:linear-gradient(#070a1a00 
   <div id="panel"><button class="go" disabled>Loading…</button></div>
 </div>
 <div id="touch"><div class="row"><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div><div class="row"><button data-k="ShiftLeft">⚡</button><button data-k="Space">↺</button><button data-k="ArrowDown">■</button><button data-k="ArrowUp">▲</button></div></div>
+<script src="lowspec.js?v=1"></script>
 <script type="module">
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -75,7 +76,7 @@ const TRACKS = [
 const COLORS = [0xe8222f, 0x1668ff, 0x12b366, 0xffc400, 0x8b3dff, 0xf4f6fb];
 
 /* ---------- renderer ---------- */
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+const renderer = new THREE.WebGLRenderer({ antialias: !window.DHPerf?.low, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -85,6 +86,7 @@ document.body.prepend(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, .3, 2500);
 const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
 let scene, composer, bloom, sunLight, curve, samples, cars = [], me, track = 0, color = 0, skin = 0, wheel = 0, state = "menu", clock = 0, countdown = 0, camMode = 0, smoke;
+window.DHPerf?.tune(renderer, ratio => composer?.setPixelRatio(ratio));
 
 /* ---------- textures drawn in code ---------- */
 function canvasTex(w, h, draw, rx = 1, ry = 1) {
@@ -670,7 +672,7 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   step(dt); sync(dt); moveCamera(dt); if (state !== "menu") hud();
-  composer.render();
+  if (window.DHPerf?.low) renderer.render(scene, camera); else composer.render();
   requestAnimationFrame(frame);
 }
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
@@ -680,7 +682,5 @@ window.__gp = { start: startRace, show, get room() { return room; }, get parties
   sim(sec, k) { Object.assign(keys, k || {}); for (let i = 0; i < sec * 60; i++) { step(1 / 60); sync(1 / 60); } camSnap = true; moveCamera(.016); hud(); composer.render(); return { state, v: me.v, lap: me.lap }; } };
 </script>
 <script src="../engage.js?v=3" defer></script>
-<script src="cover-theme.js?v=1" defer></script>
-<script src="game-art.js?v=2" defer></script>
 </body>
 </html>

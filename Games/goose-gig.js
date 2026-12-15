@@ -220,7 +220,8 @@ function mesh(geo, color, pos = [0, 0, 0], scl = [1, 1, 1], rot = [0, 0, 0], o =
 
 /* ====================== renderer, camera, world ====================== */
 const canvas = $("view");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !window.DHPerf?.low, powerPreference: "high-performance" });
+window.DHPerf?.tune(renderer);
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(52, 1, .1, 200); scene.add(camera);
