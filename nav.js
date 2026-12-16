@@ -74,7 +74,7 @@
   const API = "https://agsqdqcsmsppcdqxlppj.supabase.co/rest/v1/site_feature_flags?select=feature_key,enabled,display_name";
   const KEY = "sb_publishable_Oq1WvEHgoHcjmCBGbEnoYQ_BqYA1p52";
   const pathMap = {
-    "douggames.html":"games","games/drive-pig.html":"games",
+    "math-facts.html":"games","games/drive-pig.html":"games",
     "games/pig-clicker.html":"games","games/pig-clicker-space.html":"games","games/puzzle.html":"games",
     "games/racing.html":"games","games/rebirth-clicker.html":"games","games/honk-empire.html":"games","games/sparkroot.html":"games","games/farm-idle.html":"games","games/goose-gig.html":"games","games/bundt-bakery.html":"games","games/fix-it-crew.html":"games","games/off-brand-beat-battle.html":"games","games/shadows-of-ashmere.html":"games","games/dougworld.html":"games","games/smack-n-punch.html":"games",
     "dougtube.html":"dougtube","douqhub-music.html":"music","dougforum.html":"forum","dmail.html":"dmail",
@@ -202,7 +202,7 @@
     `;
     document.head.appendChild(style);
   }
-  const MAIN_NAV_PAGES = new Set(["tools/obamify.html", "index.html", "dashboard.html", "douggames.html", "dougtube.html", "douqhub-music.html", "dougforum.html", "chat.html", "scripting/scripting.html", "tos.html", "settings.html", "report.html", "my-games.html", "download.html", "privacy.html", "install-guide.html", "dmail.html", "chat-calls.html", "inbox.html", "profile.html", "games/shop.html", "games/character-editor.html", "games/daily-arcade.html", "music-maker.html", "video-editor.html"]);
+  const MAIN_NAV_PAGES = new Set(["tools/obamify.html", "index.html", "dashboard.html", "math-facts.html", "dougtube.html", "douqhub-music.html", "dougforum.html", "chat.html", "scripting/scripting.html", "tos.html", "settings.html", "report.html", "my-games.html", "download.html", "privacy.html", "install-guide.html", "dmail.html", "chat-calls.html", "inbox.html", "profile.html", "games/shop.html", "games/character-editor.html", "games/daily-arcade.html", "music-maker.html", "video-editor.html"]);
 
   function normalizePrimaryNav() {
     const current = pathKey();
@@ -286,7 +286,7 @@
     ensureAccountMenuLink("reportLink", "/report.html", "Report").style.display = "";
 
     const links = [
-      ["/douggames.html","Games"],
+      ["/math-facts.html","Games"],
       ["/chat.html","Chat"],
       ["/DougTube.html","DougTube"],
       ["/douqhub-music.html","Music"],
@@ -901,7 +901,7 @@
       ["Home","/index.html","Start here and explore DougHub","Start","⌂","home homepage explore"],
       ["Dashboard","/dashboard.html","Your personal workspace and shortcuts","Your space","▦","workspace profile"],
       ["Settings","/settings.html","Account preferences and site settings","Your space","⚙","settings preferences account"],
-      ["Games","/douggames.html","Browse games and find Game Maker","Play & create","🎮","games play"],
+      ["Games","/math-facts.html","Browse games and find Game Maker","Play & create","🎮","games play"],
       
       ["Obamify (New Hot Tool)","/Tools/obamify.html","Turn one picture into another","Tools","🔥","obamify obama image morph tool new hot"],
       ["DougCode / Game Maker","/Scripting/scripting.html","Build projects or make a game","Create","⌘","code coding editor project game maker"],
@@ -954,7 +954,7 @@
 
   function loadSideConversations() {
     // Keep the arcade page focused on games; hide the global conversation slider there.
-    if (/\/douggames\.html$/i.test(window.location.pathname) || /\/chat-calls\.html$/i.test(window.location.pathname)) return;
+    if (/\/math-facts\.html$/i.test(window.location.pathname) || /\/chat-calls\.html$/i.test(window.location.pathname)) return;
     if (document.getElementById("dh-side-conversations-script")) return;
     const script = document.createElement("script");
     script.id = "dh-side-conversations-script";

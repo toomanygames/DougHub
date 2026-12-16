@@ -59,7 +59,7 @@
     });
     DC.db.from("community_games").select("id,title,author,category,created_at,description").order("created_at", { ascending: false }).limit(6).then(function (r) {
       var rows = r.data || [];
-      $("commGames").innerHTML = rows.length ? rows.map(function (g) { return '<a class="pc" href="../douggames.html#community-games"><div class="top"><span class="lb" style="background:#a78bfa">' + esc(g.category || "Game") + "</span></div><h3>" + esc(g.title) + "</h3><p>" + esc(g.description || "") + '</p><div class="meta"><span>' + esc(g.author || "member") + "</span><span>" + esc(DC.ago(g.created_at)) + "</span></div></a>"; }).join("") : '<div class="empty">No community games yet.</div>';
+      $("commGames").innerHTML = rows.length ? rows.map(function (g) { return '<a class="pc" href="../math-facts.html#community-games"><div class="top"><span class="lb" style="background:#a78bfa">' + esc(g.category || "Game") + "</span></div><h3>" + esc(g.title) + "</h3><p>" + esc(g.description || "") + '</p><div class="meta"><span>' + esc(g.author || "member") + "</span><span>" + esc(DC.ago(g.created_at)) + "</span></div></a>"; }).join("") : '<div class="empty">No community games yet.</div>';
     });
   }
 

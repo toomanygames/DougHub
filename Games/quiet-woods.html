@@ -199,7 +199,7 @@ S.phaseTime+=dt;const total=nightStarted?nightLength:dayLength;if(S.phaseTime>=t
 const nightMix=nightStarted?1:0;scene.background.set(nightStarted?0x627aab:0x9bdce7);scene.fog.color.set(nightStarted?0x627aab:0x9bdce7);hemi.intensity=nightStarted?.95:2;dayLight.intensity=nightStarted?.5:2;if(fireGroup.visible){fireLight.intensity=2.3+Math.sin(performance.now()*.006)*.25;fireGroup.rotation.y+=dt*.1}
 S.saveTimer+=dt;if(S.saveTimer>8){S.saveTimer=0;save()}nearObj=closest();const q=currentQuest();if(nearObj){$('tip').textContent='Press E / tap COLLECT · '+nearObj.kind.toUpperCase();$('tip').classList.add('show')}else $('tip').classList.remove('show');
 }
-$('start').onclick=()=>start(true);$('continue').onclick=()=>start(false);$('gather').onclick=collectNearby;$('buildFire').onclick=buildCamp;$('buildHome').onclick=buildHome;$('bag').onclick=()=>openPanel('bag');$('journal').onclick=()=>openPanel('notes');$('closePanel').onclick=closePanel;$('finish').onclick=()=>location.href='../douggames.html';$('wakeContinue').onclick=()=>{$('wakeWin').classList.remove('active');S.paused=false;S.finished=false;};
+$('start').onclick=()=>start(true);$('continue').onclick=()=>start(false);$('gather').onclick=collectNearby;$('buildFire').onclick=buildCamp;$('buildHome').onclick=buildHome;$('bag').onclick=()=>openPanel('bag');$('journal').onclick=()=>openPanel('notes');$('closePanel').onclick=closePanel;$('finish').onclick=()=>location.href='../math-facts.html';$('wakeContinue').onclick=()=>{$('wakeWin').classList.remove('active');S.paused=false;S.finished=false;};
 buildWorld();
 })();
 </script><script src="../engage.js?v=3" defer></script></body></html>

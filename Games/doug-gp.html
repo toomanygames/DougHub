@@ -64,7 +64,7 @@ body.garage #menu{justify-content:flex-end;background:linear-gradient(#070a1a00 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<a class="back" href="../douggames.html">← Games</a>
+<a class="back" href="../math-facts.html">← Games</a>
 <div id="hud" hidden>
   <div class="box" id="tower"></div><div class="box" id="lap"></div><button id="pause" type="button">❚❚ PAUSE</button>
   <canvas id="map" width="170" height="170"></canvas><div id="lights"><i></i><i></i><i></i><i></i><i></i></div><div id="big"></div>
@@ -595,7 +595,7 @@ function render() {
   let h = "";
   if (screen === "home") h = `${result ? `<div class="chips"><span>${icon("medal1")}${esc(result)}</span></div>` : ""}<div class="flag"></div>${trackCards(track)}
     <div class="tiles"><button class="red wide" data-a="solo">${icon("icon-trophy")}Race</button><button data-a="practice">${icon("icon-return")}Practice</button><button data-a="go" data-v="party">${icon("icon-leaderboardsComplex")}Multiplayer</button>
-    <button data-a="go" data-v="garage">${icon("icon-gear")}Garage</button><a href="../douggames.html">${icon("icon-arrowLeft")}Games</a></div>
+    <button data-a="go" data-v="garage">${icon("icon-gear")}Garage</button><a href="../math-facts.html">${icon("icon-arrowLeft")}Games</a></div>
     <div class="chips"><span>${icon("medal3")}${esc(myName)}</span><span>${icon("icon-star")}${save.coins} coins</span></div>
     <div style="font-size:13px;color:#dbe0ff">W A S D or arrows to drive · Space drift · Shift boost · C camera · R reset · Esc menu</div>
     <div style="font-size:11px;color:#aab2dd">Menu art by Kenney (kenney.nl), CC0</div>`;

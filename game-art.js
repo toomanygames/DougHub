@@ -43,9 +43,9 @@ style.textContent=`
 @media(max-width:520px){.dh-shared-back{top:8px!important;left:8px!important;padding:8px 10px!important}#dhGameCreditsButton{right:8px;bottom:8px;padding:9px 11px}}
 `;
 document.head.appendChild(style);
-let back=document.querySelector("a.back, a[href*='douggames.html'], a[href*='douggames']");
+let back=document.querySelector("a.back, a[href*='math-facts.html'], a[href*='math-facts']");
 if(back)back.classList.add("dh-shared-back");
-else{back=document.createElement("a");back.href="../douggames.html";back.className="dh-shared-back";back.textContent="← Back to Games";document.body.appendChild(back);}
+else{back=document.createElement("a");back.href="../math-facts.html";back.className="dh-shared-back";back.textContent="← Back to Games";document.body.appendChild(back);}
 const button=document.createElement("button");button.id="dhGameCreditsButton";button.type="button";button.textContent="Credits & License";
 const modal=document.createElement("div");modal.id="dhGameCredits";
 const content=s

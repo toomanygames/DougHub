@@ -1252,7 +1252,7 @@ pigEl.addEventListener(
 );
 
 homeBtn.addEventListener('click', () => {
-  const gamesUrl = new URL('../douggames.html', window.location.href).href;
+  const gamesUrl = new URL('../math-facts.html', window.location.href).href;
   if (window.parent !== window) {
     window.parent.location.href = gamesUrl;
   } else {

@@ -59,7 +59,7 @@ This tracker is intentionally honest: planned entries are not represented as com
 
 ## Game-page artwork and repair pass — October 30, 2026
 
-- Wired the original CC0 SVG logo pack into all 13 official game cards on `douggames.html`, including the two-in-one Drive Pig selector and built-in Trending cards.
+- Wired the original CC0 SVG logo pack into all 13 official game cards on `math-facts.html`, including the two-in-one Drive Pig selector and built-in Trending cards.
 - Added a distinct `drive-pig-racing3d.svg` logo for the 3D racing option.
 - Completed the shared credits map for Pig Clicker, Pig Clicker: Space, Rebirth Clicker, Doug Racing, Drive Pig, Pig Racing 3D and TITLEBOUND. Credits distinguish DougHub gameplay code from CC0 logo artwork rather than claiming the artwork license covers game code.
 - Fixed TITLEBOUND's duplicate quick-upgrade mount ID. The side dock now receives the same upgrade list as the main panel.
