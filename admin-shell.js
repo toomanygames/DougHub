@@ -55,6 +55,35 @@
     ["#auditLogCard", "tools", "logs", 2],
     ["#adminActivityFlagsCard", "tools", "logs", 4]
   ];
+  // Plain-words descriptions for the "All tools" directory. The search also matches these words.
+  const BLURBS = {
+    chatAccessVerificationCard: "Approve or deny members who asked to use chat",
+    dhReportsCard: "Reports members sent about people or problems",
+    userWarningsCard: "Warn a member about their behavior",
+    recentWarningsCard: "See warnings that were given lately",
+    banAccountsCard: "Ban or unban an account",
+    ownerBanRequestsCard: "Approve or reject ban requests from staff",
+    dhStaffTeamCard: "See who is on the staff team",
+    staffManagementCard: "Change someone's staff rank (promote or demote)",
+    chatGroupModerationCard: "Look at and moderate chat groups",
+    chatPinnedModerationCard: "Remove pinned chat messages",
+    chatPollModerationCard: "Remove chat polls",
+    chatRetentionCard: "Choose how long chat messages are kept (auto delete)",
+    dougHubMusicModerationCard: "Review and remove music tracks",
+    customBadgeManagerCard: "Create and hand out custom badges",
+    dhAppCard: "App status, the app chat and app stats",
+    feedbackManagementCard: "Read feedback members sent in",
+    gameRequestsManagementCard: "Games members asked us to add",
+    siteFeatureCard: "Turn Games, Community Games, Chat, DougTube, Music, DougCode and more on or off for everyone",
+    siteAnnouncementCard: "Show an announcement banner on the homepage",
+    pageScheduleCard: "Close a page's buttons now or on a schedule",
+    chatGamesDailyScheduleCard: "Hide Chat and Games every day during school hours",
+    adminUiPreferenceCard: "Turn the Side-Conversations sidebar on or off",
+    auditLogCard: "Log of everything staff did and sign-ins",
+    adminActivityFlagsCard: "Suspicious staff activity that was flagged"
+  };
+  const BLURB_BY_TITLE = { users: "Find a member, see their account and details", "chat messages": "Read and delete chat messages", "community games": "Review and remove community games", "code projects": "Review and remove DougCode projects", "dougbase access requests": "Approve or deny DougBase access requests" };
+
   // Tools with long lists or tables always get a full-width row.
   const WIDE = ["dhReportsCard", "dhStaffTeamCard", "chatAccessVerificationCard", "auditLogCard", "banAccountsCard"];
   const WIDE_TITLES = ["users"];
@@ -187,6 +216,8 @@
     card.classList.toggle("dh-wide", WIDE.includes(card.id) || WIDE_TITLES.some(t => titleOf(card).toLowerCase().replace(/[^a-z ]/g, "").trim() === t));
     tidy(card);
     quietButtons(card);
+    if (!card.id) card.id = "dhc-" + (titleOf(card).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tool");
+    card.dataset.dhKeys = (BLURBS[card.id] || BLURB_BY_TITLE[titleOf(card).toLowerCase().replace(/[^a-z ]/g, "").trim()] || "").toLowerCase();
     const grid = $("#dh-" + rule.page + "-" + rule.group + " .dh-grid");
     const after = [...grid.children].find(c => Number(c.dataset.order) > rule.order);
     grid.insertBefore(card, after || null);
@@ -269,6 +300,7 @@
     state.shown = shown;
     state.total = shown + $("#dhLocked").children.length;
     queueBalance();
+    renderDirectory();
     const access = $("#dhAccess");
     if (access) access.textContent = state.shown + " of " + state.total + " tools";
   }
@@ -317,7 +349,7 @@
             row.classList.toggle("dh-search-hide", !hit);
             rowHit = rowHit || (!!term && hit);
           });
-          const visible = !term || rowHit || titleOf(card).toLowerCase().includes(term) || card.textContent.toLowerCase().includes(term);
+          const visible = !term || rowHit || titleOf(card).toLowerCase().includes(term) || (card.dataset.dhKeys || "").includes(term) || card.textContent.toLowerCase().includes(term);
           card.classList.toggle("dh-search-hide", !visible);
           if (visible) groupShown++;
         });
@@ -350,8 +382,30 @@
         '<section class="dh-panel" id="dhRecentReports"><h3>Latest reports <a href="#dhReportsCard">See all</a></h3><div class="dh-list"></div></section>' +
         (r >= 2 ? '<section class="dh-panel" id="dhRecentActions"><h3>Recent staff actions <a href="#auditLogCard">Full log</a></h3><div class="dh-list"></div></section>' : "") +
         (r >= 3 ? '<section class="dh-panel" id="dhStatus"><h3>Site status <button type="button" class="dh-link-btn" id="dhStatusRun">Re-check</button></h3><div class="dh-list"></div></section>' : "") +
-      "</div>";
+      '</div><section class="dh-panel dh-directory" id="dhDirectory"><h3>All tools <small>Tap one to jump straight to it. Press / to search.</small></h3><div class="dh-dir"></div></section>';
     $("#dhStatusRun")?.addEventListener("click", runStatus);
+    renderDirectory();
+  }
+  function renderDirectory() {
+    try { buildDirectory(); } catch (err) { console.warn("Admin tool directory could not be built", err); }
+  }
+  function buildDirectory() {
+    const box = $("#dhDirectory .dh-dir");
+    if (!box) return;
+    const html = PAGES.filter(p => p.groups).map(page => {
+      const groups = page.groups.map(([g, title]) => {
+        const cards = [...document.querySelectorAll("#dh-" + page.key + "-" + g + " .dh-grid > .card")];
+        if (!cards.length) return "";
+        return '<div class="dh-dir-group"><h4>' + esc(title) + "</h4>" + cards.map(c => {
+          const h = c.querySelector("h2,h3"), hc = h ? h.cloneNode(true) : null;
+          if (hc) hc.querySelectorAll(".dh-info").forEach(n => n.remove());
+          const t = hc ? hc.textContent.trim() : titleOf(c);
+          return '<a class="dh-dir-item" href="#' + esc(c.id) + '"><strong>' + esc(t) + "</strong>" + (c.dataset.dhKeys ? "<small>" + esc(c.dataset.dhKeys.charAt(0).toUpperCase() + c.dataset.dhKeys.slice(1)) + "</small>" : "") + "</a>";
+        }).join("") + "</div>";
+      }).join("");
+      return groups ? '<div class="dh-dir-page"><h3>' + page.icon + " " + esc(page.title) + "</h3>" + groups + "</div>" : "";
+    }).join("");
+    box.innerHTML = html || empty("No tools are available for your rank.");
   }
   const setTile = (k, v) => {
     const el = $('[data-tile="' + k + '"]');
