@@ -725,6 +725,48 @@
   installPageScheduleButtonGuards();
   refreshPageScheduleButtonGuards(true);
 
+  // Admin "Site Features" switches: DougGames and Community Games.
+  // Turning one off hides its buttons, links and sections everywhere, and the page itself shows a notice.
+  // If the switch state cannot be loaded the site stays on (fails open).
+  (function applyGamesFeatureSwitches() {
+    const isGamesPage = /^(math-facts|douggames)\.html$/.test(pathKey());
+    const isCommunityPage = /^(my-games|game-creator)\.html$/.test(pathKey());
+    function offNotice(title, text) {
+      if (document.getElementById("dh-feature-off")) return;
+      const box = document.createElement("div");
+      box.id = "dh-feature-off";
+      box.setAttribute("role", "status");
+      box.style.cssText = "position:fixed;inset:70px 0 0 0;z-index:9000;display:grid;place-items:center;background:#080b1af2;padding:20px;text-align:center";
+      box.innerHTML = '<div style="max-width:440px;padding:28px;border:1px solid #2b3470;border-radius:22px;background:#101631"><h2 style="margin:0 0 8px;font-size:24px">' + title + '</h2><p style="margin:0 0 18px;color:#a3acd9">' + text + '</p><a href="/index.html" style="display:inline-block;padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#7c83ff,#c06bff);color:#fff;font-weight:800;text-decoration:none">Back to DougHub</a></div>';
+      document.body.appendChild(box);
+    }
+    function hide(selectors) {
+      const style = document.createElement("style");
+      style.id = "dh-feature-off-style";
+      style.textContent = selectors.join(",") + "{display:none!important}";
+      document.head.appendChild(style);
+    }
+    fetch(API, { headers: { apikey: KEY, Authorization: "Bearer " + KEY, Accept: "application/json" }, cache: "no-store" })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error("flags " + r.status)))
+      .then(rows => {
+        const off = new Set((rows || []).filter(r => r.enabled === false).map(r => r.feature_key));
+        const sel = [];
+        if (off.has("games")) {
+          sel.push('a[href$="math-facts.html"]', 'a[href$="douggames.html"]');
+          if (isGamesPage) offNotice("Games are turned off", "DougGames is switched off right now. Check back soon.");
+        }
+        if (off.has("community_games")) {
+          sel.push('a[href$="my-games.html"]', 'a[href$="game-creator.html"]', "#community-games");
+          if (isCommunityPage) offNotice("Community Games are turned off", "Community Games are switched off right now. Check back soon.");
+        }
+        if (sel.length) {
+          const run = () => hide(sel);
+          if (document.head) run(); else document.addEventListener("DOMContentLoaded", run);
+        }
+      })
+      .catch(err => console.warn("DougHub feature switches could not be loaded; features stay on.", err));
+  })();
+
 
 
   // Universal contextual Help: a short guided tour with a visible leader line
