@@ -24,8 +24,9 @@
   #mkSide a{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;color:#f3e8ff;font:800 15px Nunito,Arial,sans-serif;transition:background .15s,transform .15s}
   #mkSide a:hover{background:#ffffff22;transform:translateX(2px)}
   #mkSide a.mk-on{background:#fff;color:#5b2a95}
-  main{margin-left:222px!important;width:calc(100% - 246px)!important;max-width:none!important}
-  .dh-subtabs{margin-left:206px}
+  main:not(#_){margin-left:222px!important;margin-right:24px!important;width:auto!important;max-width:none!important}
+  .dh-subtabs:not(#_){margin-left:206px!important;width:auto!important}
+  .dh-head+.dh-subtabs,.wallet.dh-wallet{z-index:25}
 }
 @media(max-width:999px){#mkSide{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#5b2a95;position:sticky;top:68px;z-index:20}#mkSide .mk-brand{display:none}#mkSide a{flex:none;padding:7px 12px;border-radius:999px;background:#ffffff1c;color:#fff;font:800 13px Nunito,Arial,sans-serif;white-space:nowrap}}
 /* wallet chip (top right, like a coin counter) */
