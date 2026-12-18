@@ -97,6 +97,16 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
 .hm-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}.hm-body strong{font-size:17px}.hm-body small{font-size:13px;line-height:1.4;opacity:.72}
 @media(max-width:1000px){.hm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-spot{grid-template-columns:1fr}.hm-picks{height:auto}}
 @media(max-width:560px){.hm-grid{grid-template-columns:1fr}.hm-feature-body{max-width:80%;left:16px;bottom:16px}.hm-feature .hm-car{opacity:.45}.hm-hero .members{margin-left:0!important}}
+
+.hm-hot{display:flex;align-items:center;gap:18px;margin:22px 0 4px;padding:14px 20px 14px 14px;border-radius:22px;border:1px solid #f9731688;background:linear-gradient(110deg,#ef444433,#f9731622 60%,#ffffff08);box-shadow:0 0 0 1px #f9731633,0 18px 50px -24px #ef4444;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
+.hm-hot:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #f97316aa,0 24px 60px -22px #ef4444}
+.hm-hot img{width:150px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
+.hm-hot span{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.hm-hot em{font-style:normal;font-size:12px;font-weight:900;letter-spacing:.12em;color:#fdba74;text-transform:uppercase}
+.hm-hot strong{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+.hm-hot small{color:#d6d9f2;font-size:14px}
+.hm-hot b{flex:none;padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#f97316,#ef4444);color:#fff}
+@media(max-width:600px){.hm-hot{flex-wrap:wrap}.hm-hot img{width:100%}.hm-hot b{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -129,12 +139,12 @@ main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;marg
       <a class="hm-pick" href="Scripting/scripting.html"><img src="Games/art/home-code.svg" alt=""><span><strong>DougCode</strong><small>Make your own game</small></span><b>Open</b></a>
     </div>
   </section>
+  <a class="hm-hot" href="Tools/obamify.html"><img src="Games/art/obamify.svg" alt="" loading="lazy" width="640" height="360"><span><em>🔥 New Hot Tool</em><strong>Obamify</strong><small>Turn one picture into another. Runs right in your browser.</small></span><b>Try it</b></a>
 
   <h2 class="hm-title">New games and fun</h2>
   <div class="hm-grid">
     <a class="hm-card" href="Games/tower-defense.html" style="--accent:#22c55e"><span class="hm-art"><img src="Games/art/tower-defense.svg" alt="" loading="lazy" width="640" height="400"><em>Strategy</em></span><span class="hm-body"><strong>Pig Patrol</strong><small>Tower defense with three maps and endless waves.</small></span></a>
     <a class="hm-card" href="Games/quiz-rush.html" style="--accent:#ec4899"><span class="hm-art"><img src="Games/art/quiz-rush.svg" alt="" loading="lazy" width="640" height="400"><em>Quiz</em></span><span class="hm-body"><strong>Quiz Rush</strong><small>Answer, open chests and beat the bots.</small></span></a>
-    <a class="hm-card" href="Tools/obamify.html" style="--accent:#4f7cff"><span class="hm-art"><img src="Games/art/obamify.svg" alt="" loading="lazy" width="640" height="400"><em>Fun</em></span><span class="hm-body"><strong>Obamify</strong><small>Turn one picture into another.</small></span></a>
     <a class="hm-card" href="math-facts.html" style="--accent:#8b5cf6"><span class="hm-art"><img src="Games/art/off-brand-beat-battle.svg" alt="" loading="lazy" width="640" height="400"><em>Games</em></span><span class="hm-body"><strong>All games</strong><small>More than 40 games, plus community ones.</small></span></a>
   </div>
   <h2 class="hm-title">Play and talk</h2>

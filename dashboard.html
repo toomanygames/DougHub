@@ -26,6 +26,50 @@ header .nav{display:flex;align-items:center;gap:8px}
 <link rel="stylesheet" href="dh-app-look.css?v=20261214-wide1" data-dh-app-look="true">
 <link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
 <style data-page-width>body:not(:has(.chat-container,.app>.topbar)) main:not(#_),body:has(.dh-head) .wrap:not(#_),main.wrap:not(#_){width:min(1320px,calc(100% - 32px))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}</style>
+<style data-home-v3>
+main{width:min(1320px,calc(100% - 32px))!important;max-width:none!important;margin-inline:auto!important}
+.hm-hero{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:22px 0 12px}
+.hm-kicker{width:100%;font-size:12px;font-weight:900;letter-spacing:.16em;color:#aeb6ff}
+.hm-hero h1{margin:0!important;font-size:clamp(28px,3.4vw,40px)!important;line-height:1.15}
+.hm-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hm-acts a{margin:0!important}
+.hm-hero .members{margin:0 0 0 auto!important}
+.hm-spot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px}
+.hm-feature{position:relative;height:320px;border-radius:22px;overflow:hidden;border:2px solid #ffffff1f;color:#fff!important;text-decoration:none;display:block}
+.hm-feature .hm-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hm-feature .hm-car{position:absolute;right:3%;bottom:8px;width:44%;height:72%;object-fit:contain;object-position:bottom right;transition:transform .25s}
+.hm-feature:hover .hm-car{transform:scale(1.05)}
+.hm-feature-body{position:absolute;left:28px;bottom:26px;max-width:min(52%,420px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-shadow:0 2px 8px #000a}
+.hm-feature-body em{font-style:normal;font-weight:900;font-size:11px;background:#f97316;border-radius:99px;padding:4px 11px;text-shadow:none}
+.hm-feature-body strong{font:italic 900 clamp(24px,3.2vw,40px)/1.1 "Trebuchet MS",Arial,sans-serif;-webkit-text-stroke:5px #e0249c;paint-order:stroke fill}
+.hm-feature-body b{background:linear-gradient(120deg,#6366f1,#a855f7);border-radius:12px;padding:11px 20px;text-shadow:none}
+.hm-picks{height:320px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:7px;padding:12px;border-radius:22px;background:#12162ecc;border:2px solid #ffffff14}
+.hm-picks-title{font-size:11px;font-weight:900;letter-spacing:.14em;color:#aeb6ff}
+.hm-pick{display:flex;align-items:center;gap:11px;padding:7px 9px;border-radius:13px;background:#ffffff0d;color:#fff!important;text-decoration:none}
+.hm-pick:hover{background:#ffffff1c}
+.hm-pick img{width:80px;height:50px;object-fit:cover;border-radius:9px;flex:none}
+.hm-pick span{display:flex;flex-direction:column;min-width:0;flex:1}.hm-pick small{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-pick b{font-size:12px;background:#ffffff14;border-radius:99px;padding:5px 11px}
+.hm-title{margin:26px 0 12px!important;font-size:24px!important}
+.hm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hm-card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#12162e;border:2px solid #ffffff14;color:#fff!important;text-decoration:none;box-shadow:0 10px 24px #0005;transition:transform .16s,border-color .16s,box-shadow .16s}
+.hm-card:hover,.hm-card:focus-visible{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 34px color-mix(in srgb,var(--accent) 35%,transparent)}
+.hm-art{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
+.hm-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}.hm-card:hover .hm-art img{transform:scale(1.05)}
+.hm-art em{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:11px;font-weight:900;background:#0a0d1fd9;border-radius:8px;padding:3px 9px}
+.hm-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}.hm-body strong{font-size:17px}.hm-body small{font-size:13px;line-height:1.4;opacity:.72}
+@media(max-width:1000px){.hm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-spot{grid-template-columns:1fr}.hm-picks{height:auto}}
+@media(max-width:560px){.hm-grid{grid-template-columns:1fr}.hm-feature-body{max-width:80%;left:16px;bottom:16px}.hm-feature .hm-car{opacity:.45}.hm-hero .members{margin-left:0!important}}
+
+.hm-hot{display:flex;align-items:center;gap:18px;margin:22px 0 4px;padding:14px 20px 14px 14px;border-radius:22px;border:1px solid #f9731688;background:linear-gradient(110deg,#ef444433,#f9731622 60%,#ffffff08);box-shadow:0 0 0 1px #f9731633,0 18px 50px -24px #ef4444;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
+.hm-hot:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #f97316aa,0 24px 60px -22px #ef4444}
+.hm-hot img{width:150px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
+.hm-hot span{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.hm-hot em{font-style:normal;font-size:12px;font-weight:900;letter-spacing:.12em;color:#fdba74;text-transform:uppercase}
+.hm-hot strong{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+.hm-hot small{color:#d6d9f2;font-size:14px}
+.hm-hot b{flex:none;padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#f97316,#ef4444);color:#fff}
+@media(max-width:600px){.hm-hot{flex-wrap:wrap}.hm-hot img{width:100%}.hm-hot b{width:100%;text-align:center}}
+</style>
 </head>
 <body>
 <header><a href="index.html" class="logo"><span class="logo-icon">D</span><span>DougHub</span></a><nav class="nav" aria-label="Main navigation"></nav></header>
@@ -38,22 +82,45 @@ header .nav{display:flex;align-items:center;gap:8px}
   </section>
   <div class="btns"><a class="btn-solid" href="math-facts.html">Play games</a><a class="btn-line" href="Scripting/scripting.html">Create a project</a><a class="btn-dl" href="download.html">Get the app</a><span id="memberBtns"><a class="btn-soft" href="settings.html">Settings</a> <a class="btn-soft" href="profile.html">My showcase</a></span><span id="guestBtns" hidden><a class="btn-solid" href="log-in.html?redirect=dashboard.html">Log in</a> <a class="btn-text" href="log-in.html?redirect=dashboard.html&mode=signup">Create an account</a></span></div>
 
-  <div class="dh-title">PLAY AND TALK</div>
-  <div class="sp-grid">
-    <a class="sp big" href="math-facts.html"><img src="assets/art/games.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>Games</h3><p>Play games made by the community, or make your own.</p><span class="go">Play now →</span></div></a>
-    <a class="sp big" href="chat.html"><img src="assets/art/chat.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>Chat</h3><p>Talk with everyone. The same chat works in the app.</p><span class="go">Open chat →</span></div></a>
-    <a class="sp mid" href="DougTube.html"><img src="assets/art/tube.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>DougTube</h3><p>Watch and share videos.</p><span class="go">Watch →</span></div></a>
-    <a class="sp mid" href="douqhub-music.html"><img src="assets/art/music.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>Music</h3><p>Albums and tracks made on DougHub.</p><span class="go">Listen →</span></div></a>
-    <a class="sp mid" href="Scripting/scripting.html"><img src="assets/art/code.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>DougCode</h3><p>Build a project or make a game.</p><span class="go">Start creating →</span></div></a>
+  <section class="hm-spot" aria-label="Featured">
+    <a class="hm-feature" href="Games/doug-gp.html">
+      <img class="hm-bg" src="Games/art/bg/doug-gp.svg" alt="">
+      <img class="hm-car" src="Games/art/home-car.svg" alt="">
+      <span class="hm-feature-body"><em>Featured</em><strong>Doug Grand Prix 3D</strong><span>Race friends in public or private parties, and fill your garage with skins.</span><b>Play now</b></span>
+    </a>
+    <div class="hm-picks">
+      <span class="hm-picks-title">JUMP IN</span>
+      <a class="hm-pick" href="chat.html"><img src="Games/art/home-chat.svg" alt=""><span><strong>Chat</strong><small>Talk with everyone</small></span><b>Open</b></a>
+      <a class="hm-pick" href="DougTube.html"><img src="Games/art/home-tube.svg" alt=""><span><strong>DougTube</strong><small>Watch and share</small></span><b>Open</b></a>
+      <a class="hm-pick" href="Games/shop.html#openPacks"><img src="Games/art/home-shop.svg" alt=""><span><strong>Shop</strong><small>Open packs, daily spin</small></span><b>Open</b></a>
+      <a class="hm-pick" href="Scripting/scripting.html"><img src="Games/art/home-code.svg" alt=""><span><strong>DougCode</strong><small>Make your own game</small></span><b>Open</b></a>
+    </div>
+  </section>
+  <a class="hm-hot" href="Tools/obamify.html"><img src="Games/art/obamify.svg" alt="" loading="lazy" width="640" height="360"><span><em>🔥 New Hot Tool</em><strong>Obamify</strong><small>Turn one picture into another. Runs right in your browser.</small></span><b>Try it</b></a>
+
+  <h2 class="hm-title">New games and fun</h2>
+  <div class="hm-grid">
+    <a class="hm-card" href="Games/tower-defense.html" style="--accent:#22c55e"><span class="hm-art"><img src="Games/art/tower-defense.svg" alt="" loading="lazy" width="640" height="400"><em>Strategy</em></span><span class="hm-body"><strong>Pig Patrol</strong><small>Tower defense with three maps and endless waves.</small></span></a>
+    <a class="hm-card" href="Games/quiz-rush.html" style="--accent:#ec4899"><span class="hm-art"><img src="Games/art/quiz-rush.svg" alt="" loading="lazy" width="640" height="400"><em>Quiz</em></span><span class="hm-body"><strong>Quiz Rush</strong><small>Answer, open chests and beat the bots.</small></span></a>
+    <a class="hm-card" href="math-facts.html" style="--accent:#8b5cf6"><span class="hm-art"><img src="Games/art/off-brand-beat-battle.svg" alt="" loading="lazy" width="640" height="400"><em>Games</em></span><span class="hm-body"><strong>All games</strong><small>More than 40 games, plus community ones.</small></span></a>
   </div>
-  <div class="dh-title">MORE TO DO</div>
-  <div class="sp-grid">
-    <a class="sp mid" href="video-editor.html"><img src="assets/art/tube.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>Video Editor</h3><p>Cut clips, add text and music, export a video.</p><span class="go">Edit →</span></div></a>
-    <a class="sp mid" href="music-maker.html"><img src="assets/art/music.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>Music Maker</h3><p>Make songs with a piano roll and drums.</p><span class="go">Make →</span></div></a>
-    <a class="sp mid" href="dougforum.html"><img src="assets/art/forum.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>Forum</h3><p>Share work, ask questions, talk.</p><span class="go">Join in →</span></div></a>
-    <a class="sp mid" href="chat-calls.html"><img src="assets/art/calls.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>Calls</h3><p>Voice and video with friends.</p><span class="go">Start a call →</span></div></a>
-    <a class="sp mid" href="DMail.html"><img src="assets/art/mail.svg" alt="" loading="lazy" width="640" height="360"><div class="in"><h3>DMail</h3><p>Private mail for your account.</p><span class="go">Open mail →</span></div></a>
+  <h2 class="hm-title">Play and talk</h2>
+  <div class="hm-grid">
+    <a class="hm-card" href="chat.html" style="--accent:#38bdf8"><span class="hm-art"><img src="Games/art/home-chat.svg" alt="" loading="lazy" width="640" height="400"><em>Social</em></span><span class="hm-body"><strong>Chat</strong><small>The same chat works in the app.</small></span></a>
+    <a class="hm-card" href="DougTube.html" style="--accent:#f43f5e"><span class="hm-art"><img src="Games/art/home-tube.svg" alt="" loading="lazy" width="640" height="400"><em>Video</em></span><span class="hm-body"><strong>DougTube</strong><small>Watch and share videos.</small></span></a>
+    <a class="hm-card" href="douqhub-music.html" style="--accent:#d946ef"><span class="hm-art"><img src="Games/art/home-music.svg" alt="" loading="lazy" width="640" height="400"><em>Listen</em></span><span class="hm-body"><strong>Music</strong><small>Albums and tracks made on DougHub.</small></span></a>
+    <a class="hm-card" href="Scripting/scripting.html" style="--accent:#3b82f6"><span class="hm-art"><img src="Games/art/home-code.svg" alt="" loading="lazy" width="640" height="400"><em>Create</em></span><span class="hm-body"><strong>DougCode</strong><small>Build a project or make a game.</small></span></a>
   </div>
+  <h2 class="hm-title">More to do</h2>
+  <div class="hm-grid">
+    <a class="hm-card" href="video-editor.html" style="--accent:#f43f5e"><span class="hm-art"><img src="Games/art/home-tube.svg" alt="" loading="lazy" width="640" height="400"><em>Create</em></span><span class="hm-body"><strong>Video Editor</strong><small>Cut clips, add text and music, export a video.</small></span></a>
+    <a class="hm-card" href="music-maker.html" style="--accent:#d946ef"><span class="hm-art"><img src="Games/art/home-music.svg" alt="" loading="lazy" width="640" height="400"><em>Create</em></span><span class="hm-body"><strong>Music Maker</strong><small>Make songs with a piano roll and drums.</small></span></a>
+    <a class="hm-card" href="dougforum.html" style="--accent:#10b981"><span class="hm-art"><img src="Games/art/home-forum.svg" alt="" loading="lazy" width="640" height="400"><em>Community</em></span><span class="hm-body"><strong>Forum</strong><small>Share work, ask questions, talk.</small></span></a>
+    <a class="hm-card" href="chat-calls.html" style="--accent:#14b8a6"><span class="hm-art"><img src="Games/art/home-calls.svg" alt="" loading="lazy" width="640" height="400"><em>Social</em></span><span class="hm-body"><strong>Calls</strong><small>Voice and video with friends.</small></span></a>
+    <a class="hm-card" href="DMail.html" style="--accent:#60a5fa"><span class="hm-art"><img src="Games/art/home-mail.svg" alt="" loading="lazy" width="640" height="400"><em>Mail</em></span><span class="hm-body"><strong>DMail</strong><small>Private mail for your account.</small></span></a>
+    <a class="hm-card" href="Games/shop.html" style="--accent:#f59e0b"><span class="hm-art"><img src="Games/art/home-shop.svg" alt="" loading="lazy" width="640" height="400"><em>Shop</em></span><span class="hm-body"><strong>Shop</strong><small>Characters, packs and a daily spin.</small></span></a>
+  </div>
+
 
   <div class="dh-stats">
     <div class="card dh-stat"><b id="myGameTotal">&mdash;</b><span>Your projects</span></div>
