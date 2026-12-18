@@ -73,8 +73,22 @@
 .accessory-grid .item:hover{transform:translateY(-4px)}
 .accessory-grid .item-foot{background:#2f6fe4;margin:0 -1px -1px;padding:10px 12px;border-top:3px solid #ffffffd0}
 @media(prefers-reduced-motion:reduce){.pack,.pack>img,.character,.accessory-grid .item{transition:none!important}}
+/* collection sorted into packs, accessories sorted by type */
+.pack-section{margin:0 0 26px;padding:0;border-radius:22px;overflow:hidden;border:3px solid #ffffff22;background:#ffffff0a}
+.pack-section .rarity-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:14px 18px;background:linear-gradient(100deg,#7b3fb8,#4b2a9a);border-bottom:3px solid #ffffff55}
+.pack-section .rarity-title h3{margin:0;font:800 clamp(22px,2.6vw,30px) Fredoka,Nunito,Arial,sans-serif;text-shadow:0 3px 0 #0006}
+.pack-section .rarity-title span{padding:5px 12px;border-radius:999px;background:#0000003a;font:900 11px Nunito,Arial,sans-serif;letter-spacing:.08em}
+.pack-section.pack-ocean .rarity-title{background:linear-gradient(100deg,#2a8fd8,#1c4f9c)}
+.pack-section.pack-woodland .rarity-title{background:linear-gradient(100deg,#4aa15a,#2a6a3a)}
+.pack-section.pack-cosmic .rarity-title{background:linear-gradient(100deg,#d98a2a,#9a4a18)}
+.pack-section.pack-space .rarity-title{background:linear-gradient(100deg,#5a4ad8,#2a2a80)}
+.pack-section .character-grid{padding:16px}
+.character.locked .character-art{position:relative}
+.character.locked .character-art::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:26px;filter:none}
+.acc-cat{grid-column:1/-1;margin:14px 0 2px;padding:8px 14px;border-radius:12px;background:linear-gradient(100deg,#7b3fb8,#4b2a9a);font:800 20px Fredoka,Nunito,Arial,sans-serif;text-shadow:0 2px 0 #0006}
+.acc-cat small{margin-left:8px;font:900 11px Nunito,Arial,sans-serif;opacity:.8}
 </style>
-</head><body>
+<body>
 <header class="dh-head"><a href="/index.html" class="logo"><span class="logo-icon"></span><span>DougHub</span></a><nav class="nav" aria-label="Main navigation"></nav></header>
 <div class="dh-subtabs"><a href="../math-facts.html">Games</a><a class="on" href="shop.html">Shop</a><a href="character-editor.html">Character</a><a href="journey.html">Journey</a></div><div class="wallet dh-wallet"><div><small>YOUR CREDITS</small><strong id="creditBalance">—</strong></div></div>
 <aside id="mkSide" aria-label="Shop sections"><div class="mk-brand">Shop</div><a href="#packs" class="mk-on">📦 Packs</a><a href="#seasonal">❄️ Seasonal</a><a href="#collection">🧸 Collection</a><a href="#marketplace">🏷️ Auction house</a><a href="character-editor.html">🎨 Character</a><a href="../math-facts.html">🎮 Games</a></aside>
@@ -99,10 +113,12 @@ function renderCharacters(){
  const discovered=visible.filter(x=>(owned[x.character_id]||0)>0).length;
  $("collectionCount").textContent=discovered+" / "+visible.length+" discovered in this collection";
  const host=$("characterSections");host.replaceChildren();
- for(const rarity of rarities.filter(r=>rarityFilter==="all"||rarityFilter===r)){
-  const rows=visible.filter(x=>x.rarity===rarity);if(!rows.length)continue;
-  const section=node("section","rarity-section"),heading=node("div","rarity-title");
-  heading.append(node("h3","",rarity.toUpperCase()),node("span","",rows.filter(x=>(owned[x.character_id]||0)>0).length+" / "+rows.length+" FOUND"));
+ const PACK_NAMES={woodland:"Woodland Pack",ocean:"Ocean Pack",cosmic:"Wild World Pack",space:"Space Pack"};
+ const packName=pk=>PACK_NAMES[pk]||(String(pk).replace(/[-_]+/g," ").replace(/\b\w/g,m=>m.toUpperCase())+(/pack/i.test(pk)?"":" Pack"));
+ for(const pk of [...new Set(visible.map(x=>x.pack_type))]){
+  const rows=visible.filter(x=>x.pack_type===pk&&(rarityFilter==="all"||x.rarity===rarityFilter)).sort((a,b)=>rarities.indexOf(a.rarity)-rarities.indexOf(b.rarity));if(!rows.length)continue;
+  const section=node("section","rarity-section pack-section pack-"+pk),heading=node("div","rarity-title");
+  heading.append(node("h3","",packName(pk)),node("span","",rows.filter(x=>(owned[x.character_id]||0)>0).length+" / "+rows.length+" FOUND"));
   const grid=node("div","character-grid");
   for(const item of rows){
    const count=owned[item.character_id]||0,season=seasonOf(item.pack_type),card=node("article","character r-"+item.rarity+" "+(count?"owned":"locked")+(season?" limited":""));if(season)card.append(node("span","limited-tag","LIMITED"));
@@ -163,7 +179,7 @@ function renderSeasons(){
  }
 }
 function renderPacks(){for(const pack of packs){const rows=catalog.filter(c=>c.pack_type===pack),left=rows.reduce((n,c)=>n+Number(c.remaining_count||0),0),stock=$("stock"+pack[0].toUpperCase()+pack.slice(1));if(stock)stock.textContent=rows.length+" characters · "+left.toLocaleString()+" still available";}}
-function renderAccessories(){const rows=cosmetics.filter(c=>categoryFilter==="all"||c.category===categoryFilter);$("accessoryGrid").innerHTML=rows.map(c=>{const stock=Math.max(0,Number(c.stock_count)||0);const stockClass=stock===0?"empty":stock<=2?"low":"";const stockText=stock===0?"OUT OF STOCK":stock<=2?"LOW STOCK · "+stock+" LEFT":"IN STOCK · "+stock+" LEFT";return '<article class="item"><div class="item-art">'+cosmeticArt(c)+'</div><strong>'+esc(c.name)+'</strong><span class="rarity '+esc(c.rarity)+'">'+esc(c.rarity)+'</span><p>'+esc(c.description)+'</p><div class="item-stock '+stockClass+'">'+stockText+'</div><div class="item-foot"><span class="item-price">'+(c.price===0?"FREE":Number(c.price).toLocaleString()+" credits")+'</span><button class="'+(c.owned?"owned":"")+'" data-buy-cosmetic="'+esc(c.id)+'" '+(c.owned||stock===0?"disabled":"")+'>'+(c.owned?"OWNED":stock===0?"SOLD OUT":c.price===0?"CLAIM":"BUY")+'</button></div></article>';}).join("")||'<div class="empty">No accessories in this section yet.</div>';updateAccessoryRestockClock();}
+function renderAccessories(){const rows=cosmetics.filter(c=>categoryFilter==="all"||c.category===categoryFilter);const cardOf=c=>{const stock=Math.max(0,Number(c.stock_count)||0);const stockClass=stock===0?"empty":stock<=2?"low":"";const stockText=stock===0?"OUT OF STOCK":stock<=2?"LOW STOCK · "+stock+" LEFT":"IN STOCK · "+stock+" LEFT";return '<article class="item"><div class="item-art">'+cosmeticArt(c)+'</div><strong>'+esc(c.name)+'</strong><span class="rarity '+esc(c.rarity)+'">'+esc(c.rarity)+'</span><p>'+esc(c.description)+'</p><div class="item-stock '+stockClass+'">'+stockText+'</div><div class="item-foot"><span class="item-price">'+(c.price===0?"FREE":Number(c.price).toLocaleString()+" credits")+'</span><button class="'+(c.owned?"owned":"")+'" data-buy-cosmetic="'+esc(c.id)+'" '+(c.owned||stock===0?"disabled":"")+'>'+(c.owned?"OWNED":stock===0?"SOLD OUT":c.price===0?"CLAIM":"BUY")+'</button></div></article>';};const CATN={back:"Back",effect:"Effects",face:"Face",hair:"Hair",headwear:"Headwear",neck:"Neck",outfit:"Outfits",pants:"Pants",shoes:"Shoes",other:"Other"};let accHtml;if(categoryFilter==="all"){const by={};rows.forEach(c=>{(by[c.category||"other"]=by[c.category||"other"]||[]).push(c)});accHtml=Object.keys(by).sort().map(k=>'<h3 class="acc-cat">'+(CATN[k]||k)+' <small>'+by[k].length+'</small></h3>'+by[k].map(cardOf).join("")).join("")}else accHtml=rows.map(cardOf).join("");$("accessoryGrid").innerHTML=accHtml||'<div class="empty">No accessories in this section yet.</div>';updateAccessoryRestockClock();}
 function updateAccessoryRestockClock(){const times=cosmetics.map(c=>Date.parse(c.next_restock_at)).filter(Number.isFinite);if(!times.length){$("accessoryRestockTimer").textContent="—";return;}const ms=Math.max(0,Math.min(...times)-Date.now());const total=Math.ceil(ms/1000);$("accessoryRestockTimer").textContent=ms<=0?"Refreshing now…":Math.floor(total/60)+"m "+String(total%60).padStart(2,"0")+"s";if(ms<=0&&!stockRefreshQueued){stockRefreshQueued=true;load().finally(()=>{stockRefreshQueued=false;});}}
 async function restockAccessoryShop(){const button=$("staffRestock");button.disabled=true;try{const {data,error}=await db.rpc("dh_restock_cosmetics",{p_cosmetic_id:null});if(error)throw error;await load();alert("Restocked "+Number(data.restocked||0)+" accessories. Some rare items may still be unavailable this cycle.");}catch(e){alert(e.message||"Could not restock the accessory shop.");}finally{button.disabled=false;}}
 function render(){ $("creditBalance").textContent=balance.toLocaleString();renderCharacters();renderPacks();renderSeasons();renderAccessories();renderMarketInventory();renderMarketplace();}
