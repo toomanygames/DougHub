@@ -71,7 +71,9 @@ html.dh-shell-on #dhFindClear{padding:4px 8px!important;border:0!important;backg
 .dh-group-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--dha-line2),transparent)}
 html.dh-searching .dh-view:not([hidden])::before{content:attr(data-view);display:block;margin:6px 0 0;color:#fff;font-size:15px;font-weight:800;text-transform:capitalize}
 .dh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-@media (max-width:1180px){.dh-grid{grid-template-columns:minmax(0,1fr)}}
+/* two columns only when each card gets enough room (about 1600px+ screens); laptops get one roomy column */
+@media (max-width:1599px){.dh-grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1181px) and (max-width:1599px){#dhShell{grid-template-columns:200px minmax(0,1fr)}#dhMain{padding-left:clamp(14px,2vw,28px);padding-right:clamp(14px,2vw,28px)}}
 .dh-search-hide{display:none!important}
 .dh-none{color:var(--dha-muted)}
 
@@ -128,7 +130,7 @@ html.dh-searching .dh-view:not([hidden])::before{content:attr(data-view);display
 .dh-tile-label{grid-area:label;color:var(--dha-muted);font-size:12.5px;font-weight:650}
 .dh-tile-hot{border-color:#f59e0b55;background:linear-gradient(160deg,#f59e0b14,var(--dha-card))}
 .dh-tile-hot .dh-tile-n{color:#fcd34d}
-.dh-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.dh-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
 .dh-panel{padding:16px;border:1px solid var(--dha-line);border-radius:var(--dha-r);background:var(--dha-card)}
 .dh-panel h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:800;color:#fff}
 .dh-panel h3 a,.dh-link-btn{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#a5b4fc!important;font:700 12px var(--dha-font)!important;text-decoration:none;cursor:pointer}
