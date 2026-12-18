@@ -15,9 +15,68 @@
 <link rel="stylesheet" href="../seasonal-theme.css?v=20261026-custom-palette" data-dh-seasonal-css="true">
 <link rel="stylesheet" href="../dh-app-look.css?v=20261214-wide1" data-dh-app-look="true">
 <link id="dh-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap">
+<style id="mk-market">
+/* ===== Market look: left menu, tall pack cards with a price bar, owned bars, wallet chip ===== */
+:root{--mk-bar:#2f6fe4}
+@media(min-width:1000px){
+  #mkSide{position:fixed;left:0;top:68px;bottom:0;width:206px;z-index:20;display:flex;flex-direction:column;gap:6px;padding:18px 12px;background:linear-gradient(180deg,#7b3fb8,#5b2a95);border-right:3px solid #00000030;box-shadow:6px 0 30px #0006}
+  #mkSide .mk-brand{font:800 22px Fredoka,Nunito,Arial,sans-serif;margin:2px 8px 10px;letter-spacing:.01em}
+  #mkSide a{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;color:#f3e8ff;font:800 15px Nunito,Arial,sans-serif;transition:background .15s,transform .15s}
+  #mkSide a:hover{background:#ffffff22;transform:translateX(2px)}
+  #mkSide a.mk-on{background:#fff;color:#5b2a95}
+  main{margin-left:222px!important;width:calc(100% - 246px)!important;max-width:none!important}
+  .dh-subtabs{margin-left:206px}
+}
+@media(max-width:999px){#mkSide{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#5b2a95;position:sticky;top:68px;z-index:20}#mkSide .mk-brand{display:none}#mkSide a{flex:none;padding:7px 12px;border-radius:999px;background:#ffffff1c;color:#fff;font:800 13px Nunito,Arial,sans-serif;white-space:nowrap}}
+/* wallet chip (top right, like a coin counter) */
+.wallet.dh-wallet{position:fixed;top:76px;right:16px;z-index:25;padding:8px 14px;border:2px solid #ffffff3a;border-radius:14px;background:linear-gradient(180deg,#8a49c9,#6a35a6);box-shadow:0 6px 18px #0008;color:#fff}
+.wallet.dh-wallet small{color:#e9d5ff}
+.wallet.dh-wallet strong::before{content:"🪙 ";font-size:.9em}
+/* headings */
+.section-head h2{font:800 clamp(28px,3.4vw,40px) Fredoka,Nunito,Arial,sans-serif;text-shadow:0 3px 0 #0006;letter-spacing:.01em}
+/* pack cards */
+.pack-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:22px!important}
+.pack{position:relative;display:flex!important;flex-direction:column;min-height:0!important;padding:0!important;overflow:hidden;border-radius:24px!important;border:3px solid #ffffff2e;box-shadow:0 10px 26px -10px #000c,inset 0 0 0 2px #0000001f;transition:transform .18s,box-shadow .18s}
+.pack:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 40px -14px #000d}
+.pack>img{order:1;width:100%!important;height:200px!important;max-width:none!important;object-fit:contain;padding:18px 18px 8px;margin:0!important;position:static!important;filter:drop-shadow(0 8px 10px #0006);transition:transform .25s}
+.pack:hover>img{transform:scale(1.06) rotate(2deg)}
+.pack .pack-label{order:0;margin:14px 16px 0!important;font:900 10px Nunito,Arial,sans-serif;letter-spacing:.14em;opacity:.85;max-width:none!important}
+.pack h3{order:0;margin:2px 16px 0!important;font:800 24px Fredoka,Nunito,Arial,sans-serif;text-shadow:0 2px 0 #0005;max-width:none!important}
+.pack>p{order:2;margin:0 16px 12px!important;font-size:13px;opacity:.9;max-width:none!important}
+.pack .season-badge{order:0;margin:10px 16px 0!important;max-width:none!important}
+.pack .pack-foot{order:3;margin:auto 0 0!important;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px!important;background:var(--mk-bar);border-top:4px solid #ffffffd0;font:900 15px Nunito,Arial,sans-serif}
+.pack .pack-foot .pack-stock{color:#fff;font-size:12px;font-weight:900}
+.pack .pack-foot button{flex:none;padding:8px 14px;border:0;border-radius:999px;background:#fff;color:#1d3f91;font:900 11px Nunito,Arial,sans-serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 3px 0 #0003;transition:transform .12s}
+.pack .pack-foot button:hover{transform:translateY(-2px)}
+#seasonGrid .pack h3,#seasonGrid .pack p,#seasonGrid .pack .pack-label,#seasonGrid .pack .season-badge{max-width:none!important}
+/* character cards: tall tiles with rarity colour, price bar and owned bar */
+.character-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(176px,1fr))!important;gap:16px!important}
+.character{position:relative;display:flex!important;flex-direction:column;align-items:center;padding:14px 0 0!important;overflow:hidden;border-radius:20px!important;border:3px solid #ffffff2a;background:linear-gradient(180deg,#2c8bd8,#1a5fb0)!important;box-shadow:0 8px 20px -10px #000c;transition:transform .15s}
+.character:hover{transform:translateY(-4px)}
+.character.r-common{background:linear-gradient(180deg,#4aa3e6,#2a6fc0)!important}
+.character.r-uncommon{background:linear-gradient(180deg,#3fbf7a,#1f8a55)!important}
+.character.r-rare{background:linear-gradient(180deg,#4f7cff,#2b3fc4)!important}
+.character.r-epic{background:linear-gradient(180deg,#b160f0,#6c2fb0)!important}
+.character.r-legendary{background:linear-gradient(180deg,#ffb840,#d1651b)!important}
+.character.locked .character-art{filter:brightness(0) opacity(.55)}
+.character>strong{margin:8px 10px 4px;font:800 17px Fredoka,Nunito,Arial,sans-serif;text-align:center;text-shadow:0 2px 0 #0005}
+.character .rarity{margin:0 0 10px}
+.character .character-count{width:100%;margin-top:auto;padding:9px 8px;background:#00000038;border-top:3px solid #ffffffb8;font:900 12px Nunito,Arial,sans-serif;text-align:center;color:#e8f4ff}
+.character.owned .character-count{background:#2eaa4a;color:#fff;font-size:15px;padding:11px 8px}
+.character .unlock-button,.character .sell-one{width:100%;margin:0!important;border:0!important;border-radius:0!important;padding:11px 8px!important;background:#2f6fe4!important;border-top:3px solid #ffffffd0!important;color:#fff!important;font:900 13px Nunito,Arial,sans-serif!important}
+.character .unlock-button:hover:not(:disabled){background:#4d86f2!important}
+.character .owner-sale-controls{width:100%;margin:0;padding:6px 8px;background:#0000002e}
+/* accessory items use the same price bar */
+.accessory-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}
+.accessory-grid .item{border-radius:20px!important;overflow:hidden;border:3px solid #ffffff2a;transition:transform .15s}
+.accessory-grid .item:hover{transform:translateY(-4px)}
+.accessory-grid .item-foot{background:#2f6fe4;margin:0 -1px -1px;padding:10px 12px;border-top:3px solid #ffffffd0}
+@media(prefers-reduced-motion:reduce){.pack,.pack>img,.character,.accessory-grid .item{transition:none!important}}
+</style>
 </head><body>
 <header class="dh-head"><a href="/index.html" class="logo"><span class="logo-icon"></span><span>DougHub</span></a><nav class="nav" aria-label="Main navigation"></nav></header>
 <div class="dh-subtabs"><a href="../math-facts.html">Games</a><a class="on" href="shop.html">Shop</a><a href="character-editor.html">Character</a><a href="journey.html">Journey</a></div><div class="wallet dh-wallet"><div><small>YOUR CREDITS</small><strong id="creditBalance">—</strong></div></div>
+<aside id="mkSide" aria-label="Shop sections"><div class="mk-brand">Shop</div><a href="#packs" class="mk-on">📦 Packs</a><a href="#seasonal">❄️ Seasonal</a><a href="#collection">🧸 Collection</a><a href="#marketplace">🏷️ Auction house</a><a href="character-editor.html">🎨 Character</a><a href="../math-facts.html">🎮 Games</a></aside>
 <main>
 <section class="hero"><div><div class="eyebrow">THE DOUGHUB COLLECTION</div><h1>Collect your crew.</h1><p>Explore colorful animal and themed character collections, discover five rarity tiers, and choose the characters you want. Every character uses real 2D game artwork, not emoji art.</p><div class="hero-actions"><a class="primary" href="#packs">EXPLORE PACKS</a><a href="character-editor.html">CUSTOMIZE CHARACTER</a></div></div><div class="hero-animals"><img src="https://raw.githubusercontent.com/shorepine/kenney/main/2d/Animal%20Pack%20Remastered/Round%20%28outline%29/bear.png" alt="Bear sprite"><img src="https://raw.githubusercontent.com/shorepine/kenney/main/2d/Animal%20Pack%20Remastered/Round%20%28outline%29/panda.png" alt="Panda sprite"><img src="https://raw.githubusercontent.com/shorepine/kenney/main/2d/Animal%20Pack%20Remastered/Round%20%28outline%29/whale.png" alt="Whale sprite"></div></section>
 <section class="section" id="packs"><div class="section-head"><div><small>COLLECTIBLE PACKS</small><h2>Choose a pack</h2><p>Browse each collection and choose exactly which animal to unlock. Prices are fixed by rarity.</p></div></div><div class="pack-grid">
@@ -45,7 +104,7 @@ function renderCharacters(){
   heading.append(node("h3","",rarity.toUpperCase()),node("span","",rows.filter(x=>(owned[x.character_id]||0)>0).length+" / "+rows.length+" FOUND"));
   const grid=node("div","character-grid");
   for(const item of rows){
-   const count=owned[item.character_id]||0,season=seasonOf(item.pack_type),card=node("article","character "+(count?"owned":"locked")+(season?" limited":""));if(season)card.append(node("span","limited-tag","LIMITED"));
+   const count=owned[item.character_id]||0,season=seasonOf(item.pack_type),card=node("article","character r-"+item.rarity+" "+(count?"owned":"locked")+(season?" limited":""));if(season)card.append(node("span","limited-tag","LIMITED"));
    const art=node("div","character-art"),img=node("img");img.src=item.art_path;img.alt=item.character_name;img.loading="lazy";art.append(img);
    card.append(art,node("strong","",item.character_name),node("span","rarity "+item.rarity,item.rarity),node("div","character-count",isOwner?"Owner collection · ∞ copies":count?("Collected · "+count+" owned"):(packFilter==="all"?"Open a pack to unlock":"Available to unlock")));
    if(!count&&packFilter!=="all"){if(season&&!season.is_open){const closed=node("button","unlock-button closed","ON SALE "+(season.opens_on?shortDate(season.opens_on).toUpperCase():"IN SEASON"));closed.disabled=true;card.append(closed);}else{const buy=node("button","unlock-button","UNLOCK · "+priceForRarity(item.rarity)+" CREDITS");buy.dataset.buyCharacter=item.character_id;card.append(buy);}}

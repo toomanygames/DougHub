@@ -156,6 +156,41 @@
     } else save();
   }, 15000);
 
+  /* ---------- play credits: playing a game earns shop credits (server limits it) ---------- */
+  var PLAY_URL = "https://agsqdqcsmsppcdqxlppj.supabase.co", PLAY_KEY = "sb_publishable_Oq1WvEHgoHcjmCBGbEnoYQ_BqYA1p52";
+  var playSecs = 0, playTried = false, playSlug = file.replace(/\.html$/, "").toLowerCase();
+  function playToken() {
+    try {
+      var t = JSON.parse(localStorage.getItem("sb-agsqdqcsmsppcdqxlppj-auth-token") || "null");
+      if (!t || !t.access_token) return null;
+      if (t.expires_at && t.expires_at * 1000 < Date.now()) return null;
+      return t.access_token;
+    } catch (e) { return null; }
+  }
+  function claimPlayCredits() {
+    playTried = true;
+    var token = playToken();
+    if (!token) return; // not signed in: no credits, no nag
+    var stamp = "dh_play_credit_" + today() + "_" + playSlug;
+    try { if (localStorage.getItem(stamp)) return; } catch (e) {}
+    fetch(PLAY_URL + "/rest/v1/rpc/dh_claim_play_credits", {
+      method: "POST",
+      headers: { apikey: PLAY_KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_game: playSlug, p_seconds: playSecs })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (res) {
+      if (!res) return;
+      try { localStorage.setItem(stamp, "1"); } catch (e) {}
+      if (res.claimed) { toast("🪙 +" + res.credits_awarded + " credits", "Thanks for playing! Spend them in the Shop.", true); }
+    }).catch(function () {});
+  }
+  if (isGamePage) {
+    setInterval(function () {
+      if (playTried || document.visibilityState !== "visible" || Date.now() - idle > 90000) return;
+      playSecs += 5;
+      if (playSecs >= 90) claimPlayCredits();
+    }, 5000);
+  }
+
   /* ---------- chest ---------- */
   function openChest() {
     var d = dayState();
