@@ -115,7 +115,7 @@ function renderCharacters(){
  const host=$("characterSections");host.replaceChildren();
  const PACK_NAMES={woodland:"Woodland Pack",ocean:"Ocean Pack",cosmic:"Wild World Pack",space:"Space Pack"};
  const packName=pk=>PACK_NAMES[pk]||(String(pk).replace(/[-_]+/g," ").replace(/\b\w/g,m=>m.toUpperCase())+(/pack/i.test(pk)?"":" Pack"));
- for(const pk of [...new Set(visible.map(x=>x.pack_type))]){
+ const FIRST=["woodland","ocean","cosmic","space","snack","monster"];for(const pk of [...new Set(visible.map(x=>x.pack_type))].sort((a,b)=>{const ia=FIRST.indexOf(a),ib=FIRST.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||String(a).localeCompare(String(b))})){
   const rows=visible.filter(x=>x.pack_type===pk&&(rarityFilter==="all"||x.rarity===rarityFilter)).sort((a,b)=>rarities.indexOf(a.rarity)-rarities.indexOf(b.rarity));if(!rows.length)continue;
   const section=node("section","rarity-section pack-section pack-"+pk),heading=node("div","rarity-title");
   heading.append(node("h3","",packName(pk)),node("span","",rows.filter(x=>(owned[x.character_id]||0)>0).length+" / "+rows.length+" FOUND"));
